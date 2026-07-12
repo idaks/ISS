@@ -1,0 +1,9 @@
+digraph "cycle3" {
+  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
+  a [fillcolor="#FFFFA9", xlabel="UNDEC"];
+  b [fillcolor="#FFFFA9", xlabel="UNDEC"];
+  c [fillcolor="#FFFFA9", xlabel="UNDEC"];
+  a -> b [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  b -> c [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  c -> a [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+}

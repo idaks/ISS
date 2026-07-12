@@ -1,0 +1,303 @@
+{
+ "chain": {
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1",
+    "s3"
+   ],
+   "edges": [
+    "s0->s1",
+    "s2->s3"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s3"
+   ],
+   "edges": [
+    "s0->s1",
+    "s1->s3"
+   ],
+   "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "mirror": {
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s3"
+   ],
+   "edges": [
+    "s0->s1",
+    "s1->s3"
+   ],
+   "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "cycle3": {
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s1",
+    "s5",
+    "s4",
+    "s7"
+   ],
+   "edges": [
+    "s1->s4",
+    "s5->s7"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s1",
+    "s4",
+    "s7"
+   ],
+   "edges": [
+    "s1->s4",
+    "s4->s7"
+   ],
+   "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "tadpole": {
+  "Hydra": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1",
+    "s4"
+   ],
+   "edges": [
+    "s0->s1",
+    "s2->s4"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s1",
+    "s4",
+    "s7"
+   ],
+   "edges": [
+    "s1->s4",
+    "s4->s7"
+   ],
+   "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "pincer": {
+  "Domino": {
+   "nodes": [
+    "s1",
+    "s3"
+   ],
+   "edges": [
+    "s1->s3"
+   ],
+   "caption": "One suspension (c&rsaquo;b) changes the grounded label of 1/3 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "edges": [
+    "s0->s2",
+    "s1->s3"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (c&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  }
+ },
+ "thorn": {
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s2"
+   ],
+   "edges": [
+    "s0->s2"
+   ],
+   "caption": "One suspension (b&rsaquo;a) changes the grounded label of 1/2 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "edges": [
+    "s0->s2",
+    "s1->s3"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  }
+ },
+ "thorned-mirror": {
+  "Hydra": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "Suspending a&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s2"
+   ],
+   "edges": [
+    "s0->s2"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1",
+    "s4"
+   ],
+   "edges": [
+    "s0->s1",
+    "s2->s4"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Phoenix": {
+   "nodes": [
+    "s0",
+    "s3",
+    "s6"
+   ],
+   "edges": [
+    "s0->s3",
+    "s3->s6"
+   ],
+   "caption": "Extension {b} is alive, dies, and is reborn along this chain \u2014 solutions can return from the dead."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s1",
+    "s4",
+    "s7"
+   ],
+   "edges": [
+    "s1->s4",
+    "s4->s7"
+   ],
+   "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "runex": {
+  "Hydra": {
+   "nodes": [
+    "s1",
+    "s5"
+   ],
+   "edges": [
+    "s1->s5"
+   ],
+   "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/4 arguments \u2014 the labels fall like dominoes."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1",
+    "s5"
+   ],
+   "edges": [
+    "s0->s1",
+    "s2->s5"
+   ],
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s4",
+    "s7",
+    "s12"
+   ],
+   "edges": [
+    "s4->s7",
+    "s7->s12"
+   ],
+   "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ }
+}

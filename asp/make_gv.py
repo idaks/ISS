@@ -19,11 +19,7 @@ import iss_explore
 EDGE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "B": "#c0c0c0", "U": "#c0b820"}
 NODE_FILL = {"I": "#40CFFF", "O": "#FFB763", "U": "#FFFFA9"}
 
-SPECIMENS = list(iss_explore.ATLAS) + [
-    ("CHAIN",       ("a", "b", "c"), (("a", "b"), ("b", "c"))),
-    ("SHADOW-MIN",  ("a", "b"), (("a", "a"), ("b", "a"))),
-    ("HYDRA-MIN",   ("a", "b"), (("a", "a"), ("a", "b"), ("b", "a"))),
-]
+from make_zoo_data import SPECIMENS  # structural names, incl. paper exhibits
 
 
 def attack_type(lab, x, y):

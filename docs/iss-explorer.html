@@ -1,0 +1,1771 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ISS Explorer</title></head><body><style>
+:root {
+  --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63; --line: #d8ddd6;
+  --plate: #fdfdfb; --plate-line: #ccd2ca; --chip-bg: #e9ece6;
+  --accent: #C0392B; --btn-on: #232d28; --btn-on-ink: #f6f7f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+    --line: #2a332d; --chip-bg: #212a24; --btn-on: #dde4de; --btn-on-ink: #141a17; }
+}
+:root[data-theme="dark"] { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+  --line: #2a332d; --chip-bg: #212a24; --btn-on: #dde4de; --btn-on-ink: #141a17; }
+:root[data-theme="light"] { --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63;
+  --line: #d8ddd6; --chip-bg: #e9ece6; --btn-on: #232d28; --btn-on-ink: #f6f7f4; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.5; }
+header { padding: 1.1rem 1.4rem .9rem; border-bottom: 2px solid var(--ink); }
+header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+header p { margin: .15rem 0 0; color: var(--muted); font-size: .85rem; }
+header a { color: inherit; }
+
+.split { display: grid; grid-template-columns: minmax(19rem, 26rem) 1fr;
+  min-height: calc(100vh - 4.5rem); }
+@media (max-width: 54rem) { .split { grid-template-columns: 1fr; } }
+
+.left { border-right: 1px solid var(--line); padding: 1rem 1.2rem 2rem;
+  display: flex; flex-direction: column; gap: .9rem; }
+.group { text-transform: uppercase; letter-spacing: .12em; font-size: .68rem;
+  color: var(--muted); margin: .6rem 0 .1rem; }
+nav { display: flex; flex-direction: column; gap: .3rem; }
+button { font: inherit; cursor: pointer; }
+.spec { text-align: left; background: transparent; color: var(--ink);
+  border: 1px solid var(--line); padding: .35rem .6rem; }
+.spec .sig { font-family: "SF Mono", Menlo, monospace; font-size: .72rem;
+  color: var(--muted); float: right; margin-top: .15rem; }
+.spec[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink);
+  border-color: var(--btn-on); }
+.spec[aria-pressed="true"] .sig { color: var(--btn-on-ink); opacity: .7; }
+.spec:focus-visible, .ph:focus-visible { outline: 2px solid var(--accent);
+  outline-offset: 1px; }
+
+.af-plate { background: var(--plate); border: 1px solid var(--plate-line);
+  padding: 1rem; display: flex; justify-content: center; }
+.af-plate svg { max-width: 100%; height: auto; max-height: 9rem; }
+.tagline { font-style: italic; color: var(--muted); font-size: .86rem; margin: 0; }
+
+.phen { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ph { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
+  padding: .3rem .7rem; font-size: .82rem; text-transform: uppercase;
+  letter-spacing: .06em; border-radius: 2px; }
+.ph[aria-pressed="true"] { background: var(--accent); border-color: var(--accent);
+  color: #fff; }
+.caption { font-size: .9rem; margin: 0; min-height: 4.2rem; }
+.caption b { color: var(--accent); }
+.hint { color: var(--muted); font-size: .78rem; margin: 0; }
+
+.right { padding: 1.2rem; display: flex; align-items: flex-start;
+  justify-content: center; overflow: auto; }
+.lat { background: var(--plate); border: 1px solid var(--plate-line);
+  padding: 1.2rem; max-width: 100%; }
+.lat svg { max-width: 100%; height: auto; }
+
+/* highlight overlay: CSS beats SVG presentation attributes */
+g.node.hl > * { stroke: var(--accent); stroke-width: 2.4; }
+g.edge.hl path { stroke: var(--accent); stroke-width: 2.6; }
+g.edge.hl polygon { stroke: var(--accent); fill: var(--accent); }
+g.dim { opacity: .45; }
+g.node, g.edge { transition: opacity .18s ease; }
+@media (prefers-reduced-motion: reduce) { g.node, g.edge { transition: none; } }
+</style>
+
+<header>
+  <h1>ISS Explorer</h1>
+  <p>Pick a specimen, then a phenomenon — its witness lights up in the
+  intervention-solution space. All data clingo-verified ·
+  <a href="https://github.com/idaks/ISS">idaks/ISS</a></p>
+</header>
+
+<div class="split">
+  <div class="left">
+    <nav><p class="group">Minimal specimens</p>
+<button class="spec" data-k="chain" title="the reinstatement chain — the star witness">Chain <span class="sig">(3,2)</span></button>
+<button class="spec" data-k="mirror" title="mutual attack, maximal amplification">Mirror <span class="sig">(2,2)</span></button>
+<button class="spec" data-k="cycle3" title="the falling cycle — Domino 3/3">Cycle₃ <span class="sig">(3,3)</span></button>
+<button class="spec" data-k="tadpole" title="chain into a mirror — the Hydra habitat">Tadpole <span class="sig">(3,3)</span></button>
+<button class="spec" data-k="pincer" title="two attackers, one target — pure Shadow">Pincer <span class="sig">(3,2)</span></button>
+<button class="spec" data-k="thorn" title="self-attack + attack — lex-minimal Shadow">Thorn <span class="sig">(2,2)</span></button>
+<button class="spec" data-k="thorned-mirror" title="lex-minimal Hydra, Phoenix and Chameleon in one graph">Thorned Mirror <span class="sig">(2,3)</span></button>
+<p class="group">From the paper</p>
+<button class="spec" data-k="runex" title="Fₓ of the paper: a→b→c⇄d, Table 2 / Fig. 2">Running example <span class="sig">(4,4)</span></button></nav>
+    <div id="plates"><div class="af-plate" id="af-chain" hidden><svg 
+ viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>chain</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-chain" hidden><svg 
+ viewBox="0.00 0.00 134.00 197.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 193)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M78,-39C78,-39 48,-39 48,-39 42,-39 36,-33 36,-27 36,-27 36,-12 36,-12 36,-6 42,0 48,0 48,0 78,0 78,0 84,0 90,-6 90,-12 90,-12 90,-27 90,-27 90,-33 84,-39 78,-39"/>
+<text text-anchor="start" x="46.88" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="62.62" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="64.12" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="52.12" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="55.12" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M42,-114C42,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 42,-75 42,-75 48,-75 54,-81 54,-87 54,-87 54,-102 54,-102 54,-108 48,-114 42,-114"/>
+<text text-anchor="start" x="10.88" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="26.62" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="28.12" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="15.75" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="19.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIO</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M53.73,-39.3C49.44,-48 44.27,-58.48 39.63,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="37.8,-66.84 37.03,-73.15 41.57,-68.7 37.8,-66.84"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M114,-114C114,-114 84,-114 84,-114 78,-114 72,-108 72,-102 72,-102 72,-87 72,-87 72,-81 78,-75 84,-75 84,-75 114,-75 114,-75 120,-75 126,-81 126,-87 126,-87 126,-102 126,-102 126,-108 120,-114 114,-114"/>
+<text text-anchor="start" x="82.88" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="98.62" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="100.12" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="88.12" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="91.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M72.27,-39.3C76.56,-48 81.73,-58.48 86.37,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="84.43,-68.7 88.97,-73.15 88.2,-66.84 84.43,-68.7"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M78,-189C78,-189 48,-189 48,-189 42,-189 36,-183 36,-177 36,-177 36,-162 36,-162 36,-156 42,-150 48,-150 48,-150 78,-150 78,-150 84,-150 90,-156 90,-162 90,-162 90,-177 90,-177 90,-183 84,-189 78,-189"/>
+<text text-anchor="start" x="46.88" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="62.62" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="64.12" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="47.62" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="55.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">III</text>
+</g>
+<!-- s1&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s1&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M36.27,-114.3C40.56,-123 45.73,-133.48 50.37,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="48.43,-143.7 52.97,-148.15 52.2,-141.84 48.43,-143.7"/>
+</g>
+<!-- s2&#45;&gt;s3 -->
+<g id="edge4" class="edge">
+<title>s2&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M89.73,-114.3C85.44,-123 80.27,-133.48 75.63,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="73.8,-141.84 73.03,-148.15 77.57,-143.7 73.8,-141.84"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-mirror" hidden><svg 
+ viewBox="0.00 0.00 173.75 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>mirror</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-mirror" hidden><svg 
+ viewBox="0.00 0.00 134.00 197.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 193)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M78,-39C78,-39 48,-39 48,-39 42,-39 36,-33 36,-27 36,-27 36,-12 36,-12 36,-6 42,0 48,0 48,0 78,0 78,0 84,0 90,-6 90,-12 90,-12 90,-27 90,-27 90,-33 84,-39 78,-39"/>
+<text text-anchor="start" x="46.5" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="62.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="63.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="45" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a} | {b}</text>
+<text text-anchor="start" x="57.75" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UU</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M42,-114C42,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 42,-75 42,-75 48,-75 54,-81 54,-87 54,-87 54,-102 54,-102 54,-108 48,-114 42,-114"/>
+<text text-anchor="start" x="10.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="26.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="27.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="20.25" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="21.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OI</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M53.73,-39.3C49.44,-48 44.27,-58.48 39.63,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="37.8,-66.84 37.03,-73.15 41.57,-68.7 37.8,-66.84"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M114,-114C114,-114 84,-114 84,-114 78,-114 72,-108 72,-102 72,-102 72,-87 72,-87 72,-81 78,-75 84,-75 84,-75 114,-75 114,-75 120,-75 126,-81 126,-87 126,-87 126,-102 126,-102 126,-108 120,-114 114,-114"/>
+<text text-anchor="start" x="82.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="98.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="99.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="92.25" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a}</text>
+<text text-anchor="start" x="93.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IO</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M72.27,-39.3C76.56,-48 81.73,-58.48 86.37,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="84.43,-68.7 88.97,-73.15 88.2,-66.84 84.43,-68.7"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M78,-189C78,-189 48,-189 48,-189 42,-189 36,-183 36,-177 36,-177 36,-162 36,-162 36,-156 42,-150 48,-150 48,-150 78,-150 78,-150 84,-150 90,-156 90,-162 90,-162 90,-177 90,-177 90,-183 84,-189 78,-189"/>
+<text text-anchor="start" x="46.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="62.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="63.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="51.75" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="57.75" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">II</text>
+</g>
+<!-- s1&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s1&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M36.27,-114.3C40.56,-123 45.73,-133.48 50.37,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="48.43,-143.7 52.97,-148.15 52.2,-141.84 48.43,-143.7"/>
+</g>
+<!-- s2&#45;&gt;s3 -->
+<g id="edge4" class="edge">
+<title>s2&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M89.73,-114.3C85.44,-123 80.27,-133.48 75.63,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="73.8,-141.84 73.03,-148.15 77.57,-143.7 73.8,-141.84"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-cycle3" hidden><svg 
+ viewBox="0.00 0.00 255.50 111.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 107)">
+<title>cycle3</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-70" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-64.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="105.75" y="-89.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M82.76,-40.31C93.35,-45.23 107.59,-51.83 119.94,-57.56"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="118.29,-60.65 128.83,-61.69 121.23,-54.3 118.29,-60.65"/>
+<text text-anchor="middle" x="106.88" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#ffffa9" stroke="black" cx="229.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="229.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="187.5" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M164.51,-62.69C175.1,-57.77 189.34,-51.17 201.69,-45.44"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="202.98,-48.7 210.58,-41.31 200.04,-42.35 202.98,-48.7"/>
+<text text-anchor="middle" x="188.62" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- c&#45;&gt;a -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;a</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M211.22,-30.73C198.64,-29.19 181.17,-27.3 165.75,-26.5 149.77,-25.67 145.73,-25.67 129.75,-26.5 118.91,-27.06 107.05,-28.16 96.59,-29.3"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="96.21,-25.82 86.68,-30.45 97.02,-32.77 96.21,-25.82"/>
+<text text-anchor="middle" x="147.75" y="-30.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-cycle3" hidden><svg 
+ viewBox="0.00 0.00 238.75 272.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 268)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M135.75,-39C135.75,-39 95,-39 95,-39 89,-39 83,-33 83,-27 83,-27 83,-12 83,-12 83,-6 89,0 95,0 95,0 135.75,0 135.75,0 141.75,0 147.75,-6 147.75,-12 147.75,-12 147.75,-27 147.75,-27 147.75,-33 141.75,-39 135.75,-39"/>
+<text text-anchor="start" x="91" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="106.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="108.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="123.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="124.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›a</text>
+<text text-anchor="start" x="111.62" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{}</text>
+<text text-anchor="start" x="107.5" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UUU</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M52.75,-114C52.75,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 52.75,-75 52.75,-75 58.75,-75 64.75,-81 64.75,-87 64.75,-87 64.75,-102 64.75,-102 64.75,-108 58.75,-114 52.75,-114"/>
+<text text-anchor="start" x="8" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="23.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="25.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="40.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="41.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›a</text>
+<text text-anchor="start" x="21.12" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="24.5" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIO</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M94,-39.3C83.43,-48.59 70.57,-59.91 59.33,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="58.22,-67.97 55.1,-73.51 60.99,-71.13 58.22,-67.97"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#dff0d8" stroke="#8a8a8a" d="M135.75,-114C135.75,-114 95,-114 95,-114 89,-114 83,-108 83,-102 83,-102 83,-87 83,-87 83,-81 89,-75 95,-75 95,-75 135.75,-75 135.75,-75 141.75,-75 147.75,-81 147.75,-87 147.75,-87 147.75,-102 147.75,-102 147.75,-108 141.75,-114 135.75,-114"/>
+<text text-anchor="start" x="91" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="106.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="108.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="123.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="124.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›a</text>
+<text text-anchor="start" x="104.5" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b,c}</text>
+<text text-anchor="start" x="107.5" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OII</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M115.38,-39.3C115.38,-47.75 115.38,-57.87 115.38,-67.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="113.28,-67 115.38,-73 117.48,-67 113.28,-67"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#fae7c1" stroke="#8a8a8a" d="M218.75,-114C218.75,-114 178,-114 178,-114 172,-114 166,-108 166,-102 166,-102 166,-87 166,-87 166,-81 172,-75 178,-75 178,-75 218.75,-75 218.75,-75 224.75,-75 230.75,-81 230.75,-87 230.75,-87 230.75,-102 230.75,-102 230.75,-108 224.75,-114 218.75,-114"/>
+<text text-anchor="start" x="174" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="189.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="191.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="206.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="207.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›a</text>
+<text text-anchor="start" x="187.5" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="190.5" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s0&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M136.75,-39.3C147.32,-48.59 160.18,-59.91 171.42,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="169.76,-71.13 175.65,-73.51 172.53,-67.97 169.76,-71.13"/>
+</g>
+<!-- s4 -->
+<g id="node5" class="node">
+<title>s4</title>
+<path fill="#dff0d8" stroke="#8a8a8a" d="M52.75,-189C52.75,-189 12,-189 12,-189 6,-189 0,-183 0,-177 0,-177 0,-162 0,-162 0,-156 6,-150 12,-150 12,-150 52.75,-150 52.75,-150 58.75,-150 64.75,-156 64.75,-162 64.75,-162 64.75,-177 64.75,-177 64.75,-183 58.75,-189 52.75,-189"/>
+<text text-anchor="start" x="8" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="23.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="25.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="40.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="41.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›a</text>
+<text text-anchor="start" x="21.5" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b,c}</text>
+<text text-anchor="start" x="24.5" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OII</text>
+</g>
+<!-- s1&#45;&gt;s4 -->
+<g id="edge4" class="edge">
+<title>s1&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M32.38,-114.3C32.38,-122.75 32.38,-132.87 32.38,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="30.28,-142 32.38,-148 34.48,-142 30.28,-142"/>
+</g>
+<!-- s5 -->
+<g id="node6" class="node">
+<title>s5</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M135.75,-189C135.75,-189 95,-189 95,-189 89,-189 83,-183 83,-177 83,-177 83,-162 83,-162 83,-156 89,-150 95,-150 95,-150 135.75,-150 135.75,-150 141.75,-150 147.75,-156 147.75,-162 147.75,-162 147.75,-177 147.75,-177 147.75,-183 141.75,-189 135.75,-189"/>
+<text text-anchor="start" x="91" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="106.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="108.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="123.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="124.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›a</text>
+<text text-anchor="start" x="104.12" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="107.5" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIO</text>
+</g>
+<!-- s1&#45;&gt;s5 -->
+<g id="edge5" class="edge">
+<title>s1&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M53.75,-114.3C64.32,-123.59 77.18,-134.91 88.42,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="86.76,-146.13 92.65,-148.51 89.53,-142.97 86.76,-146.13"/>
+</g>
+<!-- s2&#45;&gt;s4 -->
+<g id="edge6" class="edge">
+<title>s2&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M94,-114.3C83.43,-123.59 70.57,-134.91 59.33,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="58.22,-142.97 55.1,-148.51 60.99,-146.13 58.22,-142.97"/>
+</g>
+<!-- s6 -->
+<g id="node7" class="node">
+<title>s6</title>
+<path fill="#fae7c1" stroke="#8a8a8a" d="M218.75,-189C218.75,-189 178,-189 178,-189 172,-189 166,-183 166,-177 166,-177 166,-162 166,-162 166,-156 172,-150 178,-150 178,-150 218.75,-150 218.75,-150 224.75,-150 230.75,-156 230.75,-162 230.75,-162 230.75,-177 230.75,-177 230.75,-183 224.75,-189 218.75,-189"/>
+<text text-anchor="start" x="174" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="189.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="191.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="206.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="207.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›a</text>
+<text text-anchor="start" x="187.5" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="190.5" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s2&#45;&gt;s6 -->
+<g id="edge7" class="edge">
+<title>s2&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M136.75,-114.3C147.32,-123.59 160.18,-134.91 171.42,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="169.76,-146.13 175.65,-148.51 172.53,-142.97 169.76,-146.13"/>
+</g>
+<!-- s3&#45;&gt;s5 -->
+<g id="edge8" class="edge">
+<title>s3&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M177,-114.3C166.43,-123.59 153.57,-134.91 142.33,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="141.22,-142.97 138.1,-148.51 143.99,-146.13 141.22,-142.97"/>
+</g>
+<!-- s3&#45;&gt;s6 -->
+<g id="edge9" class="edge">
+<title>s3&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M198.38,-114.3C198.38,-122.75 198.38,-132.87 198.38,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="196.28,-142 198.38,-148 200.48,-142 196.28,-142"/>
+</g>
+<!-- s7 -->
+<g id="node8" class="node">
+<title>s7</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M135.75,-264C135.75,-264 95,-264 95,-264 89,-264 83,-258 83,-252 83,-252 83,-237 83,-237 83,-231 89,-225 95,-225 95,-225 135.75,-225 135.75,-225 141.75,-225 147.75,-231 147.75,-237 147.75,-237 147.75,-252 147.75,-252 147.75,-258 141.75,-264 135.75,-264"/>
+<text text-anchor="start" x="91" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="106.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="108.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="123.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="124.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›a</text>
+<text text-anchor="start" x="100" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="107.5" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">III</text>
+</g>
+<!-- s4&#45;&gt;s7 -->
+<g id="edge10" class="edge">
+<title>s4&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M53.75,-189.3C64.32,-198.59 77.18,-209.91 88.42,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="86.76,-221.13 92.65,-223.51 89.53,-217.97 86.76,-221.13"/>
+</g>
+<!-- s5&#45;&gt;s7 -->
+<g id="edge11" class="edge">
+<title>s5&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M115.38,-189.3C115.38,-197.75 115.38,-207.87 115.38,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="113.28,-217 115.38,-223 117.48,-217 113.28,-217"/>
+</g>
+<!-- s6&#45;&gt;s7 -->
+<g id="edge12" class="edge">
+<title>s6&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M177,-189.3C166.43,-198.59 153.57,-209.91 142.33,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="141.22,-217.97 138.1,-223.51 143.99,-221.13 141.22,-217.97"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-tadpole" hidden><svg 
+ viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>tadpole</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
+</g>
+<!-- c&#45;&gt;b -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M176.59,-21.24C168.41,-15.21 157.44,-9.67 147,-12.5 143.5,-13.45 139.98,-14.85 136.61,-16.48"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="134.94,-13.4 127.98,-21.38 138.4,-19.49 134.94,-13.4"/>
+<text text-anchor="middle" x="150.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-tadpole" hidden><svg 
+ viewBox="0.00 0.00 243.00 272.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 268)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M140,-39C140,-39 99.25,-39 99.25,-39 93.25,-39 87.25,-33 87.25,-27 87.25,-27 87.25,-12 87.25,-12 87.25,-6 93.25,0 99.25,0 99.25,0 140,0 140,0 146,0 152,-6 152,-12 152,-12 152,-27 152,-27 152,-33 146,-39 140,-39"/>
+<text text-anchor="start" x="95.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="111" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="112.5" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="127.5" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="129" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="108.75" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="111.75" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M57.25,-114C57.25,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 57.25,-75 57.25,-75 63.25,-75 69.25,-81 69.25,-87 69.25,-87 69.25,-102 69.25,-102 69.25,-108 63.25,-114 57.25,-114"/>
+<text text-anchor="start" x="10.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="26" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="27.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="42.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="44" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="8" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b} | {a,c}</text>
+<text text-anchor="start" x="26.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IUU</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M97.74,-39.3C86.91,-48.59 73.74,-59.91 62.23,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="61.07,-68.02 57.88,-73.52 63.8,-71.21 61.07,-68.02"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M140,-114C140,-114 99.25,-114 99.25,-114 93.25,-114 87.25,-108 87.25,-102 87.25,-102 87.25,-87 87.25,-87 87.25,-81 93.25,-75 99.25,-75 99.25,-75 140,-75 140,-75 146,-75 152,-81 152,-87 152,-87 152,-102 152,-102 152,-108 146,-114 140,-114"/>
+<text text-anchor="start" x="95.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="111" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="112.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="127.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="129" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="108.75" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="111.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M119.62,-39.3C119.62,-47.75 119.62,-57.87 119.62,-67.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="117.53,-67 119.63,-73 121.73,-67 117.53,-67"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M223,-114C223,-114 182.25,-114 182.25,-114 176.25,-114 170.25,-108 170.25,-102 170.25,-102 170.25,-87 170.25,-87 170.25,-81 176.25,-75 182.25,-75 182.25,-75 223,-75 223,-75 229,-75 235,-81 235,-87 235,-87 235,-102 235,-102 235,-108 229,-114 223,-114"/>
+<text text-anchor="start" x="178.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="194" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="195.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="210.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="212" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="191.75" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="194.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s0&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M141,-39.3C151.57,-48.59 164.43,-59.91 175.67,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="174.01,-71.13 179.9,-73.51 176.78,-67.97 174.01,-71.13"/>
+</g>
+<!-- s4 -->
+<g id="node5" class="node">
+<title>s4</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M56,-189C56,-189 15.25,-189 15.25,-189 9.25,-189 3.25,-183 3.25,-177 3.25,-177 3.25,-162 3.25,-162 3.25,-156 9.25,-150 15.25,-150 15.25,-150 56,-150 56,-150 62,-150 68,-156 68,-162 68,-162 68,-177 68,-177 68,-183 62,-189 56,-189"/>
+<text text-anchor="start" x="11.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="27" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="28.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="43.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="45" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="24.75" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="27.75" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1&#45;&gt;s4 -->
+<g id="edge4" class="edge">
+<title>s1&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M34.88,-114.3C35,-122.75 35.14,-132.87 35.26,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="33.16,-142.03 35.34,-148 37.36,-141.97 33.16,-142.03"/>
+</g>
+<!-- s5 -->
+<g id="node6" class="node">
+<title>s5</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M139,-189C139,-189 98.25,-189 98.25,-189 92.25,-189 86.25,-183 86.25,-177 86.25,-177 86.25,-162 86.25,-162 86.25,-156 92.25,-150 98.25,-150 98.25,-150 139,-150 139,-150 145,-150 151,-156 151,-162 151,-162 151,-177 151,-177 151,-183 145,-189 139,-189"/>
+<text text-anchor="start" x="94.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="110" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="111.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="126.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="128" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="107.38" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="110.75" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIO</text>
+</g>
+<!-- s1&#45;&gt;s5 -->
+<g id="edge5" class="edge">
+<title>s1&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M56.26,-114.3C66.95,-123.59 79.97,-134.91 91.34,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="89.73,-146.17 95.63,-148.52 92.48,-143 89.73,-146.17"/>
+</g>
+<!-- s2&#45;&gt;s4 -->
+<g id="edge6" class="edge">
+<title>s2&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M97.99,-114.3C87.3,-123.59 74.28,-134.91 62.91,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="61.77,-143 58.62,-148.52 64.52,-146.17 61.77,-143"/>
+</g>
+<!-- s6 -->
+<g id="node7" class="node">
+<title>s6</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M222,-189C222,-189 181.25,-189 181.25,-189 175.25,-189 169.25,-183 169.25,-177 169.25,-177 169.25,-162 169.25,-162 169.25,-156 175.25,-150 181.25,-150 181.25,-150 222,-150 222,-150 228,-150 234,-156 234,-162 234,-162 234,-177 234,-177 234,-183 228,-189 222,-189"/>
+<text text-anchor="start" x="177.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="193" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="194.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="209.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="211" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="190.75" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="193.75" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s2&#45;&gt;s6 -->
+<g id="edge7" class="edge">
+<title>s2&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M140.74,-114.3C151.09,-123.51 163.66,-134.7 174.69,-144.52"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="173.29,-146.08 179.16,-148.5 176.08,-142.95 173.29,-146.08"/>
+</g>
+<!-- s3&#45;&gt;s5 -->
+<g id="edge8" class="edge">
+<title>s3&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M180.99,-114.3C170.3,-123.59 157.28,-134.91 145.91,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="144.77,-143 141.62,-148.52 147.52,-146.17 144.77,-143"/>
+</g>
+<!-- s3&#45;&gt;s6 -->
+<g id="edge9" class="edge">
+<title>s3&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M202.37,-114.3C202.25,-122.75 202.11,-132.87 201.99,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="199.89,-141.97 201.91,-148 204.09,-142.03 199.89,-141.97"/>
+</g>
+<!-- s7 -->
+<g id="node8" class="node">
+<title>s7</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M139,-264C139,-264 98.25,-264 98.25,-264 92.25,-264 86.25,-258 86.25,-252 86.25,-252 86.25,-237 86.25,-237 86.25,-231 92.25,-225 98.25,-225 98.25,-225 139,-225 139,-225 145,-225 151,-231 151,-237 151,-237 151,-252 151,-252 151,-258 145,-264 139,-264"/>
+<text text-anchor="start" x="94.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="110" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="111.5" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="126.5" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="128" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="103.25" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="110.75" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">III</text>
+</g>
+<!-- s4&#45;&gt;s7 -->
+<g id="edge10" class="edge">
+<title>s4&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M57,-189.3C67.57,-198.59 80.43,-209.91 91.67,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="90.01,-221.13 95.9,-223.51 92.78,-217.97 90.01,-221.13"/>
+</g>
+<!-- s5&#45;&gt;s7 -->
+<g id="edge11" class="edge">
+<title>s5&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M118.62,-189.3C118.62,-197.75 118.62,-207.87 118.62,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="116.53,-217 118.63,-223 120.73,-217 116.53,-217"/>
+</g>
+<!-- s6&#45;&gt;s7 -->
+<g id="edge12" class="edge">
+<title>s6&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M180.25,-189.3C169.68,-198.59 156.82,-209.91 145.58,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="144.47,-217.97 141.35,-223.51 147.24,-221.13 144.47,-217.97"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-pincer" hidden><svg 
+ viewBox="0.00 0.00 137.00 113.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 109)">
+<title>pincer</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-87" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-81.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-55.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-60" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-54.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-28.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-81.27C58.59,-77.91 71.06,-73.57 82.21,-69.68"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="83.01,-73.11 91.3,-66.51 80.71,-66.5 83.01,-73.11"/>
+<text text-anchor="middle" x="71.25" y="-77.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- c&#45;&gt;b -->
+<g id="edge2" class="edge">
+<title>c&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-38.73C58.59,-42.09 71.06,-46.43 82.21,-50.32"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.71,-53.5 91.3,-53.49 83.01,-46.89 80.71,-53.5"/>
+<text text-anchor="middle" x="71.25" y="-51.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-pincer" hidden><svg 
+ viewBox="0.00 0.00 134.00 197.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 193)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M78,-39C78,-39 48,-39 48,-39 42,-39 36,-33 36,-27 36,-27 36,-12 36,-12 36,-6 42,0 48,0 48,0 78,0 78,0 84,0 90,-6 90,-12 90,-12 90,-27 90,-27 90,-33 84,-39 78,-39"/>
+<text text-anchor="start" x="46.88" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="62.62" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="64.12" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="52.12" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="55.12" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M42,-114C42,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 42,-75 42,-75 48,-75 54,-81 54,-87 54,-87 54,-102 54,-102 54,-108 48,-114 42,-114"/>
+<text text-anchor="start" x="10.88" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="26.62" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="28.12" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›b</text>
+<text text-anchor="start" x="16.12" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="19.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M53.73,-39.3C49.44,-48 44.27,-58.48 39.63,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="37.8,-66.84 37.03,-73.15 41.57,-68.7 37.8,-66.84"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M114,-114C114,-114 84,-114 84,-114 78,-114 72,-108 72,-102 72,-102 72,-87 72,-87 72,-81 78,-75 84,-75 84,-75 114,-75 114,-75 120,-75 126,-81 126,-87 126,-87 126,-102 126,-102 126,-108 120,-114 114,-114"/>
+<text text-anchor="start" x="82.88" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="98.62" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="100.12" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="88.12" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="91.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M72.27,-39.3C76.56,-48 81.73,-58.48 86.37,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="84.43,-68.7 88.97,-73.15 88.2,-66.84 84.43,-68.7"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M78,-189C78,-189 48,-189 48,-189 42,-189 36,-183 36,-177 36,-177 36,-162 36,-162 36,-156 42,-150 48,-150 48,-150 78,-150 78,-150 84,-150 90,-156 90,-162 90,-162 90,-177 90,-177 90,-183 84,-189 78,-189"/>
+<text text-anchor="start" x="46.88" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="62.62" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="64.12" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›b</text>
+<text text-anchor="start" x="47.62" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="55.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">III</text>
+</g>
+<!-- s1&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s1&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M36.27,-114.3C40.56,-123 45.73,-133.48 50.37,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="48.43,-143.7 52.97,-148.15 52.2,-141.84 48.43,-143.7"/>
+</g>
+<!-- s2&#45;&gt;s3 -->
+<g id="edge4" class="edge">
+<title>s2&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M89.73,-114.3C85.44,-123 80.27,-133.48 75.63,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="73.8,-141.84 73.03,-148.15 77.57,-143.7 73.8,-141.84"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-thorn" hidden><svg 
+ viewBox="0.00 0.00 137.00 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<title>thorn</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;a</title>
+<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M103.96,-50.04C102.52,-59.86 104.87,-69 111,-69 114.35,-69 116.58,-66.27 117.67,-62.18"/>
+<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="121.16,-62.56 117.97,-52.46 114.16,-62.34 121.16,-62.56"/>
+<text text-anchor="middle" x="111" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">B</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-thorn" hidden><svg 
+ viewBox="0.00 0.00 134.00 197.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 193)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M78,-39C78,-39 48,-39 48,-39 42,-39 36,-33 36,-27 36,-27 36,-12 36,-12 36,-6 42,0 48,0 48,0 78,0 78,0 84,0 90,-6 90,-12 90,-12 90,-27 90,-27 90,-33 84,-39 78,-39"/>
+<text text-anchor="start" x="46.5" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="62.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="63.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="56.25" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="57.75" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OI</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M42,-114C42,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 42,-75 42,-75 48,-75 54,-81 54,-87 54,-87 54,-102 54,-102 54,-108 48,-114 42,-114"/>
+<text text-anchor="start" x="10.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="26.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="27.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="20.25" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="21.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OI</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M53.73,-39.3C49.44,-48 44.27,-58.48 39.63,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="37.8,-66.84 37.03,-73.15 41.57,-68.7 37.8,-66.84"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" stroke-dasharray="5,2" d="M114,-114C114,-114 84,-114 84,-114 78,-114 72,-108 72,-102 72,-102 72,-87 72,-87 72,-81 78,-75 84,-75 84,-75 114,-75 114,-75 120,-75 126,-81 126,-87 126,-87 126,-102 126,-102 126,-108 120,-114 114,-114"/>
+<text text-anchor="start" x="82.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="98.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="99.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="92.25" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="93.75" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M72.27,-39.3C76.56,-48 81.73,-58.48 86.37,-67.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="84.43,-68.7 88.97,-73.15 88.2,-66.84 84.43,-68.7"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M78,-189C78,-189 48,-189 48,-189 42,-189 36,-183 36,-177 36,-177 36,-162 36,-162 36,-156 42,-150 48,-150 48,-150 78,-150 78,-150 84,-150 90,-156 90,-162 90,-162 90,-177 90,-177 90,-183 84,-189 78,-189"/>
+<text text-anchor="start" x="46.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="62.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="63.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="51.75" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="57.75" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">II</text>
+</g>
+<!-- s1&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s1&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M36.27,-114.3C40.56,-123 45.73,-133.48 50.37,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="48.43,-143.7 52.97,-148.15 52.2,-141.84 48.43,-143.7"/>
+</g>
+<!-- s2&#45;&gt;s3 -->
+<g id="edge4" class="edge">
+<title>s2&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M89.73,-114.3C85.44,-123 80.27,-133.48 75.63,-142.89"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="73.8,-141.84 73.03,-148.15 77.57,-143.7 73.8,-141.84"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-thorned-mirror" hidden><svg 
+ viewBox="0.00 0.00 173.75 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<title>thorned&#45;mirror</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;a</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M58.81,-49.66C57.22,-59.62 59.61,-69 66,-69 69.49,-69 71.79,-66.2 72.9,-62.03"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="76.39,-62.16 73.13,-52.09 69.4,-62 76.39,-62.16"/>
+<text text-anchor="middle" x="66" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge2" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge3" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-thorned-mirror" hidden><svg 
+ viewBox="0.00 0.00 242.25 272.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 268)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" stroke-dasharray="5,2" d="M138.25,-39C138.25,-39 96,-39 96,-39 90,-39 84,-33 84,-27 84,-27 84,-12 84,-12 84,-6 90,0 96,0 96,0 138.25,0 138.25,0 144.25,0 150.25,-6 150.25,-12 150.25,-12 150.25,-27 150.25,-27 150.25,-33 144.25,-39 138.25,-39"/>
+<text text-anchor="start" x="92" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="107.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="109.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="125" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="126.5" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="110.38" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="111.88" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UU</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M54.25,-114C54.25,-114 12,-114 12,-114 6,-114 0,-108 0,-102 0,-102 0,-87 0,-87 0,-81 6,-75 12,-75 12,-75 54.25,-75 54.25,-75 60.25,-75 66.25,-81 66.25,-87 66.25,-87 66.25,-102 66.25,-102 66.25,-108 60.25,-114 54.25,-114"/>
+<text text-anchor="start" x="8" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="23.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="25.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="41" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="42.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="15.12" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a} | {b}</text>
+<text text-anchor="start" x="27.88" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UU</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M95.49,-39.3C84.8,-48.59 71.78,-59.91 60.41,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="59.27,-68 56.12,-73.52 62.02,-71.17 59.27,-68"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M138.25,-114C138.25,-114 96,-114 96,-114 90,-114 84,-108 84,-102 84,-102 84,-87 84,-87 84,-81 90,-75 96,-75 96,-75 138.25,-75 138.25,-75 144.25,-75 150.25,-81 150.25,-87 150.25,-87 150.25,-102 150.25,-102 150.25,-108 144.25,-114 138.25,-114"/>
+<text text-anchor="start" x="92" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="107.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="109.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="125" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="126.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="110.38" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="111.88" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M117.12,-39.3C117.12,-47.75 117.12,-57.87 117.12,-67.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="115.03,-67 117.13,-73 119.23,-67 115.03,-67"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M222.25,-114C222.25,-114 180,-114 180,-114 174,-114 168,-108 168,-102 168,-102 168,-87 168,-87 168,-81 174,-75 180,-75 180,-75 222.25,-75 222.25,-75 228.25,-75 234.25,-81 234.25,-87 234.25,-87 234.25,-102 234.25,-102 234.25,-108 228.25,-114 222.25,-114"/>
+<text text-anchor="start" x="176" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="191.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="193.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="209" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="210.5" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="197.38" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{}</text>
+<text text-anchor="start" x="195.88" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UU</text>
+</g>
+<!-- s0&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s0&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M138.76,-39.3C149.45,-48.59 162.47,-59.91 173.84,-69.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="172.23,-71.17 178.13,-73.52 174.98,-68 172.23,-71.17"/>
+</g>
+<!-- s4 -->
+<g id="node5" class="node">
+<title>s4</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M54.25,-189C54.25,-189 12,-189 12,-189 6,-189 0,-183 0,-177 0,-177 0,-162 0,-162 0,-156 6,-150 12,-150 12,-150 54.25,-150 54.25,-150 60.25,-150 66.25,-156 66.25,-162 66.25,-162 66.25,-177 66.25,-177 66.25,-183 60.25,-189 54.25,-189"/>
+<text text-anchor="start" x="8" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="23.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="25.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="41" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="42.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›a</text>
+<text text-anchor="start" x="26.38" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="27.88" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">OI</text>
+</g>
+<!-- s1&#45;&gt;s4 -->
+<g id="edge4" class="edge">
+<title>s1&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M33.12,-114.3C33.12,-122.75 33.12,-132.87 33.12,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="31.03,-142 33.13,-148 35.23,-142 31.03,-142"/>
+</g>
+<!-- s5 -->
+<g id="node6" class="node">
+<title>s5</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M138.25,-189C138.25,-189 96,-189 96,-189 90,-189 84,-183 84,-177 84,-177 84,-162 84,-162 84,-156 90,-150 96,-150 96,-150 138.25,-150 138.25,-150 144.25,-150 150.25,-156 150.25,-162 150.25,-162 150.25,-177 150.25,-177 150.25,-183 144.25,-189 138.25,-189"/>
+<text text-anchor="start" x="92" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="107.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="109.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="125" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="126.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="110.38" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a}</text>
+<text text-anchor="start" x="111.88" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IO</text>
+</g>
+<!-- s1&#45;&gt;s5 -->
+<g id="edge5" class="edge">
+<title>s1&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M54.76,-114.3C65.45,-123.59 78.47,-134.91 89.84,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="88.23,-146.17 94.13,-148.52 90.98,-143 88.23,-146.17"/>
+</g>
+<!-- s2&#45;&gt;s4 -->
+<g id="edge6" class="edge">
+<title>s2&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M95.49,-114.3C84.8,-123.59 71.78,-134.91 60.41,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="59.27,-143 56.12,-148.52 62.02,-146.17 59.27,-143"/>
+</g>
+<!-- s6 -->
+<g id="node7" class="node">
+<title>s6</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" stroke-dasharray="5,2" d="M222.25,-189C222.25,-189 180,-189 180,-189 174,-189 168,-183 168,-177 168,-177 168,-162 168,-162 168,-156 174,-150 180,-150 180,-150 222.25,-150 222.25,-150 228.25,-150 234.25,-156 234.25,-162 234.25,-162 234.25,-177 234.25,-177 234.25,-183 228.25,-189 222.25,-189"/>
+<text text-anchor="start" x="176" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›a</text>
+<text text-anchor="start" x="191.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="193.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="209" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="210.5" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="194.38" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{b}</text>
+<text text-anchor="start" x="195.88" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">UI</text>
+</g>
+<!-- s2&#45;&gt;s6 -->
+<g id="edge7" class="edge">
+<title>s2&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M138.76,-114.3C149.45,-123.59 162.47,-134.91 173.84,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="172.23,-146.17 178.13,-148.52 174.98,-143 172.23,-146.17"/>
+</g>
+<!-- s3&#45;&gt;s5 -->
+<g id="edge8" class="edge">
+<title>s3&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M179.49,-114.3C168.8,-123.59 155.78,-134.91 144.41,-144.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="143.27,-143 140.12,-148.52 146.02,-146.17 143.27,-143"/>
+</g>
+<!-- s3&#45;&gt;s6 -->
+<g id="edge9" class="edge">
+<title>s3&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M201.12,-114.3C201.12,-122.75 201.12,-132.87 201.12,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="199.03,-142 201.13,-148 203.23,-142 199.03,-142"/>
+</g>
+<!-- s7 -->
+<g id="node8" class="node">
+<title>s7</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M138.25,-264C138.25,-264 96,-264 96,-264 90,-264 84,-258 84,-252 84,-252 84,-237 84,-237 84,-231 90,-225 96,-225 96,-225 138.25,-225 138.25,-225 144.25,-225 150.25,-231 150.25,-237 150.25,-237 150.25,-252 150.25,-252 150.25,-258 144.25,-264 138.25,-264"/>
+<text text-anchor="start" x="92" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›a</text>
+<text text-anchor="start" x="107.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="109.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="125" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="126.5" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›a</text>
+<text text-anchor="start" x="105.88" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="111.88" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">II</text>
+</g>
+<!-- s4&#45;&gt;s7 -->
+<g id="edge10" class="edge">
+<title>s4&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M54.76,-189.3C65.45,-198.59 78.47,-209.91 89.84,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="88.23,-221.17 94.13,-223.52 90.98,-218 88.23,-221.17"/>
+</g>
+<!-- s5&#45;&gt;s7 -->
+<g id="edge11" class="edge">
+<title>s5&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M117.12,-189.3C117.12,-197.75 117.12,-207.87 117.12,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="115.03,-217 117.13,-223 119.23,-217 115.03,-217"/>
+</g>
+<!-- s6&#45;&gt;s7 -->
+<g id="edge12" class="edge">
+<title>s6&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M179.49,-189.3C168.8,-198.59 155.78,-209.91 144.41,-219.79"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="143.27,-218 140.12,-223.52 146.02,-221.17 143.27,-218"/>
+</g>
+</g>
+</svg>
+</div>
+<div class="af-plate" id="af-runex" hidden><svg 
+ viewBox="0.00 0.00 299.75 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>runex</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#ffffa9" stroke="black" cx="192" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="192" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="150" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M129.14,-33C138.6,-33 150.61,-33 161.53,-33"/>
+<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="161.2,-36.5 171.2,-33 161.2,-29.5 161.2,-36.5"/>
+<text text-anchor="middle" x="151.5" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">B</text>
+</g>
+<!-- d -->
+<g id="node4" class="node">
+<title>d</title>
+<ellipse fill="#ffffa9" stroke="black" cx="273.75" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="273.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">d</text>
+<text text-anchor="middle" x="267.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- c&#45;&gt;d -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;d</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M210.3,-33C219.92,-33 232.14,-33 243.22,-33"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="243.06,-36.5 253.06,-33 243.06,-29.5 243.06,-36.5"/>
+<text text-anchor="middle" x="232.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+<!-- d&#45;&gt;c -->
+<g id="edge4" class="edge">
+<title>d&#45;&gt;c</title>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M259.48,-21.43C250.79,-15.26 239.05,-9.5 228,-12.5 224.5,-13.45 220.98,-14.85 217.61,-16.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="215.94,-13.4 208.98,-21.38 219.4,-19.49 215.94,-13.4"/>
+<text text-anchor="middle" x="232.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+</g>
+</g>
+</svg>
+</div>
+<div class="lat" id="lat-runex" hidden><svg 
+ viewBox="0.00 0.00 590.25 347.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 343)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#dff0d8" stroke="#8a8a8a" stroke-dasharray="5,2" d="M322.25,-39C322.25,-39 265,-39 265,-39 259,-39 253,-33 253,-27 253,-27 253,-12 253,-12 253,-6 259,0 265,0 265,0 322.25,0 322.25,0 328.25,0 334.25,-6 334.25,-12 334.25,-12 334.25,-27 334.25,-27 334.25,-33 328.25,-39 322.25,-39"/>
+<text text-anchor="start" x="261" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="276.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="278.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="293.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="294.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="309.75" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="311.25" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="267" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c} | {a,d}</text>
+<text text-anchor="start" x="283.12" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOUU</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M174.25,-114C174.25,-114 117,-114 117,-114 111,-114 105,-108 105,-102 105,-102 105,-87 105,-87 105,-81 111,-75 117,-75 117,-75 174.25,-75 174.25,-75 180.25,-75 186.25,-81 186.25,-87 186.25,-87 186.25,-102 186.25,-102 186.25,-108 180.25,-114 174.25,-114"/>
+<text text-anchor="start" x="113" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="128.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="130.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="145.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="146.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="161.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="163.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="129.88" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,d}</text>
+<text text-anchor="start" x="135.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIOI</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#b9b9b9" d="M255.13,-39.49C235.34,-49.25 211.12,-61.2 190.49,-71.37"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="189.74,-69.4 185.29,-73.94 191.6,-73.17 189.74,-69.4"/>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#dff0d8" stroke="#8a8a8a" stroke-dasharray="5,2" d="M273.25,-114C273.25,-114 216,-114 216,-114 210,-114 204,-108 204,-102 204,-102 204,-87 204,-87 204,-81 210,-75 216,-75 216,-75 273.25,-75 273.25,-75 279.25,-75 285.25,-81 285.25,-87 285.25,-87 285.25,-102 285.25,-102 285.25,-108 279.25,-114 273.25,-114"/>
+<text text-anchor="start" x="212" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="227.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="229.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="244.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="245.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="260.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="262.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="218" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c} | {a,d}</text>
+<text text-anchor="start" x="234.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOUU</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M281.01,-39.3C275.05,-48.17 267.86,-58.88 261.45,-68.43"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="259.82,-67.1 258.21,-73.25 263.3,-69.44 259.82,-67.1"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#fae7c1" stroke="#8a8a8a" d="M372.25,-114C372.25,-114 315,-114 315,-114 309,-114 303,-108 303,-102 303,-102 303,-87 303,-87 303,-81 309,-75 315,-75 315,-75 372.25,-75 372.25,-75 378.25,-75 384.25,-81 384.25,-87 384.25,-87 384.25,-102 384.25,-102 384.25,-108 378.25,-114 372.25,-114"/>
+<text text-anchor="start" x="311" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="326.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="328.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="343.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="344.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="359.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="361.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="332.38" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,d}</text>
+<text text-anchor="start" x="333.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOOI</text>
+</g>
+<!-- s0&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s0&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M306.5,-39.3C312.58,-48.17 319.91,-58.88 326.46,-68.43"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="324.64,-69.5 329.76,-73.26 328.11,-67.13 324.64,-69.5"/>
+</g>
+<!-- s4 -->
+<g id="node5" class="node">
+<title>s4</title>
+<path fill="#e2cff0" stroke="#8a8a8a" d="M471.25,-114C471.25,-114 414,-114 414,-114 408,-114 402,-108 402,-102 402,-102 402,-87 402,-87 402,-81 408,-75 414,-75 414,-75 471.25,-75 471.25,-75 477.25,-75 483.25,-81 483.25,-87 483.25,-87 483.25,-102 483.25,-102 483.25,-108 477.25,-114 471.25,-114"/>
+<text text-anchor="start" x="410" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="425.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="427.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="442.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="443.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="458.75" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="460.25" y="-100.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="431.75" y="-89.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="432.12" y="-80.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOIO</text>
+</g>
+<!-- s0&#45;&gt;s4 -->
+<g id="edge4" class="edge">
+<title>s0&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M332.38,-39.49C352.3,-49.25 376.69,-61.2 397.45,-71.37"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="396.39,-73.19 402.7,-73.94 398.24,-69.41 396.39,-73.19"/>
+</g>
+<!-- s5 -->
+<g id="node6" class="node">
+<title>s5</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M75.25,-189C75.25,-189 12,-189 12,-189 6,-189 0,-183 0,-177 0,-177 0,-162 0,-162 0,-156 6,-150 12,-150 12,-150 75.25,-150 75.25,-150 81.25,-150 87.25,-156 87.25,-162 87.25,-162 87.25,-177 87.25,-177 87.25,-183 81.25,-189 75.25,-189"/>
+<text text-anchor="start" x="11" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="26.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="28.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="43.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="44.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="59.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="61.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="8" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c} | {a,b,d}</text>
+<text text-anchor="start" x="33.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIUU</text>
+</g>
+<!-- s1&#45;&gt;s5 -->
+<g id="edge5" class="edge">
+<title>s1&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M119.09,-114.49C105.87,-123.95 89.77,-135.47 75.85,-145.44"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="74.91,-143.53 71.26,-148.72 77.36,-146.94 74.91,-143.53"/>
+</g>
+<!-- s6 -->
+<g id="node7" class="node">
+<title>s6</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M174.25,-189C174.25,-189 117,-189 117,-189 111,-189 105,-183 105,-177 105,-177 105,-162 105,-162 105,-156 111,-150 117,-150 117,-150 174.25,-150 174.25,-150 180.25,-150 186.25,-156 186.25,-162 186.25,-162 186.25,-177 186.25,-177 186.25,-183 180.25,-189 174.25,-189"/>
+<text text-anchor="start" x="113" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="128.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="130.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="145.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="146.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="161.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="163.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="129.88" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,d}</text>
+<text text-anchor="start" x="135.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIOI</text>
+</g>
+<!-- s1&#45;&gt;s6 -->
+<g id="edge6" class="edge">
+<title>s1&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M145.62,-114.3C145.62,-122.75 145.62,-132.87 145.62,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="143.53,-142 145.63,-148 147.73,-142 143.53,-142"/>
+</g>
+<!-- s7 -->
+<g id="node8" class="node">
+<title>s7</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M372.25,-189C372.25,-189 315,-189 315,-189 309,-189 303,-183 303,-177 303,-177 303,-162 303,-162 303,-156 309,-150 315,-150 315,-150 372.25,-150 372.25,-150 378.25,-150 384.25,-156 384.25,-162 384.25,-162 384.25,-177 384.25,-177 384.25,-183 378.25,-189 372.25,-189"/>
+<text text-anchor="start" x="311" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="326.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="328.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="343.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="344.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="359.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="361.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="327.88" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,d}</text>
+<text text-anchor="start" x="333.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIOI</text>
+</g>
+<!-- s1&#45;&gt;s7 -->
+<g id="edge7" class="edge">
+<title>s1&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M186.51,-110.99C189.26,-112.01 191.98,-113.02 194.62,-114 238.94,-130.34 250.31,-133.66 294.62,-150 295.04,-150.15 295.45,-150.31 295.87,-150.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="294.96,-152.36 301.32,-152.48 296.42,-148.42 294.96,-152.36"/>
+</g>
+<!-- s2&#45;&gt;s5 -->
+<g id="edge8" class="edge">
+<title>s2&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M203.74,-111C200.99,-112.02 198.27,-113.03 195.62,-114 176.62,-121 130.64,-137.46 94.19,-150.47"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="93.87,-148.36 88.93,-152.35 95.29,-152.31 93.87,-148.36"/>
+</g>
+<!-- s8 -->
+<g id="node9" class="node">
+<title>s8</title>
+<path fill="#fae7c1" stroke="#8a8a8a" d="M273.25,-189C273.25,-189 216,-189 216,-189 210,-189 204,-183 204,-177 204,-177 204,-162 204,-162 204,-156 210,-150 216,-150 216,-150 273.25,-150 273.25,-150 279.25,-150 285.25,-156 285.25,-162 285.25,-162 285.25,-177 285.25,-177 285.25,-183 279.25,-189 273.25,-189"/>
+<text text-anchor="start" x="212" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="227.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="229.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="244.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="245.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="260.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="262.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="233.38" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,d}</text>
+<text text-anchor="start" x="234.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOOI</text>
+</g>
+<!-- s2&#45;&gt;s8 -->
+<g id="edge9" class="edge">
+<title>s2&#45;&gt;s8</title>
+<path fill="none" stroke="#b9b9b9" d="M244.62,-114.3C244.62,-122.75 244.62,-132.87 244.62,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="242.53,-142 244.63,-148 246.73,-142 242.53,-142"/>
+</g>
+<!-- s9 -->
+<g id="node10" class="node">
+<title>s9</title>
+<path fill="#e2cff0" stroke="#8a8a8a" d="M471.25,-189C471.25,-189 414,-189 414,-189 408,-189 402,-183 402,-177 402,-177 402,-162 402,-162 402,-156 408,-150 414,-150 414,-150 471.25,-150 471.25,-150 477.25,-150 483.25,-156 483.25,-162 483.25,-162 483.25,-177 483.25,-177 483.25,-183 477.25,-189 471.25,-189"/>
+<text text-anchor="start" x="410" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="425.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="427.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="442.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="443.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="458.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="460.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="431.75" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="432.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOIO</text>
+</g>
+<!-- s2&#45;&gt;s9 -->
+<g id="edge10" class="edge">
+<title>s2&#45;&gt;s9</title>
+<path fill="none" stroke="#b9b9b9" d="M285.51,-110.99C288.26,-112.01 290.98,-113.02 293.62,-114 337.94,-130.34 349.31,-133.66 393.62,-150 394.04,-150.15 394.45,-150.31 394.87,-150.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="393.96,-152.36 400.32,-152.48 395.42,-148.42 393.96,-152.36"/>
+</g>
+<!-- s3&#45;&gt;s6 -->
+<g id="edge11" class="edge">
+<title>s3&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M302.74,-110.99C299.99,-112.01 297.27,-113.02 294.62,-114 250.31,-130.34 238.94,-133.66 194.62,-150 194.21,-150.15 193.8,-150.31 193.38,-150.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="192.83,-148.42 187.93,-152.48 194.29,-152.36 192.83,-148.42"/>
+</g>
+<!-- s3&#45;&gt;s8 -->
+<g id="edge12" class="edge">
+<title>s3&#45;&gt;s8</title>
+<path fill="none" stroke="#b9b9b9" d="M317.87,-114.49C305.15,-123.87 289.69,-135.27 276.26,-145.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="275.05,-143.46 271.47,-148.71 277.54,-146.84 275.05,-143.46"/>
+</g>
+<!-- s10 -->
+<g id="node11" class="node">
+<title>s10</title>
+<path fill="#f8cfc7" stroke="#8a8a8a" d="M570.25,-189C570.25,-189 513,-189 513,-189 507,-189 501,-183 501,-177 501,-177 501,-162 501,-162 501,-156 507,-150 513,-150 513,-150 570.25,-150 570.25,-150 576.25,-150 582.25,-156 582.25,-162 582.25,-162 582.25,-177 582.25,-177 582.25,-183 576.25,-189 570.25,-189"/>
+<text text-anchor="start" x="509" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="524.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="526.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="541.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="542.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="557.75" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="559.25" y="-175.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="526.25" y="-164.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c,d}</text>
+<text text-anchor="start" x="531.12" y="-155.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOII</text>
+</g>
+<!-- s3&#45;&gt;s10 -->
+<g id="edge13" class="edge">
+<title>s3&#45;&gt;s10</title>
+<path fill="none" stroke="#b9b9b9" d="M384.51,-110.99C387.26,-112.01 389.98,-113.02 392.62,-114 436.94,-130.34 448.31,-133.66 492.62,-150 493.04,-150.15 493.45,-150.31 493.87,-150.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="492.96,-152.36 499.32,-152.48 494.42,-148.42 492.96,-152.36"/>
+</g>
+<!-- s4&#45;&gt;s7 -->
+<g id="edge14" class="edge">
+<title>s4&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M416.87,-114.49C404.15,-123.87 388.69,-135.27 375.26,-145.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="374.05,-143.46 370.47,-148.71 376.54,-146.84 374.05,-143.46"/>
+</g>
+<!-- s4&#45;&gt;s9 -->
+<g id="edge15" class="edge">
+<title>s4&#45;&gt;s9</title>
+<path fill="none" stroke="#b9b9b9" d="M442.62,-114.3C442.62,-122.75 442.62,-132.87 442.62,-142.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="440.53,-142 442.63,-148 444.73,-142 440.53,-142"/>
+</g>
+<!-- s4&#45;&gt;s10 -->
+<g id="edge16" class="edge">
+<title>s4&#45;&gt;s10</title>
+<path fill="none" stroke="#b9b9b9" d="M468.38,-114.49C481.1,-123.87 496.56,-135.27 509.99,-145.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="508.71,-146.84 514.78,-148.71 511.2,-143.46 508.71,-146.84"/>
+</g>
+<!-- s11 -->
+<g id="node12" class="node">
+<title>s11</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M174.25,-264C174.25,-264 117,-264 117,-264 111,-264 105,-258 105,-252 105,-252 105,-237 105,-237 105,-231 111,-225 117,-225 117,-225 174.25,-225 174.25,-225 180.25,-225 186.25,-231 186.25,-237 186.25,-237 186.25,-252 186.25,-252 186.25,-258 180.25,-264 174.25,-264"/>
+<text text-anchor="start" x="113" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="128.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="130.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="145.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="146.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="161.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="163.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">d›c</text>
+<text text-anchor="start" x="129.88" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,d}</text>
+<text text-anchor="start" x="135.12" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIOI</text>
+</g>
+<!-- s5&#45;&gt;s11 -->
+<g id="edge17" class="edge">
+<title>s5&#45;&gt;s11</title>
+<path fill="none" stroke="#b9b9b9" d="M70.16,-189.49C83.38,-198.95 99.48,-210.47 113.4,-220.44"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="111.89,-221.94 117.99,-223.72 114.34,-218.53 111.89,-221.94"/>
+</g>
+<!-- s12 -->
+<g id="node13" class="node">
+<title>s12</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M273.25,-264C273.25,-264 216,-264 216,-264 210,-264 204,-258 204,-252 204,-252 204,-237 204,-237 204,-231 210,-225 216,-225 216,-225 273.25,-225 273.25,-225 279.25,-225 285.25,-231 285.25,-237 285.25,-237 285.25,-252 285.25,-252 285.25,-258 279.25,-264 273.25,-264"/>
+<text text-anchor="start" x="212" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="227.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="229.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="244.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="245.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">c›d</text>
+<text text-anchor="start" x="260.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="262.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="229.25" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="234.12" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIIO</text>
+</g>
+<!-- s5&#45;&gt;s12 -->
+<g id="edge18" class="edge">
+<title>s5&#45;&gt;s12</title>
+<path fill="none" stroke="#b9b9b9" d="M87.5,-186.14C124.81,-199.45 175.43,-217.57 195.62,-225 196.04,-225.15 196.45,-225.31 196.87,-225.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="195.96,-227.36 202.32,-227.48 197.42,-223.42 195.96,-227.36"/>
+</g>
+<!-- s6&#45;&gt;s11 -->
+<g id="edge19" class="edge">
+<title>s6&#45;&gt;s11</title>
+<path fill="none" stroke="#b9b9b9" d="M145.62,-189.3C145.62,-197.75 145.62,-207.87 145.62,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="143.53,-217 145.63,-223 147.73,-217 143.53,-217"/>
+</g>
+<!-- s13 -->
+<g id="node14" class="node">
+<title>s13</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M372.25,-264C372.25,-264 315,-264 315,-264 309,-264 303,-258 303,-252 303,-252 303,-237 303,-237 303,-231 309,-225 315,-225 315,-225 372.25,-225 372.25,-225 378.25,-225 384.25,-231 384.25,-237 384.25,-237 384.25,-252 384.25,-252 384.25,-258 378.25,-264 372.25,-264"/>
+<text text-anchor="start" x="311" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="326.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="328.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">b›c</text>
+<text text-anchor="start" x="343.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="344.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="359.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="361.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="327.88" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,d}</text>
+<text text-anchor="start" x="333.12" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIOI</text>
+</g>
+<!-- s6&#45;&gt;s13 -->
+<g id="edge20" class="edge">
+<title>s6&#45;&gt;s13</title>
+<path fill="none" stroke="#b9b9b9" d="M186.51,-185.99C189.26,-187.01 191.98,-188.02 194.62,-189 238.94,-205.34 250.31,-208.66 294.62,-225 295.04,-225.15 295.45,-225.31 295.87,-225.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="294.96,-227.36 301.32,-227.48 296.42,-223.42 294.96,-227.36"/>
+</g>
+<!-- s7&#45;&gt;s12 -->
+<g id="edge21" class="edge">
+<title>s7&#45;&gt;s12</title>
+<path fill="none" stroke="#b9b9b9" d="M317.87,-189.49C305.15,-198.87 289.69,-210.27 276.26,-220.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="275.05,-218.46 271.47,-223.71 277.54,-221.84 275.05,-218.46"/>
+</g>
+<!-- s7&#45;&gt;s13 -->
+<g id="edge22" class="edge">
+<title>s7&#45;&gt;s13</title>
+<path fill="none" stroke="#b9b9b9" d="M343.62,-189.3C343.62,-197.75 343.62,-207.87 343.62,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="341.53,-217 343.63,-223 345.73,-217 341.53,-217"/>
+</g>
+<!-- s8&#45;&gt;s11 -->
+<g id="edge23" class="edge">
+<title>s8&#45;&gt;s11</title>
+<path fill="none" stroke="#b9b9b9" d="M218.87,-189.49C206.15,-198.87 190.69,-210.27 177.26,-220.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="176.05,-218.46 172.47,-223.71 178.54,-221.84 176.05,-218.46"/>
+</g>
+<!-- s14 -->
+<g id="node15" class="node">
+<title>s14</title>
+<path fill="#f8cfc7" stroke="#8a8a8a" d="M471.25,-264C471.25,-264 414,-264 414,-264 408,-264 402,-258 402,-252 402,-252 402,-237 402,-237 402,-231 408,-225 414,-225 414,-225 471.25,-225 471.25,-225 477.25,-225 483.25,-231 483.25,-237 483.25,-237 483.25,-252 483.25,-252 483.25,-258 477.25,-264 471.25,-264"/>
+<text text-anchor="start" x="410" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">a›b</text>
+<text text-anchor="start" x="425.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="427.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="442.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="443.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="458.75" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="460.25" y="-250.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="427.25" y="-239.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c,d}</text>
+<text text-anchor="start" x="432.12" y="-230.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOII</text>
+</g>
+<!-- s8&#45;&gt;s14 -->
+<g id="edge24" class="edge">
+<title>s8&#45;&gt;s14</title>
+<path fill="none" stroke="#b9b9b9" d="M285.51,-185.99C288.26,-187.01 290.98,-188.02 293.62,-189 337.94,-205.34 349.31,-208.66 393.62,-225 394.04,-225.15 394.45,-225.31 394.87,-225.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="393.96,-227.36 400.32,-227.48 395.42,-223.42 393.96,-227.36"/>
+</g>
+<!-- s9&#45;&gt;s12 -->
+<g id="edge25" class="edge">
+<title>s9&#45;&gt;s12</title>
+<path fill="none" stroke="#b9b9b9" d="M401.74,-185.99C398.99,-187.01 396.27,-188.02 393.62,-189 349.31,-205.34 337.94,-208.66 293.62,-225 293.21,-225.15 292.8,-225.31 292.38,-225.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="291.83,-223.42 286.93,-227.48 293.29,-227.36 291.83,-223.42"/>
+</g>
+<!-- s9&#45;&gt;s14 -->
+<g id="edge26" class="edge">
+<title>s9&#45;&gt;s14</title>
+<path fill="none" stroke="#b9b9b9" d="M442.62,-189.3C442.62,-197.75 442.62,-207.87 442.62,-217.06"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="440.53,-217 442.63,-223 444.73,-217 440.53,-217"/>
+</g>
+<!-- s10&#45;&gt;s13 -->
+<g id="edge27" class="edge">
+<title>s10&#45;&gt;s13</title>
+<path fill="none" stroke="#b9b9b9" d="M500.74,-185.99C497.99,-187.01 495.27,-188.02 492.62,-189 448.31,-205.34 436.94,-208.66 392.62,-225 392.21,-225.15 391.8,-225.31 391.38,-225.46"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="390.83,-223.42 385.93,-227.48 392.29,-227.36 390.83,-223.42"/>
+</g>
+<!-- s10&#45;&gt;s14 -->
+<g id="edge28" class="edge">
+<title>s10&#45;&gt;s14</title>
+<path fill="none" stroke="#b9b9b9" d="M515.87,-189.49C503.15,-198.87 487.69,-210.27 474.26,-220.17"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="473.05,-218.46 469.47,-223.71 475.54,-221.84 473.05,-218.46"/>
+</g>
+<!-- s15 -->
+<g id="node16" class="node">
+<title>s15</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M322.25,-339C322.25,-339 265,-339 265,-339 259,-339 253,-333 253,-327 253,-327 253,-312 253,-312 253,-306 259,-300 265,-300 265,-300 322.25,-300 322.25,-300 328.25,-300 334.25,-306 334.25,-312 334.25,-312 334.25,-327 334.25,-327 334.25,-333 328.25,-339 322.25,-339"/>
+<text text-anchor="start" x="261" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">a›b</text>
+<text text-anchor="start" x="276.75" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="278.25" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">b›c</text>
+<text text-anchor="start" x="293.25" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="294.75" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">c›d</text>
+<text text-anchor="start" x="309.75" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00"> </text>
+<text text-anchor="start" x="311.25" y="-325.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">d›c</text>
+<text text-anchor="start" x="273.75" y="-314.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c,d}</text>
+<text text-anchor="start" x="283.12" y="-305.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIII</text>
+</g>
+<!-- s11&#45;&gt;s15 -->
+<g id="edge29" class="edge">
+<title>s11&#45;&gt;s15</title>
+<path fill="none" stroke="#b9b9b9" d="M184.12,-264.49C203.91,-274.25 228.13,-286.2 248.76,-296.37"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="247.65,-298.17 253.96,-298.94 249.51,-294.4 247.65,-298.17"/>
+</g>
+<!-- s12&#45;&gt;s15 -->
+<g id="edge30" class="edge">
+<title>s12&#45;&gt;s15</title>
+<path fill="none" stroke="#b9b9b9" d="M257.24,-264.3C263.2,-273.17 270.39,-283.88 276.8,-293.43"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="274.95,-294.44 280.04,-298.25 278.43,-292.1 274.95,-294.44"/>
+</g>
+<!-- s13&#45;&gt;s15 -->
+<g id="edge31" class="edge">
+<title>s13&#45;&gt;s15</title>
+<path fill="none" stroke="#b9b9b9" d="M330.75,-264.3C324.67,-273.17 317.34,-283.88 310.79,-293.43"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="309.14,-292.13 307.49,-298.26 312.61,-294.5 309.14,-292.13"/>
+</g>
+<!-- s14&#45;&gt;s15 -->
+<g id="edge32" class="edge">
+<title>s14&#45;&gt;s15</title>
+<path fill="none" stroke="#b9b9b9" d="M403.87,-264.49C383.95,-274.25 359.56,-286.2 338.8,-296.37"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="338.01,-294.41 333.55,-298.94 339.86,-298.19 338.01,-294.41"/>
+</g>
+</g>
+</svg>
+</div></div>
+    <p class="tagline" id="tagline"></p>
+    <div class="phen" id="phen"></div>
+    <p class="caption" id="caption"></p>
+    <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
+    force (suspended in red), preferred extensions, grounded labeling. Pastel =
+    equal-solution plateau, dashed = three-valued state.</p>
+  </div>
+  <div class="right" id="right"></div>
+</div>
+
+<script>
+const DATA = {"chain": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s3"], "edges": ["s0->s1", "s2->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "mirror": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "cycle3": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s1", "s5", "s4", "s7"], "edges": ["s1->s4", "s5->s7"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "tadpole": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "pincer": {"Domino": {"nodes": ["s1", "s3"], "edges": ["s1->s3"], "caption": "One suspension (c&rsaquo;b) changes the grounded label of 1/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (c&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorn": {"Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (b&rsaquo;a) changes the grounded label of 1/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorned-mirror": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Phoenix": {"nodes": ["s0", "s3", "s6"], "edges": ["s0->s3", "s3->s6"], "caption": "Extension {b} is alive, dies, and is reborn along this chain \u2014 solutions can return from the dead."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "runex": {"Hydra": {"nodes": ["s1", "s5"], "edges": ["s1->s5"], "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/4 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s5"], "edges": ["s0->s1", "s2->s5"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s4", "s7", "s12"], "edges": ["s4->s7", "s7->s12"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}}, NAMES = {"chain": "Chain", "mirror": "Mirror", "cycle3": "Cycle\u2083", "tadpole": "Tadpole", "pincer": "Pincer", "thorn": "Thorn", "thorned-mirror": "Thorned Mirror", "runex": "Running example"}, TAGS = {"chain": "the reinstatement chain \u2014 the star witness", "mirror": "mutual attack, maximal amplification", "cycle3": "the falling cycle \u2014 Domino 3/3", "tadpole": "chain into a mirror \u2014 the Hydra habitat", "pincer": "two attackers, one target \u2014 pure Shadow", "thorn": "self-attack + attack \u2014 lex-minimal Shadow", "thorned-mirror": "lex-minimal Hydra, Phoenix and Chameleon in one graph", "runex": "F\u2093 of the paper: a\u2192b\u2192c\u21c4d, Table 2 / Fig. 2"};
+const plates = document.getElementById("plates");
+const right = document.getElementById("right");
+const phen = document.getElementById("phen");
+const cap = document.getElementById("caption");
+const tag = document.getElementById("tagline");
+let cur = null;
+
+// move lattice panels into the right pane
+document.querySelectorAll(".lat").forEach(el => right.appendChild(el));
+
+function titleIndex(latEl) {
+  const map = {};
+  latEl.querySelectorAll("g.node, g.edge").forEach(g => {
+    const t = g.querySelector("title");
+    if (t) map[t.textContent.trim()] = g;
+  });
+  return map;
+}
+
+function clearHl(latEl) {
+  latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
+    g.classList.remove("hl", "dim"));
+}
+
+function showPhen(key) {
+  const latEl = document.getElementById("lat-" + cur);
+  clearHl(latEl);
+  phen.querySelectorAll(".ph").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.p === key ? "true" : "false"));
+  if (!key) { cap.innerHTML = ""; return; }
+  const w = DATA[cur][key];
+  const map = titleIndex(latEl);
+  const lit = new Set([...w.nodes, ...w.edges]);
+  latEl.querySelectorAll("g.node, g.edge").forEach(g => {
+    const t = g.querySelector("title");
+    const id = t ? t.textContent.trim() : "";
+    if (lit.has(id)) g.classList.add("hl"); else g.classList.add("dim");
+  });
+  cap.innerHTML = "<b>" + key + ".</b> " + w.caption;
+}
+
+function showSpec(k) {
+  cur = k;
+  document.querySelectorAll(".spec").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
+  document.querySelectorAll(".af-plate").forEach(el =>
+    el.hidden = el.id !== "af-" + k);
+  document.querySelectorAll(".lat").forEach(el => {
+    el.hidden = el.id !== "lat-" + k;
+    clearHl(el);
+  });
+  tag.textContent = TAGS[k];
+  phen.innerHTML = "";
+  Object.keys(DATA[k]).forEach(p => {
+    const b = document.createElement("button");
+    b.className = "ph"; b.dataset.p = p; b.textContent = p;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    phen.appendChild(b);
+  });
+  cap.innerHTML = "Click a phenomenon to light up its witness.";
+}
+
+document.querySelectorAll(".spec").forEach(b =>
+  b.onclick = () => showSpec(b.dataset.k));
+showSpec("tadpole");
+showPhen("Hydra");
+</script>
+</body></html>

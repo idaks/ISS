@@ -1,4 +1,4 @@
-digraph "CHAIN" {
+digraph "chain" {
   rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
   a [fillcolor="#40CFFF", xlabel="IN"];
   b [fillcolor="#FFB763", xlabel="OUT"];

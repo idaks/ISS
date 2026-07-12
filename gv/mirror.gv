@@ -1,4 +1,4 @@
-digraph "MIRROR" {
+digraph "mirror" {
   rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
   a [fillcolor="#FFFFA9", xlabel="UNDEC"];
   b [fillcolor="#FFFFA9", xlabel="UNDEC"];
