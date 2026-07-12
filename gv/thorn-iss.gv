@@ -2,12 +2,12 @@ digraph iss {
   rankdir=BT; bgcolor="transparent"; fontname="Helvetica";
   node [shape=box, style="rounded,filled", fontname="Helvetica",        fontsize=11, color="#8A8A8A", penwidth=1];
   edge [color="#B9B9B9", arrowsize=0.6, penwidth=1];
-  s0 [label=<<FONT COLOR="#333333">a&#8250;a</FONT>&#8201;<FONT COLOR="#333333">b&#8250;a</FONT><BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
-  s1 [label=<<FONT COLOR="#C0392B">a&#8250;a</FONT>&#8201;<FONT COLOR="#333333">b&#8250;a</FONT><BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
-  s2 [label=<<FONT COLOR="#333333">a&#8250;a</FONT>&#8201;<FONT COLOR="#C0392B">b&#8250;a</FONT><BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
-  s3 [label=<<FONT COLOR="#C0392B">a&#8250;a</FONT>&#8201;<FONT COLOR="#C0392B">b&#8250;a</FONT><BR/>{a,b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">II</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
-  s0 -> s1;
-  s0 -> s2;
-  s1 -> s3;
-  s2 -> s3;
+  s0 [label=<<B>0</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>a&#8201;b<FONT COLOR="#333333">&#8594;</FONT>a<BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
+  s1 [label=<<B>1</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>a&#8201;b<FONT COLOR="#333333">&#8594;</FONT>a<BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
+  s2 [label=<<B>2</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>a&#8201;b<FONT COLOR="#C0392B">&#8594;</FONT>a<BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
+  s3 [label=<<B>3</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>a&#8201;b<FONT COLOR="#C0392B">&#8594;</FONT>a<BR/>{a,b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">II</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
+  s0 -> s1 [color="#c0c0c0"];
+  s0 -> s2 [color="#7a9bbf"];
+  s1 -> s3 [color="#7a9bbf"];
+  s2 -> s3 [color="#c0b820"];
 }

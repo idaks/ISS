@@ -1,0 +1,9 @@
+digraph "dung-negotiation" {
+  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
+  i1 [fillcolor="#40CFFF", xlabel="IN"];
+  i2 [fillcolor="#40CFFF", xlabel="IN"];
+  a [fillcolor="#FFB763", xlabel="OUT"];
+  i1 -> a [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+  a -> i1 [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
+  i2 -> a [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+}

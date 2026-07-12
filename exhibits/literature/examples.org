@@ -1,0 +1,147 @@
+#+TITLE: The Literature Cage — example AFs harvested from argumentation papers
+#+DATE: 2026-07-13
+#+HOST: lism07-ludaesch
+#+AGENT: Claude Code — Fable 5, model id claude-fable-5
+
+Example argumentation frameworks harvested from the literature (local
+PDFs: Zotero library + =ISS/related-work/=), rendered with the clingo
+pipeline (grounded labels + S/F/B/U attack types) and re-examined with
+the ISS phenomenon detectors. Each entry: the AF, where it appears,
+what the paper uses it for, and what the ISS lens finds in it.
+
+Regenerate plates + scans: =PYTHONPATH=.:asp python3
+exhibits/literature/harvest.py= (from repo root).
+
+* Dung 1995 (AIJ 77) — the founding examples
+
+** dung-negotiation — the government-recognition exchange
+- AF :: i1 ⇄ a, i2 → a   [[file:dung-negotiation.svg]]
+- Where :: Ex. 1 (prose, p. 322), formalized Ex. 3; extensions Ex. 8;
+  grounded fixpoint Ex. 21.
+- Used for :: the paper's running motivating example ("the one who has
+  the last word laughs best"); unique preferred = grounded = {i1, i2}.
+- Reading :: i1 = "my government cannot negotiate with yours: yours
+  doesn't recognize mine"; a = "yours doesn't recognize mine either";
+  i2 = "your government is a terrorist government".
+- ISS lens :: *Hydra, Shadow, Chameleon(skep)*, Domino 2/3, plateau
+  compression 2.0x. Dung's very first example already contains three
+  ISS creatures.
+
+** dung-nixon — the Nixon diamond
+- AF :: a ⇄ b   [[file:dung-nixon.svg]]
+- Where :: Ex. 9 (p. 327), Ex. 22 (p. 330), Thm. 25(1).
+- Used for :: two preferred extensions {a}, {b} (credulous
+  multiplicity); grounded empty (skeptic commits to nothing); complete
+  need not be preferred.
+- Reading :: a = "Nixon is anti-pacifist (republican)"; b = "Nixon is
+  a pacifist (quaker)".
+- ISS lens :: Domino 2/2, Chameleon(cred) — this is our *Mirror*
+  specimen, verbatim.
+
+** dung-self-attack — the self-attacker
+- AF :: a → a   [[file:dung-self-attack.svg]]
+- Where :: proof of Lem. 15 (p. 328); "anomalies" discussion p. 331
+  (= logic program p ← not p).
+- Used for :: preferred extension (∅) that is not stable; stable ⊊
+  preferred; motivates coherent AFs.
+- ISS lens :: the 1-state-pair ISS; suspending the self-attack is the
+  minimal "un-anomaly" intervention (Domino 1/1).
+
+** dung-dispute-chain — the A0…A3 dispute
+- AF :: a3 → a2 → a1 → a0   [[file:dung-dispute-chain.svg]]
+- Where :: Sec. 2.3 (p. 332), before Def. 32.
+- Used for :: motivates indirect attack/defense and controversial
+  arguments ("if we stop here, A0 is defeated").
+- ISS lens :: Domino 3/4, Shadow, Chameleon(skep), compression 1.6x —
+  the length-3 chain is one step up from our *Chain* specimen.
+
+* Boella, Kaci & van der Torre 2009 (ECSQARU) — deletion dynamics
+
+The closest published relative of attack suspension: which attack
+deletions leave the grounded extension unchanged ("abstraction
+principles"). Their counterexamples are, in ISS terms, witnesses that
+S-attacks are not solution-preserving.
+
+** boella-3cycle-reinstate — the AR(A) counterexample
+- AF :: a → b, b ⇄ c   [[file:boella-3cycle-reinstate.svg]]
+- Where :: proof of Prop. 2 (p. 113).
+- Used for :: refutes the AR(A) principle: c is accepted only
+  *because* b is rejected; deleting a→b shrinks the grounded extension
+  from {a,c} to {a}.
+- ISS lens :: *this is our Tadpole specimen, verbatim* — Hydra,
+  Shadow, Chameleon(skep), Domino 2/3. The 2009 deletion-dynamics
+  literature was already probing the graph the exhaustive specimen
+  search rediscovers.
+
+** boella-floating-defeat — grounded vs skeptical-preferred separator
+- AF :: a ⇄ b, a → c, b → c, c → d   [[file:boella-floating-defeat.svg]]
+- Where :: proof of Lem. 2 (p. 112); reused after Prop. 2 (p. 114).
+- Used for :: separates grounded from skeptical preferred (floating
+  defeat: grounded all-undecided, skeptical preferred {d}); refutes UA
+  and UU(U) for skeptical preferred.
+- ISS lens :: Domino 4/4 (one cut decides everything), Shadow,
+  Chameleon(skep), compression 2.0x.
+
+** boella-cascade — the AR(U) counterexample
+- AF :: a → b → e, b ⇄ c, c ⇄ d   [[file:boella-cascade.svg]]
+- Where :: proof of Prop. 2 (p. 113).
+- Used for :: refutes conditional AR(U): b's rejection props up e's
+  acceptance; deleting a→b collapses the grounded extension from
+  {a,e} to {a}.
+- ISS lens :: Hydra, Shadow, Chameleon(skep), Domino 4/5, compression
+  4.0x — the richest Boella specimen.
+
+* Doutre & Mailly 2018 (Argument & Computation 9) — dynamics survey
+
+** dm-seven-chain — the survey's running example
+- AF :: a1 → a2 → a3 ⇄ a4 → a5 → a6 → a7 → a5   [[file:dm-seven-chain.svg]]
+- Where :: Ex. 1 / Fig. 2 (p. 226); extensions Ex. 2–3; enforcement by
+  semantic change Ex. 7 / Fig. 7 (p. 232).
+- Used for :: running example of an argumentation system (stable =
+  {{a1,a4,a6}}; preferred adds {a1,a3}); then: enforcing E = {a1,a3}
+  needs *zero* graph changes if one may switch stable → preferred —
+  their "semantic change" enforcement.
+- ISS lens :: Hydra, Shadow, Chameleon(skep), Domino 6/7, compression
+  4.7x over 2^8 = 256 states — the largest cage inhabitant.
+
+** dm-enforcement — the Baumann–Brewka vs Coste-Marquis contrast
+- AF :: a1 → a2 → a4, a1 → a3 → a4   [[file:dm-enforcement.svg]]
+- Where :: Ex. 5 / Fig. 5 (p. 231) and Ex. 6 / Fig. 6 (p. 232).
+- Used for :: one goal E = {a2,a3}, two enforcement styles: normal
+  expansion (add new argument b attacking a1; Baumann & Brewka) vs
+  argument-fixed attack revision (add a2→a1; Coste-Marquis et al.).
+  Note both changes are *additions* — ISS suspension is the
+  complementary move.
+- ISS lens :: Domino 2/4, Shadow, Chameleon(skep), compression 2.3x.
+
+* Baumeister et al. 2021 (AIJ 295) — incomplete AFs
+
+** baum-running — the IAF running example (its complete base AF)
+- AF :: a→b, b⇄c, c→e, d→c, d→f, e→d, f→d, g→e, g→g
+  [[file:baum-running.svg]]
+- Where :: Ex. 1 / Fig. 1 (complete AF); Ex. 8 / Fig. 3 makes it
+  incomplete (uncertain arguments {a, g}, uncertain attack (f,d));
+  Ex. 10 / Fig. 4 works all 2^3 = 8 completions.
+- Used for :: the paper's central example: grounded {a}, preferred
+  {a,c,f}, no stable (self-attacker g); then possible/necessary
+  acceptance over the completion set.
+- ISS lens :: *Hydra, Phoenix, Shadow, Chameleon(skep)* — all four
+  creatures in one published example — Domino 6/7, compression 8.3x
+  over 2^10 = 1024 states. Also a nice bridge: their completion
+  lattice (Fig. 4) and our suspension lattice are the same object
+  read in different coordinates (cf. Sec. 2 of the ISS paper).
+
+* Bowers, Xia & Ludäscher 2024 (SAFA) — the skeptic's game
+
+** sag-winmove — the win-move game's dual attack graph
+- AF :: 13 arguments, 18 attacks (reverse of the game graph of
+  Fig. 1a)   [[file:sag-winmove.svg]]
+- Where :: Fig. 1 (game) and Fig. 2 (AF + grounded labeling +
+  provenance), running example throughout.
+- Used for :: the WM–AF duality (reverse edges: solved game =
+  grounded labeling, WON=OUT, LOST=IN, DRAWN=UNDEC), game provenance
+  (win/loss lengths), and concrete Skeptic's-game plays.
+- ISS lens :: lattice sweep skipped (2^18 states); the plate shows
+  the grounded labeling and S/F/B/U types — the drawn region
+  {k,l,m,n} is the U-attack habitat where suspensions stay monotone
+  (Prop. U-attack monotonicity of the ISS paper).

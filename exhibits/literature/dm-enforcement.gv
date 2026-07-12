@@ -1,0 +1,11 @@
+digraph "dm-enforcement" {
+  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
+  a1 [fillcolor="#40CFFF", xlabel="IN"];
+  a2 [fillcolor="#FFB763", xlabel="OUT"];
+  a3 [fillcolor="#FFB763", xlabel="OUT"];
+  a4 [fillcolor="#40CFFF", xlabel="IN"];
+  a1 -> a3 [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+  a1 -> a2 [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+  a2 -> a4 [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
+  a3 -> a4 [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
+}

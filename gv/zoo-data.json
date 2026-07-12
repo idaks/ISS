@@ -291,11 +291,11 @@
    "nodes": [
     "s4",
     "s7",
-    "s12"
+    "s13"
    ],
    "edges": [
     "s4->s7",
-    "s7->s12"
+    "s7->s13"
    ],
    "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }

@@ -20,6 +20,12 @@ import iss_explore
 iss_clingo.patch()
 
 PASTELS = ["#D8E9F8", "#DFF0D8", "#FAE7C1", "#E2CFF0", "#F8CFC7"]
+EDGE_TYPE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "B": "#c0c0c0", "U": "#c0b820"}
+
+
+def attack_type(lab, x, y):
+    pair = lab[x] + lab[y]
+    return {"IO": "S", "OI": "F", "UU": "U"}.get(pair, "B")
 
 # structural specimen names (concepts keep the creature names)
 SPECIMENS = [
@@ -37,17 +43,39 @@ SPECIMENS = [
 
 
 def glyph_label(iss, D):
-    """State label: each attack as x>y, suspended ones red."""
-    parts = []
-    for i, (x, y) in enumerate(iss.edge):
-        col = "#C0392B" if i in D else "#333333"
-        parts.append(f'<FONT COLOR="{col}">{x}&#8250;{y}</FONT>')
-    return "&#8201;".join(parts)
+    """State label a&rarr;b&rarr;c&larr;&rarr;d (Fig. 2 style): chain-composed,
+    mutual pairs as &larr;&rarr;, suspended arrows red."""
+    edges = list(iss.edge)
+    done, segs = set(), []          # segs: (start, html, end)
+    for i, (x, y) in enumerate(edges):
+        if i in done:
+            continue
+        rev = next((j for j, (u, v) in enumerate(edges)
+                    if j != i and (u, v) == (y, x)), None)
+        ci = "#C0392B" if i in D else "#333333"
+        if rev is not None and rev not in done and x != y:
+            cj = "#C0392B" if rev in D else "#333333"
+            segs.append((x, f'{x}<FONT COLOR="{cj}">&#8592;</FONT>'
+                            f'<FONT COLOR="{ci}">&#8594;</FONT>{y}', y))
+            done.add(rev)
+        else:
+            segs.append((x, f'{x}<FONT COLOR="{ci}">&#8594;</FONT>{y}', y))
+        done.add(i)
+    out = []                        # merge consecutive segs sharing a letter
+    for start, html, end in segs:
+        if out and out[-1][1] == start:
+            prev_html, _ = out[-1]
+            out[-1] = (prev_html + html[len(start):], end)
+        else:
+            out.append((html, end))
+    return "&#8201;".join(h for h, _ in out)
 
 
 def build(name, args, attacks, outdir):
     iss = iss_explore.ISS(name, args, attacks)
     states = sorted(iss.states, key=lambda D: (len(D), sorted(D)))
+    if name == "runex":                 # Table 2 numbering (12 <-> 13 swap)
+        states[12], states[13] = states[13], states[12]
     idx = {D: i for i, D in enumerate(states)}
     plateaus = sorted(iss.plateaus(), key=len, reverse=True)
     plat_of = {D: i for i, c in enumerate(plateaus) for D in c}
@@ -68,13 +96,17 @@ def build(name, args, attacks, outdir):
         g = "".join(iss._grd[D][a] for a in iss.args)
         style = "rounded,filled,dashed" if "U" in g else "rounded,filled"
         lines.append(
-            f'  s{idx[D]} [label=<{glyph_label(iss, D)}<BR/>{slabel(D)}<BR/>'
+            f'  s{idx[D]} [label=<<B>{idx[D]}</B>&nbsp; {glyph_label(iss, D)}'
+            f'<BR/>{slabel(D)}<BR/>'
             f'<FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">{g}</FONT>>, '
             f'fillcolor="{fill_of.get(plat_of[D], "#FFFFFF")}", style="{style}"];')
     for D in states:
+        lab = iss._grd[D]
         for j in range(iss.m):
             if j not in D:
-                lines.append(f'  s{idx[D]} -> s{idx[D | {j}]};')
+                t = attack_type(lab, *iss.edge[j])
+                lines.append(f'  s{idx[D]} -> s{idx[D | {j}]} '
+                             f'[color="{EDGE_TYPE_COLOR[t]}"];')
     lines.append("}")
     base = os.path.join(outdir, f"{name}-iss")
     open(base + ".gv", "w").write("\n".join(lines) + "\n")
