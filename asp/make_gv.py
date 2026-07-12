@@ -16,8 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iss_clingo import asp_grounded
 import iss_explore
 
-EDGE_COLOR = {"S": "#4477aa", "F": "#ee7733", "B": "#888888", "U": "#999933"}
-NODE_FILL = {"I": "#cceecc", "O": "#eecccc", "U": "#eeeecc"}
+EDGE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "B": "#c0c0c0", "U": "#c0b820"}
+NODE_FILL = {"I": "#40CFFF", "O": "#FFB763", "U": "#FFFFA9"}
 
 SPECIMENS = list(iss_explore.ATLAS) + [
     ("CHAIN",       ("a", "b", "c"), (("a", "b"), ("b", "c"))),

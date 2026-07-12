@@ -3,7 +3,7 @@
 :root {
   --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63; --line: #d8ddd6;
   --plate: #fdfdfb; --plate-line: #ccd2ca;
-  --s: #4477aa; --f: #ee7733; --u: #999933; --b: #888888;
+  --s: #7a9bbf; --f: #c49055; --u: #c0b820; --b: #c0c0c0;
   --chip-bg: #e9ece6; --ok: #3a7d44;
 }
 @media (prefers-color-scheme: dark) {
@@ -33,6 +33,15 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; font-weight: 600;
   border-bottom: 1px solid var(--line); margin-bottom: 2rem; font-size: .85rem; }
 .legend span { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); }
 .swatch { width: 1.6rem; height: 0; border-top: 3px solid; display: inline-block; }
+.dot { width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid #333;
+  display: inline-block; }
+.detail { margin-top: 3rem; border: 1px solid var(--line); }
+.detail-plate { background: var(--plate); padding: 1.4rem 1rem;
+  display: flex; justify-content: center; border-bottom: 1px solid var(--plate-line); }
+.detail-plate svg { max-width: 100%; height: auto; max-height: 30rem; }
+.detail-body { padding: 1rem 1.25rem 1.3rem; }
+.detail-body h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.detail-body p { max-width: 46rem; margin: .3rem 0; font-size: .95rem; }
 
 .zoo { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
   gap: 1.5rem; }
@@ -79,6 +88,9 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
   <span><span class="swatch" style="border-color:var(--f)"></span>F-attack (OUT→IN)</span>
   <span><span class="swatch" style="border-color:var(--u)"></span>U-attack (UNDEC→UNDEC)</span>
   <span><span class="swatch" style="border-color:var(--b)"></span>B-attack (target decided)</span>
+  <span><span class="dot" style="background:#40CFFF"></span>IN</span>
+  <span><span class="dot" style="background:#FFB763"></span>OUT</span>
+  <span><span class="dot" style="background:#FFFFA9"></span>UNDEC</span>
 </div>
 
 <div class="zoo">
@@ -92,37 +104,37 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#cceecc" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 <text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#ee7733" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
-<polygon fill="#ee7733" stroke="#ee7733" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
-<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#ee7733">F</text>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
 </g>
 </g>
 </svg>
@@ -146,30 +158,30 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
-<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
-<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -192,44 +204,44 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-70" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-70" rx="18" ry="18"/>
 <text text-anchor="middle" x="147.75" y="-64.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="105.75" y="-89.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M82.76,-40.31C93.35,-45.23 107.59,-51.83 119.94,-57.56"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="118.29,-60.65 128.83,-61.69 121.23,-54.3 118.29,-60.65"/>
-<text text-anchor="middle" x="106.88" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M82.76,-40.31C93.35,-45.23 107.59,-51.83 119.94,-57.56"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="118.29,-60.65 128.83,-61.69 121.23,-54.3 118.29,-60.65"/>
+<text text-anchor="middle" x="106.88" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#eeeecc" stroke="black" cx="229.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="229.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="229.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 <text text-anchor="middle" x="187.5" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M164.51,-62.69C175.1,-57.77 189.34,-51.17 201.69,-45.44"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="202.98,-48.7 210.58,-41.31 200.04,-42.35 202.98,-48.7"/>
-<text text-anchor="middle" x="188.62" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M164.51,-62.69C175.1,-57.77 189.34,-51.17 201.69,-45.44"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="202.98,-48.7 210.58,-41.31 200.04,-42.35 202.98,-48.7"/>
+<text text-anchor="middle" x="188.62" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- c&#45;&gt;a -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;a</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M211.22,-30.73C198.64,-29.19 181.17,-27.3 165.75,-26.5 149.77,-25.67 145.73,-25.67 129.75,-26.5 118.91,-27.06 107.05,-28.16 96.59,-29.3"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="96.21,-25.82 86.68,-30.45 97.02,-32.77 96.21,-25.82"/>
-<text text-anchor="middle" x="147.75" y="-30.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M211.22,-30.73C198.64,-29.19 181.17,-27.3 165.75,-26.5 149.77,-25.67 145.73,-25.67 129.75,-26.5 118.91,-27.06 107.05,-28.16 96.59,-29.3"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="96.21,-25.82 86.68,-30.45 97.02,-32.77 96.21,-25.82"/>
+<text text-anchor="middle" x="147.75" y="-30.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -253,44 +265,44 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#cceecc" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 <text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#ee7733" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
-<polygon fill="#ee7733" stroke="#ee7733" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
-<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#ee7733">F</text>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
 </g>
 <!-- c&#45;&gt;b -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;b</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M176.59,-21.24C168.41,-15.21 157.44,-9.67 147,-12.5 143.5,-13.45 139.98,-14.85 136.61,-16.48"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="134.94,-13.4 127.98,-21.38 138.4,-19.49 134.94,-13.4"/>
-<text text-anchor="middle" x="150.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M176.59,-21.24C168.41,-15.21 157.44,-9.67 147,-12.5 143.5,-13.45 139.98,-14.85 136.61,-16.48"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="134.94,-13.4 127.98,-21.38 138.4,-19.49 134.94,-13.4"/>
+<text text-anchor="middle" x="150.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -313,37 +325,37 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-87" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-87" rx="18" ry="18"/>
 <text text-anchor="middle" x="31.5" y="-81.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="6.75" y="-55.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eecccc" stroke="black" cx="111" cy="-60" rx="18" ry="18"/>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-60" rx="18" ry="18"/>
 <text text-anchor="middle" x="111" y="-54.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="78.38" y="-28.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M48.94,-81.27C58.59,-77.91 71.06,-73.57 82.21,-69.68"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="83.01,-73.11 91.3,-66.51 80.71,-66.5 83.01,-73.11"/>
-<text text-anchor="middle" x="71.25" y="-77.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-81.27C58.59,-77.91 71.06,-73.57 82.21,-69.68"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="83.01,-73.11 91.3,-66.51 80.71,-66.5 83.01,-73.11"/>
+<text text-anchor="middle" x="71.25" y="-77.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 <text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- c&#45;&gt;b -->
 <g id="edge2" class="edge">
 <title>c&#45;&gt;b</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M48.94,-38.73C58.59,-42.09 71.06,-46.43 82.21,-50.32"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.71,-53.5 91.3,-53.49 83.01,-46.89 80.71,-53.5"/>
-<text text-anchor="middle" x="71.25" y="-51.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-38.73C58.59,-42.09 71.06,-46.43 82.21,-50.32"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.71,-53.5 91.3,-53.49 83.01,-46.89 80.71,-53.5"/>
+<text text-anchor="middle" x="71.25" y="-51.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -366,30 +378,30 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
 </g>
 <!-- a&#45;&gt;a -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;a</title>
-<path fill="none" stroke="#888888" stroke-width="1.6" d="M103.96,-50.04C102.52,-59.86 104.87,-69 111,-69 114.35,-69 116.58,-66.27 117.67,-62.18"/>
-<polygon fill="#888888" stroke="#888888" stroke-width="1.6" points="121.16,-62.56 117.97,-52.46 114.16,-62.34 121.16,-62.56"/>
-<text text-anchor="middle" x="111" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#888888">B</text>
+<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M103.96,-50.04C102.52,-59.86 104.87,-69 111,-69 114.35,-69 116.58,-66.27 117.67,-62.18"/>
+<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="121.16,-62.56 117.97,-52.46 114.16,-62.34 121.16,-62.56"/>
+<text text-anchor="middle" x="111" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">B</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -412,37 +424,37 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 <text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- a&#45;&gt;a -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;a</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M58.81,-49.66C57.22,-59.62 59.61,-69 66,-69 69.49,-69 71.79,-66.2 72.9,-62.03"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="76.39,-62.16 73.13,-52.09 69.4,-62 76.39,-62.16"/>
-<text text-anchor="middle" x="66" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M58.81,-49.66C57.22,-59.62 59.61,-69 66,-69 69.49,-69 71.79,-66.2 72.9,-62.03"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="76.39,-62.16 73.13,-52.09 69.4,-62 76.39,-62.16"/>
+<text text-anchor="middle" x="66" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
 <text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 <text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge2" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
-<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge3" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#999933" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
-<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
-<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -457,6 +469,206 @@ footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
 </div>
 
 </div>
+
+<section class="detail">
+  <div class="detail-plate"><svg 
+ viewBox="0.00 0.00 247.12 288.25" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 284.25)">
+<title>iss</title>
+<!-- s0 -->
+<g id="node1" class="node">
+<title>s0</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M142.12,-39C142.12,-39 99.12,-39 99.12,-39 93.12,-39 87.12,-33 87.12,-27 87.12,-27 87.12,-12 87.12,-12 87.12,-6 93.12,0 99.12,0 99.12,0 142.12,0 142.12,0 148.12,0 154.12,-6 154.12,-12 154.12,-12 154.12,-27 154.12,-27 154.12,-33 148.12,-39 142.12,-39"/>
+<text text-anchor="start" x="95.12" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="101.12" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="112.38" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="118.38" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="129.62" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">←</text>
+<text text-anchor="start" x="140.88" y="-25.55" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="109.75" y="-14.55" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="112.75" y="-5.45" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1 -->
+<g id="node2" class="node">
+<title>s1</title>
+<path fill="#ffffff" stroke="#8a8a8a" stroke-dasharray="5,2" d="M57.25,-128.25C57.25,-128.25 12,-128.25 12,-128.25 6,-128.25 0,-122.25 0,-116.25 0,-116.25 0,-101.25 0,-101.25 0,-95.25 6,-89.25 12,-89.25 12,-89.25 57.25,-89.25 57.25,-89.25 63.25,-89.25 69.25,-95.25 69.25,-101.25 69.25,-101.25 69.25,-116.25 69.25,-116.25 69.25,-122.25 63.25,-128.25 57.25,-128.25"/>
+<text text-anchor="start" x="9.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="15.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="26.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="32.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="43.62" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">←</text>
+<text text-anchor="start" x="54.88" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="8" y="-103.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b} | {a,c}</text>
+<text text-anchor="start" x="26.75" y="-94.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IUU</text>
+</g>
+<!-- s0&#45;&gt;s1 -->
+<g id="edge1" class="edge">
+<title>s0&#45;&gt;s1</title>
+<path fill="none" stroke="#c0392b" stroke-width="2.4" d="M86.91,-35.66C76.98,-41.31 66.7,-48.46 58.88,-57 52.84,-63.59 48.02,-71.96 44.32,-79.99"/>
+<polygon fill="#c0392b" stroke="#c0392b" stroke-width="2.4" points="42.41,-79.11 42.02,-85.45 46.28,-80.74 42.41,-79.11"/>
+<text text-anchor="start" x="59.62" y="-61.8" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#c0392b">Hydra 1→2</text>
+</g>
+<!-- s2 -->
+<g id="node3" class="node">
+<title>s2</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M227.12,-128.25C227.12,-128.25 184.12,-128.25 184.12,-128.25 178.12,-128.25 172.12,-122.25 172.12,-116.25 172.12,-116.25 172.12,-101.25 172.12,-101.25 172.12,-95.25 178.12,-89.25 184.12,-89.25 184.12,-89.25 227.12,-89.25 227.12,-89.25 233.12,-89.25 239.12,-95.25 239.12,-101.25 239.12,-101.25 239.12,-116.25 239.12,-116.25 239.12,-122.25 233.12,-128.25 227.12,-128.25"/>
+<text text-anchor="start" x="180.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="186.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="197.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="203.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="214.62" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">←</text>
+<text text-anchor="start" x="225.88" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="194.75" y="-103.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="197.75" y="-94.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s2 -->
+<g id="edge2" class="edge">
+<title>s0&#45;&gt;s2</title>
+<path fill="none" stroke="#b9b9b9" d="M139.07,-39.43C151.66,-52.35 168.44,-69.58 182,-83.5"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="180.47,-84.94 186.16,-87.77 183.48,-82.01 180.47,-84.94"/>
+</g>
+<!-- s3 -->
+<g id="node4" class="node">
+<title>s3</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M142.12,-128.25C142.12,-128.25 99.12,-128.25 99.12,-128.25 93.12,-128.25 87.12,-122.25 87.12,-116.25 87.12,-116.25 87.12,-101.25 87.12,-101.25 87.12,-95.25 93.12,-89.25 99.12,-89.25 99.12,-89.25 142.12,-89.25 142.12,-89.25 148.12,-89.25 154.12,-95.25 154.12,-101.25 154.12,-101.25 154.12,-116.25 154.12,-116.25 154.12,-122.25 148.12,-128.25 142.12,-128.25"/>
+<text text-anchor="start" x="95.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="101.12" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="112.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="118.38" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="129.62" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">←</text>
+<text text-anchor="start" x="140.88" y="-114.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="109.75" y="-103.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="112.75" y="-94.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s0&#45;&gt;s3 -->
+<g id="edge3" class="edge">
+<title>s0&#45;&gt;s3</title>
+<path fill="none" stroke="#b9b9b9" d="M120.62,-39.43C120.62,-51.78 120.62,-68.06 120.62,-81.64"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="118.53,-81.34 120.63,-87.34 122.73,-81.34 118.53,-81.34"/>
+</g>
+<!-- s4 -->
+<g id="node5" class="node">
+<title>s4</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M141.12,-204.25C141.12,-204.25 98.12,-204.25 98.12,-204.25 92.12,-204.25 86.12,-198.25 86.12,-192.25 86.12,-192.25 86.12,-177.25 86.12,-177.25 86.12,-171.25 92.12,-165.25 98.12,-165.25 98.12,-165.25 141.12,-165.25 141.12,-165.25 147.12,-165.25 153.12,-171.25 153.12,-177.25 153.12,-177.25 153.12,-192.25 153.12,-192.25 153.12,-198.25 147.12,-204.25 141.12,-204.25"/>
+<text text-anchor="start" x="94.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="100.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="111.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="117.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="128.62" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">←</text>
+<text text-anchor="start" x="139.88" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="108.75" y="-179.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="111.75" y="-170.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s1&#45;&gt;s4 -->
+<g id="edge4" class="edge">
+<title>s1&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M56.07,-128.42C67.06,-137.99 80.56,-149.74 92.29,-159.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="90.84,-161.48 96.75,-163.83 93.6,-158.31 90.84,-161.48"/>
+</g>
+<!-- s5 -->
+<g id="node6" class="node">
+<title>s5</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M56.12,-204.25C56.12,-204.25 13.12,-204.25 13.12,-204.25 7.13,-204.25 1.12,-198.25 1.12,-192.25 1.12,-192.25 1.12,-177.25 1.12,-177.25 1.12,-171.25 7.12,-165.25 13.12,-165.25 13.12,-165.25 56.12,-165.25 56.12,-165.25 62.12,-165.25 68.12,-171.25 68.12,-177.25 68.12,-177.25 68.12,-192.25 68.12,-192.25 68.12,-198.25 62.12,-204.25 56.12,-204.25"/>
+<text text-anchor="start" x="9.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="15.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="26.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="32.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="43.62" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">←</text>
+<text text-anchor="start" x="54.88" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="23.38" y="-179.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b}</text>
+<text text-anchor="start" x="26.75" y="-170.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IIO</text>
+</g>
+<!-- s1&#45;&gt;s5 -->
+<g id="edge5" class="edge">
+<title>s1&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M34.62,-128.42C34.62,-137.21 34.62,-147.84 34.62,-157.42"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="32.53,-157.31 34.63,-163.31 36.73,-157.31 32.53,-157.31"/>
+</g>
+<!-- s2&#45;&gt;s4 -->
+<g id="edge6" class="edge">
+<title>s2&#45;&gt;s4</title>
+<path fill="none" stroke="#b9b9b9" d="M183.92,-128.42C172.81,-137.99 159.15,-149.74 147.28,-159.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="145.94,-158.33 142.77,-163.84 148.68,-161.52 145.94,-158.33"/>
+</g>
+<!-- s6 -->
+<g id="node7" class="node">
+<title>s6</title>
+<path fill="#d8e9f8" stroke="#8a8a8a" d="M226.12,-204.25C226.12,-204.25 183.12,-204.25 183.12,-204.25 177.12,-204.25 171.12,-198.25 171.12,-192.25 171.12,-192.25 171.12,-177.25 171.12,-177.25 171.12,-171.25 177.12,-165.25 183.12,-165.25 183.12,-165.25 226.12,-165.25 226.12,-165.25 232.12,-165.25 238.12,-171.25 238.12,-177.25 238.12,-177.25 238.12,-192.25 238.12,-192.25 238.12,-198.25 232.12,-204.25 226.12,-204.25"/>
+<text text-anchor="start" x="179.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="185.12" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#333333">→</text>
+<text text-anchor="start" x="196.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="202.38" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="213.62" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">←</text>
+<text text-anchor="start" x="224.88" y="-190.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="193.75" y="-179.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,c}</text>
+<text text-anchor="start" x="196.75" y="-170.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">IOI</text>
+</g>
+<!-- s2&#45;&gt;s6 -->
+<g id="edge7" class="edge">
+<title>s2&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M205.37,-128.42C205.25,-137.21 205.11,-147.84 204.98,-157.42"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="202.88,-157.28 204.9,-163.31 207.08,-157.34 202.88,-157.28"/>
+</g>
+<!-- s3&#45;&gt;s5 -->
+<g id="edge8" class="edge">
+<title>s3&#45;&gt;s5</title>
+<path fill="none" stroke="#b9b9b9" d="M98.92,-128.42C87.81,-137.99 74.15,-149.74 62.28,-159.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="60.94,-158.33 57.77,-163.84 63.68,-161.52 60.94,-158.33"/>
+</g>
+<!-- s3&#45;&gt;s6 -->
+<g id="edge9" class="edge">
+<title>s3&#45;&gt;s6</title>
+<path fill="none" stroke="#b9b9b9" d="M141.82,-128.42C152.68,-137.99 166.02,-149.74 177.61,-159.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="176.12,-161.43 182.01,-163.82 178.89,-158.28 176.12,-161.43"/>
+</g>
+<!-- s7 -->
+<g id="node8" class="node">
+<title>s7</title>
+<path fill="#ffffff" stroke="#8a8a8a" d="M141.12,-280.25C141.12,-280.25 98.12,-280.25 98.12,-280.25 92.12,-280.25 86.12,-274.25 86.12,-268.25 86.12,-268.25 86.12,-253.25 86.12,-253.25 86.12,-247.25 92.12,-241.25 98.12,-241.25 98.12,-241.25 141.12,-241.25 141.12,-241.25 147.12,-241.25 153.12,-247.25 153.12,-253.25 153.12,-253.25 153.12,-268.25 153.12,-268.25 153.12,-274.25 147.12,-280.25 141.12,-280.25"/>
+<text text-anchor="start" x="94.12" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00">a</text>
+<text text-anchor="start" x="100.12" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="111.38" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00">b</text>
+<text text-anchor="start" x="117.38" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">→</text>
+<text text-anchor="start" x="128.62" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#c0392b">←</text>
+<text text-anchor="start" x="139.88" y="-266.8" font-family="Helvetica,sans-Serif" font-size="11.00">c</text>
+<text text-anchor="start" x="104.25" y="-255.8" font-family="Helvetica,sans-Serif" font-size="11.00">{a,b,c}</text>
+<text text-anchor="start" x="111.75" y="-246.7" font-family="Courier,monospace" font-size="9.00" fill="#666666">III</text>
+</g>
+<!-- s4&#45;&gt;s7 -->
+<g id="edge10" class="edge">
+<title>s4&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M119.62,-204.42C119.62,-213.21 119.62,-223.84 119.62,-233.42"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="117.53,-233.31 119.63,-239.31 121.73,-233.31 117.53,-233.31"/>
+</g>
+<!-- s5&#45;&gt;s7 -->
+<g id="edge11" class="edge">
+<title>s5&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M56.07,-204.42C67.06,-213.99 80.56,-225.74 92.29,-235.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="90.84,-237.48 96.75,-239.83 93.6,-234.31 90.84,-237.48"/>
+</g>
+<!-- s6&#45;&gt;s7 -->
+<g id="edge12" class="edge">
+<title>s6&#45;&gt;s7</title>
+<path fill="none" stroke="#b9b9b9" d="M183.18,-204.42C172.19,-213.99 158.69,-225.74 146.96,-235.95"/>
+<polygon fill="#b9b9b9" stroke="#b9b9b9" points="145.65,-234.31 142.5,-239.83 148.41,-237.48 145.65,-234.31"/>
+</g>
+</g>
+</svg>
+</div>
+  <div class="detail-body">
+    <h2>Specimen detail: inside the Hydra</h2>
+    <p>The full intervention-solution space of the Hydra specimen — all
+    2&#179; = 8 suspension states, bottom = nothing suspended. Each state shows the
+    framework in force (suspended attacks in red), its preferred extensions, and
+    the grounded labeling; pastel fills group equal-solution plateaus, dashed
+    borders mark three-valued states. The <b style="color:#C0392B">red cover
+    edge</b> is the Hydra move: suspending a&#8594;b takes one preferred
+    extension to two — cut one head, grow two.</p>
+    <p style="color:var(--muted); font-size:.85rem">Pilot detail view — Shadow,
+    Phoenix, and Chameleon path overlays for the other specimens follow the
+    same recipe (asp/make_iss_gv.py, clingo-verified).</p>
+  </div>
+</section>
 
 <section class="prov">
   <h2>Provenance: verified twice, independently</h2>

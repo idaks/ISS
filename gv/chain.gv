@@ -1,8 +1,8 @@
 digraph "CHAIN" {
   rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
-  a [fillcolor="#cceecc", xlabel="IN"];
-  b [fillcolor="#eecccc", xlabel="OUT"];
-  c [fillcolor="#cceecc", xlabel="IN"];
-  a -> b [color="#4477aa", label="S", fontcolor="#4477aa", penwidth=1.6];
-  b -> c [color="#ee7733", label="F", fontcolor="#ee7733", penwidth=1.6];
+  a [fillcolor="#40CFFF", xlabel="IN"];
+  b [fillcolor="#FFB763", xlabel="OUT"];
+  c [fillcolor="#40CFFF", xlabel="IN"];
+  a -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+  b -> c [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
 }
