@@ -1,0 +1,480 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ISS Specimen Zoo</title>
+<style>
+:root {
+  --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63; --line: #d8ddd6;
+  --plate: #fdfdfb; --plate-line: #ccd2ca;
+  --s: #4477aa; --f: #ee7733; --u: #999933; --b: #888888;
+  --chip-bg: #e9ece6; --ok: #3a7d44;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+          --line: #2a332d; --chip-bg: #212a24; --ok: #7dc287; }
+}
+:root[data-theme="dark"] { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+  --line: #2a332d; --chip-bg: #212a24; --ok: #7dc287; }
+:root[data-theme="light"] { --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63;
+  --line: #d8ddd6; --chip-bg: #e9ece6; --ok: #3a7d44; }
+
+body { background: var(--paper); color: var(--ink); margin: 0;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.55; }
+main { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+code, .sig, .trace { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+header { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; margin-bottom: .5rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem;
+  color: var(--muted); margin: 0 0 .4rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; font-weight: 600;
+  text-wrap: balance; }
+.lede { max-width: 42rem; margin: 0; color: var(--muted); font-size: 1.02rem; }
+.lede a { color: inherit; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding: .8rem 0;
+  border-bottom: 1px solid var(--line); margin-bottom: 2rem; font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); }
+.swatch { width: 1.6rem; height: 0; border-top: 3px solid; display: inline-block; }
+
+.zoo { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem; }
+.card { border: 1px solid var(--line); background: transparent; display: flex;
+  flex-direction: column; }
+.plate { background: var(--plate); border-bottom: 1px solid var(--plate-line);
+  padding: 1.1rem .9rem .9rem; display: flex; justify-content: center;
+  align-items: center; min-height: 9.5rem; }
+.plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.card-body { padding: .9rem 1rem 1.1rem; display: flex; flex-direction: column;
+  gap: .55rem; flex: 1; }
+.card h2 { margin: 0; font-size: 1.18rem; font-weight: 600; display: flex;
+  justify-content: space-between; align-items: baseline; gap: .5rem; }
+.sig { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.epithet { font-style: italic; color: var(--muted); font-size: .88rem; margin: -.35rem 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { background: var(--chip-bg); border-radius: 2px; font-size: .72rem;
+  padding: .12rem .5rem; text-transform: uppercase; letter-spacing: .07em; }
+.why { font-size: .9rem; margin: 0; }
+.why b { font-weight: 600; }
+
+.prov { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.prov h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.prov p { max-width: 42rem; }
+.badge { color: var(--ok); font-weight: 600; }
+.trace { background: var(--chip-bg); border: 1px solid var(--line); padding: .8rem 1rem;
+  font-size: .78rem; overflow-x: auto; line-height: 1.6; margin-top: .8rem; }
+.trace b { color: var(--ok); }
+footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
+  border-top: 1px solid var(--line); padding-top: .8rem; }
+</style>
+</head><body><main>
+<header>
+  <p class="eyebrow">Intervention-Solution Spaces · Minimal Specimens</p>
+  <h1>The ISS Specimen Zoo</h1>
+  <p class="lede">A field guide to the smallest argumentation frameworks exhibiting
+  each ISS phenomenon — every specimen found by exhaustive search, every labeling
+  independently re-derived in ASP. Companion to
+  <a href="https://github.com/idaks/ISS">github.com/idaks/ISS</a>.</p>
+</header>
+
+<div class="legend">
+  <span><span class="swatch" style="border-color:var(--s)"></span>S-attack (IN→OUT)</span>
+  <span><span class="swatch" style="border-color:var(--f)"></span>F-attack (OUT→IN)</span>
+  <span><span class="swatch" style="border-color:var(--u)"></span>U-attack (UNDEC→UNDEC)</span>
+  <span><span class="swatch" style="border-color:var(--b)"></span>B-attack (target decided)</span>
+</div>
+
+<div class="zoo">
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>CHAIN</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#cceecc" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#ee7733" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#ee7733" stroke="#ee7733" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#ee7733">F</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Chain <span class="sig">(3,2)</span></h2>
+    <p class="epithet">catena reinstaurans — the reinstatement chain</p>
+    <div class="chips"><span class="chip">Shadow</span><span class="chip">Unsound merge</span><span class="chip">Phoenix</span></div>
+    <p class="why"><b>The star witness.</b> Three phenomena hide in this textbook
+    example, and it is the smallest AF where merging equal-solution states
+    breaks reachability queries (Prop. “unsound”).</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 173.75 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>MIRROR</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Mirror <span class="sig">(2,2)</span></h2>
+    <p class="epithet">speculum mutuum — mutual attack</p>
+    <div class="chips"><span class="chip">Domino 2/2</span><span class="chip">Chameleon</span></div>
+    <p class="why">One suspension flips <b>every</b> argument’s grounded label —
+    maximal amplification in the smallest symmetric package.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 255.50 111.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 107)">
+<title>DOMINO</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-70" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-64.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="105.75" y="-89.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M82.76,-40.31C93.35,-45.23 107.59,-51.83 119.94,-57.56"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="118.29,-60.65 128.83,-61.69 121.23,-54.3 118.29,-60.65"/>
+<text text-anchor="middle" x="106.88" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#eeeecc" stroke="black" cx="229.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="229.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="187.5" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M164.51,-62.69C175.1,-57.77 189.34,-51.17 201.69,-45.44"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="202.98,-48.7 210.58,-41.31 200.04,-42.35 202.98,-48.7"/>
+<text text-anchor="middle" x="188.62" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+<!-- c&#45;&gt;a -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;a</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M211.22,-30.73C198.64,-29.19 181.17,-27.3 165.75,-26.5 149.77,-25.67 145.73,-25.67 129.75,-26.5 118.91,-27.06 107.05,-28.16 96.59,-29.3"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="96.21,-25.82 86.68,-30.45 97.02,-32.77 96.21,-25.82"/>
+<text text-anchor="middle" x="147.75" y="-30.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Domino <span class="sig">(3,3)</span></h2>
+    <p class="epithet">ordo cadens — the falling cycle</p>
+    <div class="chips"><span class="chip">Domino 3/3</span><span class="chip">Shadow</span><span class="chip">Chameleon</span></div>
+    <p class="why">Cutting one attack of the 3-cycle decides <b>all three</b>
+    arguments at once: total amplification, plus re-entrant acceptance for
+    every argument.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<title>HYDRA&#45;3</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#cceecc" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;c</title>
+<path fill="none" stroke="#ee7733" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
+<polygon fill="#ee7733" stroke="#ee7733" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
+<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#ee7733">F</text>
+</g>
+<!-- c&#45;&gt;b -->
+<g id="edge3" class="edge">
+<title>c&#45;&gt;b</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M176.59,-21.24C168.41,-15.21 157.44,-9.67 147,-12.5 143.5,-13.45 139.98,-14.85 136.61,-16.48"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="134.94,-13.4 127.98,-21.38 138.4,-19.49 134.94,-13.4"/>
+<text text-anchor="middle" x="150.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Hydra <span class="sig">(3,3)</span></h2>
+    <p class="epithet">hydra excrescens — cut one head, grow two</p>
+    <div class="chips"><span class="chip">Hydra 1→2</span><span class="chip">Shadow ×8</span></div>
+    <p class="why">Suspending an attack <b>increases</b> the number of preferred
+    extensions — solution spaces can grow under intervention.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 137.00 113.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 109)">
+<title>SHADOW</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-87" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-81.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="6.75" y="-55.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eecccc" stroke="black" cx="111" cy="-60" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-54.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="78.38" y="-28.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M48.94,-81.27C58.59,-77.91 71.06,-73.57 82.21,-69.68"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="83.01,-73.11 91.3,-66.51 80.71,-66.5 83.01,-73.11"/>
+<text text-anchor="middle" x="71.25" y="-77.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+<!-- c -->
+<g id="node3" class="node">
+<title>c</title>
+<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- c&#45;&gt;b -->
+<g id="edge2" class="edge">
+<title>c&#45;&gt;b</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M48.94,-38.73C58.59,-42.09 71.06,-46.43 82.21,-50.32"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.71,-53.5 91.3,-53.49 83.01,-46.89 80.71,-53.5"/>
+<text text-anchor="middle" x="71.25" y="-51.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Shadow <span class="sig">(3,2)</span></h2>
+    <p class="epithet">umbra divergens — equal now, different futures</p>
+    <div class="chips"><span class="chip">Shadow</span></div>
+    <p class="why">Two states with <b>identical</b> solution sets whose one-step
+    futures diverge — the congruence failure behind the sound-quotient story.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 137.00 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<title>SHADOW&#45;MIN</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#eecccc" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+</g>
+<!-- a&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;a</title>
+<path fill="none" stroke="#888888" stroke-width="1.6" d="M103.96,-50.04C102.52,-59.86 104.87,-69 111,-69 114.35,-69 116.58,-66.27 117.67,-62.18"/>
+<polygon fill="#888888" stroke="#888888" stroke-width="1.6" points="121.16,-62.56 117.97,-52.46 114.16,-62.34 121.16,-62.56"/>
+<text text-anchor="middle" x="111" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#888888">B</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#cceecc" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge2" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#4477aa" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
+<polygon fill="#4477aa" stroke="#4477aa" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
+<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#4477aa">S</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Shadow, minimal <span class="sig">(2,2)</span></h2>
+    <p class="epithet">umbra minima — with self-attack</p>
+    <div class="chips"><span class="chip">Shadow</span><span class="chip">lex-min</span></div>
+    <p class="why">The lexicographically smallest Shadow witness of all —
+    exhaustively confirmed over every digraph up to isomorphism.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate"><svg 
+ viewBox="0.00 0.00 173.75 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<title>HYDRA&#45;MIN</title>
+
+<!-- a -->
+<g id="node1" class="node">
+<title>a</title>
+<ellipse fill="#eeeecc" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
+<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;a -->
+<g id="edge1" class="edge">
+<title>a&#45;&gt;a</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M58.81,-49.66C57.22,-59.62 59.61,-69 66,-69 69.49,-69 71.79,-66.2 72.9,-62.03"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="76.39,-62.16 73.13,-52.09 69.4,-62 76.39,-62.16"/>
+<text text-anchor="middle" x="66" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+<!-- b -->
+<g id="node2" class="node">
+<title>b</title>
+<ellipse fill="#eeeecc" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
+<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
+<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g id="edge2" class="edge">
+<title>a&#45;&gt;b</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
+<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+<!-- b&#45;&gt;a -->
+<g id="edge3" class="edge">
+<title>b&#45;&gt;a</title>
+<path fill="none" stroke="#999933" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
+<polygon fill="#999933" stroke="#999933" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
+<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#999933">U</text>
+</g>
+</g>
+</svg>
+</div>
+  <div class="card-body">
+    <h2>Hydra, minimal <span class="sig">(2,3)</span></h2>
+    <p class="epithet">hydra minima — three creatures, one graph</p>
+    <div class="chips"><span class="chip">Hydra</span><span class="chip">Phoenix</span><span class="chip">Chameleon</span><span class="chip">lex-min</span></div>
+    <p class="why">The smallest AF (self-loops allowed) exhibiting Hydra,
+    Phoenix, <b>and</b> skeptical Chameleon — all at (2,3).</p>
+  </div>
+</div>
+
+</div>
+
+<section class="prov">
+  <h2>Provenance: verified twice, independently</h2>
+  <p>Every plate above shows the grounded labeling and S/F/B/U attack types
+  computed by the <b>clingo</b> ASP kernels (<code>asp/grounded.lp</code>,
+  <code>asp/preferred.lp</code> — admissible guess + subset-maximal enumeration
+  via domain heuristics, the ASPARTIX-V technique). The same lattice sweeps and
+  specimen searches run on the pure-Python kernels of
+  <code>iss_explore.py</code> / <code>synthesize.py</code>.
+  <span class="badge">Result: kernel parity on every lattice state; identical
+  atlases; identical minimal specimens.</span></p>
+  <div class="trace">$ PYTHONPATH=. python3 asp/iss_clingo.py --check
+kernel parity: 24 lattice states, <b>0 mismatches</b>
+$ PYTHONPATH=. python3 asp/iss_clingo.py --synth 3
+SHADOW: (2,2)   HYDRA: (2,3)   PHOENIX: (2,3)   CHAM-SKEP: (2,3)  <b>— matches Python search</b></div>
+</section>
+
+<footer>S. Bowers &amp; B. Ludäscher · ISS research prototype · plates rendered
+from ASP-verified labelings via graphviz</footer>
+</main>
+</body></html>
