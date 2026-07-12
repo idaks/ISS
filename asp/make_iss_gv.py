@@ -86,7 +86,7 @@ def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "gv"
     os.makedirs(outdir, exist_ok=True)
     glyphs = ["a", (("a", "b"), "&#8594;"), "b",
-              (("b", "c"), "&#8594;"), (("c", "b"), "&#8592;"), "c"]
+              (("c", "b"), "&#8592;"), (("b", "c"), "&#8594;"), "c"]
     base = os.path.join(outdir, "hydra-3-iss")
     open(base + ".gv", "w").write(
         lattice_gv("HYDRA-3", ("a", "b", "c"),
