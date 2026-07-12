@@ -19,3 +19,7 @@ PYTHONPATH=. python3 experiments/plateau_test.py
 #+end_src
 
 Python 3, no dependencies. Brute force; feasible for |R| ≲ 12.
+
+- =traces/= — captured runs of the two entry points (date + Python
+  version in the header), as a minimal record that the searches and
+  checks were actually executed.

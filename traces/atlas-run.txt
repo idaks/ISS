@@ -1,0 +1,32 @@
+$ python3 iss_explore.py --atlas   # 2026-07-12, Python 3.11.4
+
+=== MIRROR  |A|=2 |R|=2 states=2^2=4  n_0=2 ===
+  DOMINO: max amplification 2/2 at D={} + del a>b
+  PLATEAUS: 4 plateaus over 4 states (compression 1.0x, largest 1)
+  CHAMELEON(cred): argument a re-entrant
+  CHAMELEON(cred): argument b re-entrant
+  RADII (nonzero skeptical-enforcement): a:enf=1, b:enf=1
+
+=== DOMINO  |A|=3 |R|=3 states=2^3=8  n_0=1 ===
+  DOMINO: max amplification 3/3 at D={} + del a>b
+  PLATEAUS: 5 plateaus over 8 states (compression 1.6x, largest 2)
+  SHADOW: 3 equal-fiber pairs with divergent futures; e.g. {a>b} vs {a>b,c>a} diverge on del b>c
+  CHAMELEON(skep+cred): argument a re-entrant
+  CHAMELEON(skep+cred): argument b re-entrant
+  CHAMELEON(skep+cred): argument c re-entrant
+  RADII (nonzero skeptical-enforcement): a:enf=1, b:enf=1, c:enf=1
+
+=== HYDRA-3  |A|=3 |R|=3 states=2^3=8  n_0=1 ===
+  HYDRA: 1 cover edges increase |Pref|; earliest at D={} + del a>b (1 -> 2)
+  DOMINO: max amplification 2/3 at D={} + del a>b
+  PLATEAUS: 4 plateaus over 8 states (compression 2.0x, largest 5)
+  SHADOW: 8 equal-fiber pairs with divergent futures; e.g. {} vs {b>c} diverge on del a>b
+  CHAMELEON(cred): argument b re-entrant
+  CHAMELEON(skep+cred): argument c re-entrant
+  RADII (nonzero skeptical-enforcement): b:enf=2
+
+=== SHADOW  |A|=3 |R|=2 states=2^2=4  n_0=1 ===
+  DOMINO: max amplification 1/3 at D={a>b} + del c>b
+  PLATEAUS: 2 plateaus over 4 states (compression 2.0x, largest 3)
+  SHADOW: 2 equal-fiber pairs with divergent futures; e.g. {} vs {a>b} diverge on del c>b
+  RADII (nonzero skeptical-enforcement): b:enf=2
