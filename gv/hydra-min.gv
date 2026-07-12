@@ -1,0 +1,8 @@
+digraph "HYDRA-MIN" {
+  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
+  a [fillcolor="#eeeecc", xlabel="UNDEC"];
+  b [fillcolor="#eeeecc", xlabel="UNDEC"];
+  a -> a [color="#999933", label="U", fontcolor="#999933", penwidth=1.6];
+  a -> b [color="#999933", label="U", fontcolor="#999933", penwidth=1.6];
+  b -> a [color="#999933", label="U", fontcolor="#999933", penwidth=1.6];
+}

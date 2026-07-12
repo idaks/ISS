@@ -23,3 +23,22 @@ Python 3, no dependencies. Brute force; feasible for |R| ≲ 12.
 - =traces/= — captured runs of the two entry points (date + Python
   version in the header), as a minimal record that the searches and
   checks were actually executed.
+
+* Independent verification in ASP (clingo)
+
+=asp/= re-verifies the prototype with an independent solver: the
+Python semantics kernels are swapped for ASP encodings
+(=grounded.lp= — monotone least-fixpoint; =preferred.lp= — admissible
+guess + subset-maximal enumeration via clingo's domain heuristics,
+the ASPARTIX-V technique), and the same lattice sweeps re-run.
+
+#+begin_src sh
+PYTHONPATH=. python3 asp/iss_clingo.py --check    # kernel parity, every lattice state
+PYTHONPATH=. python3 asp/iss_clingo.py --atlas    # atlas report, clingo kernels
+PYTHONPATH=. python3 asp/iss_clingo.py --synth 3  # specimen search, clingo kernels
+PYTHONPATH=. python3 asp/make_gv.py               # specimen .gv/.svg (gv/), ASP-labeled
+#+end_src
+
+Result (see =traces/asp-run.txt=): kernel parity on all lattice
+states, identical atlas, identical minimal specimens. Requires
+=pip install clingo=; =gv/= rendering requires graphviz.

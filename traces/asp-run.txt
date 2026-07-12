@@ -1,0 +1,22 @@
+$ PYTHONPATH=. python3 asp/iss_clingo.py --check   # 2026-07-13, clingo 5.6.2
+  MIRROR: all states checked
+  DOMINO: all states checked
+  HYDRA-3: all states checked
+  SHADOW: all states checked
+kernel parity: 24 lattice states, 0 mismatches
+
+$ PYTHONPATH=. python3 asp/iss_clingo.py --synth 3
+HYDRA      -- no witness with |A|<=1
+PHOENIX    -- no witness with |A|<=1
+CHAM-SKEP  -- no witness with |A|<=1
+SHADOW     -- no witness with |A|<=1
+SHADOW     minimal at |A|=2 |R|=2: (('a', 'a'), ('b', 'a'))
+HYDRA      minimal at |A|=2 |R|=3: (('a', 'a'), ('a', 'b'), ('b', 'a'))
+PHOENIX    minimal at |A|=2 |R|=3: (('a', 'a'), ('a', 'b'), ('b', 'a'))
+CHAM-SKEP  minimal at |A|=2 |R|=3: (('a', 'a'), ('a', 'b'), ('b', 'a'))
+
+Summary (lexicographic (|A|,|R|) minimality, self-loops allowed):
+  HYDRA: (2,3)  (('a', 'a'), ('a', 'b'), ('b', 'a'))
+  PHOENIX: (2,3)  (('a', 'a'), ('a', 'b'), ('b', 'a'))
+  CHAM-SKEP: (2,3)  (('a', 'a'), ('a', 'b'), ('b', 'a'))
+  SHADOW: (2,2)  (('a', 'a'), ('b', 'a'))
