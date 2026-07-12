@@ -1,0 +1,21 @@
+#+TITLE: ISS: Exploring Intervention-Solution Spaces (research prototype)
+
+Prototype accompanying: B. Ludäscher, S. Bowers, /Interventions and
+their Solution Spaces/ (under submission, 2026). Sweeps the suspension
+lattice of a small AF and detects ISS phenomena (Hydra, Domino,
+Plateau, Shadow, Phoenix, Chameleon, radii) plus the sound quotient.
+
+- =iss_explore.py= — Atlas (Alg. 1)
+- =synthesize.py= — Synth (Alg. 2, minimal specimens)
+- =experiments/= — the scripts behind the paper's computational
+  claims: the exhaustive minimal-specimen searches and the
+  verification runs for individual propositions and counterexamples
+
+#+begin_src sh
+python3 iss_explore.py --atlas          # built-in minimal specimens
+python3 iss_explore.py <af.json>        # af-xray JSON format
+python3 synthesize.py [maxN]
+PYTHONPATH=. python3 experiments/plateau_test.py
+#+end_src
+
+Python 3, no dependencies. Brute force; feasible for |R| ≲ 12.
