@@ -123,7 +123,7 @@ g.node, g.edge { transition: opacity .18s ease; }
     force (suspended in red), preferred extensions, grounded labeling. Pastel =
     equal-solution plateau, dashed = three-valued state; edges colored by the
     suspended attack's type. In the specimen, a dashed attack is suspendable
-    (uncertain); solid attacks are fixed. Twins = behaviorally equivalent
+    (uncertain); solid attacks are fixed. Bisimilar = behaviorally equivalent
     (bisimilar) states, one border color per class. Enclave = equal-solution
     islands that no equal-solution path connects, one color per island.</p>
   </div>
@@ -138,7 +138,7 @@ g.node, g.edge { transition: opacity .18s ease; }
 <script>
 const DATA = @@DATA@@, NAMES = @@NAMES@@, TAGS = @@TAGLINES@@;
 const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon",
-                  "Twins", "Enclave"];
+                  "Bisimilar", "Enclave"];
 const GCOLORS = ["#C0392B", "#7d3c98", "#1a7a4a", "#b8860b", "#2471a3"];
 const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");
@@ -216,7 +216,7 @@ function showPhen(key) {
     const t = g.querySelector("title");
     const id = t ? t.textContent.trim() : "";
     if (lit.has(id)) { g.classList.add("hl"); return; }
-    // group concepts (Twins, Enclave): keep each member's lattice
+    // group concepts (Bisimilar, Enclave): keep each member's lattice
     // connections visible so you can see who it is connected to
     if (w.groups && id.includes("->")) {
       const [u, v] = id.split("->");

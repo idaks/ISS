@@ -197,7 +197,7 @@ def build(name, args, attacks, outdir, r_u=None):
             for nid in g:
                 marks[nid] = f"&#8801;{k + 1}" if len(groups) > 1 else "&#8801;"
         sizes = " + ".join(str(len(g)) for g in groups)
-        ph["Twins"] = {
+        ph["Bisimilar"] = {
             "nodes": [n for g in groups for n in g],
             "edges": [],
             "groups": groups,

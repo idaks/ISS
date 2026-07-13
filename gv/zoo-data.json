@@ -234,7 +234,7 @@
    "C": 6,
    "Ru": 3
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s2",
     "s4",
@@ -343,7 +343,7 @@
    "C": 2,
    "Ru": 2
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s0",
     "s1",
@@ -419,7 +419,7 @@
    "C": 2,
    "Ru": 2
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s0",
     "s1",
@@ -503,7 +503,7 @@
    "C": 6,
    "Ru": 3
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s2",
     "s4",
@@ -817,7 +817,7 @@
    "C": 58,
    "Ru": 6
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s46",
     "s58",
@@ -998,7 +998,7 @@
    "C": 14,
    "Ru": 4
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s6",
     "s11",
@@ -1117,7 +1117,7 @@
    "C": 6,
    "Ru": 3
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s1",
     "s5",
@@ -1502,7 +1502,7 @@
    "C": 28,
    "Ru": 5
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s11",
     "s17",
@@ -1654,7 +1654,7 @@
    "C": 12,
    "Ru": 4
   },
-  "Twins": {
+  "Bisimilar": {
    "nodes": [
     "s3",
     "s10",
