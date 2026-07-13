@@ -127,6 +127,32 @@ class ISS:
             comps.append(comp)
         return comps
 
+    def behavioral_classes(self):
+        """Behavioral-equivalence classes (bisimulation, Def. behav-equiv
+        in the paper): greatest fixpoint refining solution equivalence.
+        D1 ~ D2 iff pref(D1) == pref(D2) and every reachable future of one
+        has a ~-equivalent reachable future of the other (reachability is
+        reflexive: D' >= D within the suspendable lattice)."""
+        up = {D: [E for E in self.states if D <= E] for D in self.states}
+        cls, sols = {}, {}
+        for D in self.states:
+            key = self.pref(D)
+            sols.setdefault(key, len(sols))
+            cls[D] = sols[key]
+        while True:
+            keys, new = {}, {}
+            for D in self.states:
+                k = (cls[D], frozenset(cls[E] for E in up[D]))
+                keys.setdefault(k, len(keys))
+                new[D] = keys[k]
+            if new == cls:
+                break
+            cls = new
+        out = {}
+        for D, c in cls.items():
+            out.setdefault(c, set()).add(D)
+        return list(out.values())
+
     def shadow_pairs(self):
         """Extension-equivalent state pairs with divergent one-step futures."""
         groups = {}

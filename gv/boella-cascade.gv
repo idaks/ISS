@@ -5,8 +5,8 @@ digraph "boella-cascade" {
   c [fillcolor="#FFFFA9"];
   d [fillcolor="#FFFFA9"];
   e [fillcolor="#40CFFF"];
-  a -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
-  b -> c [dir=both, color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
+  a -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6, style="dashed"];
+  b -> c [dir=both, color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6, style="dashed"];
   c -> d [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   b -> e [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
 }

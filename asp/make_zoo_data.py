@@ -161,10 +161,33 @@ def build(name, args, attacks, outdir, r_u=None):
                 return lo, mid, hi
         return None
 
+    classes = sorted(iss.behavioral_classes(),
+                     key=lambda c: (-len(c), min(len(D) for D in c)))
     ph = {}
     ph["_meta"] = {"A": len(args), "R": len(attacks),
                    "P": sum(1 for c in plateaus if len(c) > 1),
+                   "C": len(classes),
                    "Ru": len(iss.sus)}
+    nontriv = [c for c in classes if len(c) > 1]
+    if nontriv:
+        groups = [sorted((f"s{idx[D]}" for D in c), key=lambda s: int(s[1:]))
+                  for c in nontriv]
+        marks = {}
+        for k, g in enumerate(groups):
+            for nid in g:
+                marks[nid] = f"&#8801;{k + 1}" if len(groups) > 1 else "&#8801;"
+        sizes = " + ".join(str(len(g)) for g in groups)
+        ph["Twins"] = {
+            "nodes": [n for g in groups for n in g],
+            "edges": [],
+            "groups": groups,
+            "marks": marks,
+            "caption": f"{len(nontriv)} class{'es' if len(nontriv) > 1 else ''} "
+                       f"of behaviorally equivalent (bisimilar) states "
+                       f"({sizes} states): same solutions now and matching "
+                       "futures at every further suspension. The sound "
+                       f"quotient merges each class into one state: "
+                       f"{len(iss.states)} states &rarr; {len(classes)}."}
     hyd = iss.hydra_edges()
     if hyd:
         D, i = min(hyd, key=lambda t: len(t[0]))

@@ -95,8 +95,8 @@ g.node, g.edge { transition: opacity .18s ease; }
 <header>
   <h1>ISS Explorer</h1>
   <p>Pick a specimen, then an ISS concept — its witness lights up in the
-  intervention-solution space. Signatures (|A|,|R|,|P|): arguments,
-  attacks, non-trivial plateaus. Clingo-verified ·
+  intervention-solution space. Signatures (|A|,|R|,|P|,|C|): arguments,
+  attacks, non-trivial plateaus, behavioral classes. Clingo-verified ·
   <a href="https://github.com/idaks/ISS">idaks/ISS</a></p>
 </header>
 
@@ -119,7 +119,9 @@ g.node, g.edge { transition: opacity .18s ease; }
     <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
     force (suspended in red), preferred extensions, grounded labeling. Pastel =
     equal-solution plateau, dashed = three-valued state; edges colored by the
-    suspended attack's type.</p>
+    suspended attack's type. In the specimen, a dashed attack is suspendable
+    (uncertain); solid attacks are fixed. Twins = behaviorally equivalent
+    (bisimilar) states, one border color per class.</p>
   </div>
   <div class="right" id="right">
     <p class="panel-tag">Specimen S</p>
@@ -131,7 +133,8 @@ g.node, g.edge { transition: opacity .18s ease; }
 
 <script>
 const DATA = @@DATA@@, NAMES = @@NAMES@@, TAGS = @@TAGLINES@@;
-const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon"];
+const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon", "Twins"];
+const GCOLORS = ["#C0392B", "#7d3c98", "#1a7a4a", "#b8860b", "#2471a3"];
 const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");
 const cap = document.getElementById("caption");
@@ -149,6 +152,10 @@ function clearHl(latEl) {
   latEl.querySelectorAll("text[data-orig]").forEach(t => {
     t.textContent = t.dataset.orig;
     delete t.dataset.orig;
+  });
+  latEl.querySelectorAll("[data-tw]").forEach(s => {
+    s.style.stroke = "";
+    delete s.dataset.tw;
   });
 }
 
@@ -203,6 +210,18 @@ function showPhen(key) {
     const t = g.querySelector("title");
     const id = t ? t.textContent.trim() : "";
     if (lit.has(id)) g.classList.add("hl"); else g.classList.add("dim");
+  });
+  (w.groups || []).forEach((grp, gi) => {
+    grp.forEach(id => {
+      const n = [...latEl.querySelectorAll("g.node")].find(n => {
+        const t = n.querySelector("title");
+        return t && t.textContent.trim() === id;
+      });
+      if (!n) return;
+      const shape = n.querySelector("path, polygon, ellipse");
+      shape.style.stroke = GCOLORS[gi % GCOLORS.length];
+      shape.dataset.tw = "1";
+    });
   });
   Object.entries(w.marks || {}).forEach(([id, label]) => {
     const g = [...latEl.querySelectorAll("g.node")].find(n => {

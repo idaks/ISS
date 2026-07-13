@@ -4,6 +4,7 @@
    "A": 3,
    "R": 2,
    "P": 1,
+   "C": 4,
    "Ru": 2
   },
   "Domino": {
@@ -71,6 +72,7 @@
    "A": 2,
    "R": 2,
    "P": 0,
+   "C": 4,
    "Ru": 2
   },
   "Domino": {
@@ -119,6 +121,7 @@
    "A": 3,
    "R": 3,
    "P": 3,
+   "C": 8,
    "Ru": 3
   },
   "Domino": {
@@ -188,7 +191,29 @@
    "A": 3,
    "R": 3,
    "P": 1,
+   "C": 6,
    "Ru": 3
+  },
+  "Twins": {
+   "nodes": [
+    "s2",
+    "s4",
+    "s6"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s2",
+     "s4",
+     "s6"
+    ]
+   ],
+   "marks": {
+    "s2": "&#8801;",
+    "s4": "&#8801;",
+    "s6": "&#8801;"
+   },
+   "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 8 states &rarr; 6."
   },
   "Hydra": {
    "nodes": [
@@ -269,7 +294,29 @@
    "A": 3,
    "R": 2,
    "P": 1,
+   "C": 2,
    "Ru": 2
+  },
+  "Twins": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s0",
+     "s1",
+     "s2"
+    ]
+   ],
+   "marks": {
+    "s0": "&#8801;",
+    "s1": "&#8801;",
+    "s2": "&#8801;"
+   },
+   "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 4 states &rarr; 2."
   },
   "Domino": {
    "nodes": [
@@ -317,7 +364,29 @@
    "A": 2,
    "R": 2,
    "P": 1,
+   "C": 2,
    "Ru": 2
+  },
+  "Twins": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s2"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s0",
+     "s1",
+     "s2"
+    ]
+   ],
+   "marks": {
+    "s0": "&#8801;",
+    "s1": "&#8801;",
+    "s2": "&#8801;"
+   },
+   "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 4 states &rarr; 2."
   },
   "Domino": {
    "nodes": [
@@ -365,7 +434,29 @@
    "A": 2,
    "R": 3,
    "P": 1,
+   "C": 6,
    "Ru": 3
+  },
+  "Twins": {
+   "nodes": [
+    "s2",
+    "s4",
+    "s6"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s2",
+     "s4",
+     "s6"
+    ]
+   ],
+   "marks": {
+    "s2": "&#8801;",
+    "s4": "&#8801;",
+    "s6": "&#8801;"
+   },
+   "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 8 states &rarr; 6."
   },
   "Hydra": {
    "nodes": [
@@ -463,7 +554,29 @@
    "A": 4,
    "R": 4,
    "P": 5,
+   "C": 14,
    "Ru": 4
+  },
+  "Twins": {
+   "nodes": [
+    "s6",
+    "s11",
+    "s12"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s6",
+     "s11",
+     "s12"
+    ]
+   ],
+   "marks": {
+    "s6": "&#8801;",
+    "s11": "&#8801;",
+    "s12": "&#8801;"
+   },
+   "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 16 states &rarr; 14."
   },
   "Hydra": {
    "nodes": [
@@ -546,7 +659,34 @@
    "A": 4,
    "R": 5,
    "P": 2,
+   "C": 6,
    "Ru": 3
+  },
+  "Twins": {
+   "nodes": [
+    "s1",
+    "s5",
+    "s4",
+    "s7"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s1",
+     "s5"
+    ],
+    [
+     "s4",
+     "s7"
+    ]
+   ],
+   "marks": {
+    "s1": "&#8801;1",
+    "s5": "&#8801;1",
+    "s4": "&#8801;2",
+    "s7": "&#8801;2"
+   },
+   "caption": "2 classes of behaviorally equivalent (bisimilar) states (2 + 2 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 8 states &rarr; 6."
   },
   "Domino": {
    "nodes": [
@@ -598,6 +738,7 @@
    "A": 5,
    "R": 6,
    "P": 2,
+   "C": 8,
    "Ru": 3
   },
   "Hydra": {
@@ -683,6 +824,7 @@
    "A": 7,
    "R": 10,
    "P": 2,
+   "C": 16,
    "Ru": 4
   },
   "Hydra": {

@@ -63,7 +63,7 @@ for gk, gtitle in GROUPS:
             continue
         name, _, _, tag = META[k]
         m = data[k]["_meta"]
-        sig = f"({m['A']},{m['R']},{m['P']})"
+        sig = f"({m['A']},{m['R']},{m['P']},{m['C']})"
         nav.append(f'<button class="spec" data-k="{k}" title="{tag}">'
                    f'{name} <span class="sig">{sig}</span></button>')
 
