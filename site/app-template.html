@@ -1,0 +1,175 @@
+<title>ISS Explorer</title>
+<style>
+:root {
+  --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63; --line: #d8ddd6;
+  --plate: #fdfdfb; --plate-line: #ccd2ca; --chip-bg: #e9ece6;
+  --accent: #C0392B; --btn-on: #232d28; --btn-on-ink: #f6f7f4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+    --line: #2a332d; --chip-bg: #212a24; --btn-on: #dde4de; --btn-on-ink: #141a17; }
+}
+:root[data-theme="dark"] { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+  --line: #2a332d; --chip-bg: #212a24; --btn-on: #dde4de; --btn-on-ink: #141a17; }
+:root[data-theme="light"] { --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63;
+  --line: #d8ddd6; --chip-bg: #e9ece6; --btn-on: #232d28; --btn-on-ink: #f6f7f4; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.5; }
+header { padding: .8rem 1.4rem .6rem; border-bottom: 2px solid var(--ink);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; }
+header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+header p { margin: 0; color: var(--muted); font-size: .8rem; }
+header a { color: inherit; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding: .45rem 1.4rem;
+  border-bottom: 1px solid var(--line); font-size: .78rem; }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); }
+.swatch { width: 1.4rem; height: 0; border-top: 3px solid; display: inline-block; }
+.dot { width: .75rem; height: .75rem; border-radius: 50%; border: 1px solid #555;
+  display: inline-block; }
+
+.split { display: grid; grid-template-columns: minmax(20rem, 27rem) 1fr;
+  min-height: calc(100vh - 6.5rem); }
+@media (max-width: 54rem) { .split { grid-template-columns: 1fr; } }
+
+.left { border-right: 1px solid var(--line); padding: .8rem 1.2rem 1.5rem;
+  display: flex; flex-direction: column; gap: .7rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.group { flex-basis: 100%; text-transform: uppercase; letter-spacing: .12em;
+  font-size: .62rem; color: var(--muted); margin: .15rem 0 0; }
+button { font: inherit; cursor: pointer; }
+.spec { background: transparent; color: var(--ink); border: 1px solid var(--line);
+  padding: .18rem .55rem; font-size: .8rem; border-radius: 2px; }
+.spec .sig { font-family: "SF Mono", Menlo, monospace; font-size: .65rem;
+  color: var(--muted); margin-left: .3rem; }
+.spec[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink);
+  border-color: var(--btn-on); }
+.spec[aria-pressed="true"] .sig { color: var(--btn-on-ink); opacity: .7; }
+.spec:focus-visible, .ph:focus-visible { outline: 2px solid var(--accent);
+  outline-offset: 1px; }
+
+.af-plate { background: var(--plate); border: 1px solid var(--plate-line);
+  padding: .8rem; display: flex; justify-content: center; }
+.af-plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.tagline { font-style: italic; color: var(--muted); font-size: .84rem; margin: 0; }
+
+.phen { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ph { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
+  padding: .28rem .65rem; font-size: .8rem; text-transform: uppercase;
+  letter-spacing: .06em; border-radius: 2px; }
+.ph[aria-pressed="true"] { background: var(--accent); border-color: var(--accent);
+  color: #fff; }
+.caption { font-size: .88rem; margin: 0; }
+.caption b { color: var(--accent); }
+.hint { color: var(--muted); font-size: .76rem; margin: auto 0 0; }
+
+.right { padding: 1rem; display: flex; align-items: flex-start;
+  justify-content: center; overflow: auto; }
+.lat { background: var(--plate); border: 1px solid var(--plate-line);
+  padding: 1rem; max-width: 100%; }
+.lat svg { max-width: 100%; height: auto; }
+
+/* highlight: red border on witness states, red witness edges; labels keep
+   their colors; everything else fades */
+g.node.hl path, g.node.hl polygon, g.node.hl ellipse {
+  stroke: var(--accent); stroke-width: 2.6; }
+g.edge.hl path { stroke: var(--accent); stroke-width: 2.6; }
+g.edge.hl polygon { stroke: var(--accent); fill: var(--accent); }
+g.dim { opacity: .38; }
+g.node, g.edge { transition: opacity .18s ease; }
+@media (prefers-reduced-motion: reduce) { g.node, g.edge { transition: none; } }
+</style>
+
+<header>
+  <h1>ISS Explorer</h1>
+  <p>Pick a specimen, then a phenomenon — its witness lights up in the
+  intervention-solution space. Clingo-verified ·
+  <a href="https://github.com/idaks/ISS">idaks/ISS</a></p>
+</header>
+
+<div class="legend">
+  <span><span class="dot" style="background:#40CFFF"></span>IN</span>
+  <span><span class="dot" style="background:#FFB763"></span>OUT</span>
+  <span><span class="dot" style="background:#FFFFA9"></span>UNDEC</span>
+  <span><span class="swatch" style="border-color:#7a9bbf"></span>S-attack (successful)</span>
+  <span><span class="swatch" style="border-color:#c49055"></span>F-attack (failed)</span>
+  <span><span class="swatch" style="border-color:#c0b820"></span>U-attack (undecided)</span>
+  <span><span class="swatch" style="border-color:#c0c0c0"></span>M-attack (moot)</span>
+</div>
+
+<div class="split">
+  <div class="left">
+    <nav>@@NAV@@</nav>
+    <div id="plates">@@PANELS@@</div>
+    <p class="tagline" id="tagline"></p>
+    <div class="phen" id="phen"></div>
+    <p class="caption" id="caption"></p>
+    <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
+    force (suspended in red), preferred extensions, grounded labeling. Pastel =
+    equal-solution plateau, dashed = three-valued state; edges colored by the
+    suspended attack's type.</p>
+  </div>
+  <div class="right" id="right"></div>
+</div>
+
+<script>
+const DATA = @@DATA@@, NAMES = @@NAMES@@, TAGS = @@TAGLINES@@;
+const right = document.getElementById("right");
+const phen = document.getElementById("phen");
+const cap = document.getElementById("caption");
+const tag = document.getElementById("tagline");
+let cur = null;
+
+document.querySelectorAll(".lat").forEach(el => right.appendChild(el));
+
+function clearHl(latEl) {
+  latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
+    g.classList.remove("hl", "dim"));
+}
+
+function showPhen(key) {
+  const latEl = document.getElementById("lat-" + cur);
+  clearHl(latEl);
+  phen.querySelectorAll(".ph").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.p === key ? "true" : "false"));
+  if (!key) { cap.innerHTML = "Click a phenomenon to light up its witness."; return; }
+  const w = DATA[cur][key];
+  const lit = new Set([...w.nodes, ...w.edges]);
+  latEl.querySelectorAll("g.node, g.edge").forEach(g => {
+    const t = g.querySelector("title");
+    const id = t ? t.textContent.trim() : "";
+    if (lit.has(id)) g.classList.add("hl"); else g.classList.add("dim");
+  });
+  cap.innerHTML = "<b>" + key + ".</b> " + w.caption;
+}
+
+function showSpec(k) {
+  cur = k;
+  document.querySelectorAll(".spec").forEach(b =>
+    b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
+  document.querySelectorAll(".af-plate").forEach(el =>
+    el.hidden = el.id !== "af-" + k);
+  document.querySelectorAll(".lat").forEach(el => {
+    el.hidden = el.id !== "lat-" + k;
+    clearHl(el);
+  });
+  tag.textContent = TAGS[k];
+  phen.innerHTML = "";
+  Object.keys(DATA[k]).forEach(p => {
+    const b = document.createElement("button");
+    b.className = "ph"; b.dataset.p = p; b.textContent = p;
+    b.setAttribute("aria-pressed", "false");
+    b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    phen.appendChild(b);
+  });
+  cap.innerHTML = "Click a phenomenon to light up its witness.";
+}
+
+document.querySelectorAll(".spec").forEach(b =>
+  b.onclick = () => showSpec(b.dataset.k));
+showSpec("tadpole");
+showPhen("Hydra");
+</script>

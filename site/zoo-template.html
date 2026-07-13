@@ -1,0 +1,214 @@
+<title>ISS Specimen Zoo</title>
+<style>
+:root {
+  --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63; --line: #d8ddd6;
+  --plate: #fdfdfb; --plate-line: #ccd2ca;
+  --s: #7a9bbf; --f: #c49055; --u: #c0b820; --b: #c0c0c0;
+  --chip-bg: #e9ece6; --ok: #3a7d44;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+          --line: #2a332d; --chip-bg: #212a24; --ok: #7dc287; }
+}
+:root[data-theme="dark"] { --paper: #141a17; --ink: #dde4de; --muted: #8fa096;
+  --line: #2a332d; --chip-bg: #212a24; --ok: #7dc287; }
+:root[data-theme="light"] { --paper: #f6f7f4; --ink: #232d28; --muted: #5c6a63;
+  --line: #d8ddd6; --chip-bg: #e9ece6; --ok: #3a7d44; }
+
+body { background: var(--paper); color: var(--ink); margin: 0;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.55; }
+main { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+code, .sig, .trace { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+header { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; margin-bottom: .5rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem;
+  color: var(--muted); margin: 0 0 .4rem; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; font-weight: 600;
+  text-wrap: balance; }
+.lede { max-width: 42rem; margin: 0; color: var(--muted); font-size: 1.02rem; }
+.lede a { color: inherit; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; padding: .8rem 0;
+  border-bottom: 1px solid var(--line); margin-bottom: 2rem; font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; color: var(--muted); }
+.swatch { width: 1.6rem; height: 0; border-top: 3px solid; display: inline-block; }
+.dot { width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid #333;
+  display: inline-block; }
+.detail { margin-top: 3rem; border: 1px solid var(--line); }
+.detail-plate { background: var(--plate); padding: 1.4rem 1rem;
+  display: flex; justify-content: center; border-bottom: 1px solid var(--plate-line); }
+.detail-plate svg { max-width: 100%; height: auto; max-height: 30rem; }
+.detail-body { padding: 1rem 1.25rem 1.3rem; }
+.detail-body h2 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.detail-body p { max-width: 46rem; margin: .3rem 0; font-size: .95rem; }
+
+.zoo { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem; }
+.card { border: 1px solid var(--line); background: transparent; display: flex;
+  flex-direction: column; }
+.plate { background: var(--plate); border-bottom: 1px solid var(--plate-line);
+  padding: 1.1rem .9rem .9rem; display: flex; justify-content: center;
+  align-items: center; min-height: 9.5rem; }
+.plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.card-body { padding: .9rem 1rem 1.1rem; display: flex; flex-direction: column;
+  gap: .55rem; flex: 1; }
+.card h2 { margin: 0; font-size: 1.18rem; font-weight: 600; display: flex;
+  justify-content: space-between; align-items: baseline; gap: .5rem; }
+.sig { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.epithet { font-style: italic; color: var(--muted); font-size: .88rem; margin: -.35rem 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { background: var(--chip-bg); border-radius: 2px; font-size: .72rem;
+  padding: .12rem .5rem; text-transform: uppercase; letter-spacing: .07em; }
+.why { font-size: .9rem; margin: 0; }
+.why b { font-weight: 600; }
+
+.prov { margin-top: 3rem; border-top: 2px solid var(--ink); padding-top: 1.2rem; }
+.prov h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+.prov p { max-width: 42rem; }
+.badge { color: var(--ok); font-weight: 600; }
+.trace { background: var(--chip-bg); border: 1px solid var(--line); padding: .8rem 1rem;
+  font-size: .78rem; overflow-x: auto; line-height: 1.6; margin-top: .8rem; }
+.trace b { color: var(--ok); }
+footer { margin-top: 2.5rem; color: var(--muted); font-size: .8rem;
+  border-top: 1px solid var(--line); padding-top: .8rem; }
+</style>
+<main>
+<header>
+  <p class="eyebrow">Intervention-Solution Spaces · Minimal Specimens</p>
+  <h1>The ISS Specimen Zoo</h1>
+  <p class="lede">A field guide to the smallest argumentation frameworks exhibiting
+  each ISS phenomenon — every specimen found by exhaustive search, every labeling
+  independently re-derived in ASP. Companion to
+  <a href="https://github.com/idaks/ISS">github.com/idaks/ISS</a>.</p>
+</header>
+
+<div class="legend">
+  <span><span class="swatch" style="border-color:var(--s)"></span>S-attack (IN→OUT)</span>
+  <span><span class="swatch" style="border-color:var(--f)"></span>F-attack (OUT→IN)</span>
+  <span><span class="swatch" style="border-color:var(--u)"></span>U-attack (UNDEC→UNDEC)</span>
+  <span><span class="swatch" style="border-color:var(--b)"></span>M-attack (moot)</span>
+  <span><span class="dot" style="background:#40CFFF"></span>IN</span>
+  <span><span class="dot" style="background:#FFB763"></span>OUT</span>
+  <span><span class="dot" style="background:#FFFFA9"></span>UNDEC</span>
+</div>
+
+<div class="zoo">
+
+<div class="card">
+  <div class="plate">@@SVG:chain@@</div>
+  <div class="card-body">
+    <h2>Chain <span class="sig">(3,2)</span></h2>
+    <p class="epithet">catena reinstaurans — the reinstatement chain</p>
+    <div class="chips"><span class="chip">Shadow</span><span class="chip">Unsound merge</span><span class="chip">Chameleon</span></div>
+    <p class="why"><b>The star witness.</b> The smallest AF where merging equal-solution
+    states breaks reachability queries (Prop. “unsound”), with Shadow and
+    re-entrant acceptance in the same 4-state lattice.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:mirror@@</div>
+  <div class="card-body">
+    <h2>Mirror <span class="sig">(2,2)</span></h2>
+    <p class="epithet">speculum mutuum — mutual attack</p>
+    <div class="chips"><span class="chip">Domino 2/2</span><span class="chip">Chameleon</span></div>
+    <p class="why">One suspension flips <b>every</b> argument’s grounded label —
+    maximal amplification in the smallest symmetric package.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:domino@@</div>
+  <div class="card-body">
+    <h2>Domino <span class="sig">(3,3)</span></h2>
+    <p class="epithet">ordo cadens — the falling cycle</p>
+    <div class="chips"><span class="chip">Domino 3/3</span><span class="chip">Shadow</span><span class="chip">Chameleon</span></div>
+    <p class="why">Cutting one attack of the 3-cycle decides <b>all three</b>
+    arguments at once: total amplification, plus re-entrant acceptance for
+    every argument.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:hydra-3@@</div>
+  <div class="card-body">
+    <h2>Hydra <span class="sig">(3,3)</span></h2>
+    <p class="epithet">hydra excrescens — cut one head, grow two</p>
+    <div class="chips"><span class="chip">Hydra 1→2</span><span class="chip">Shadow ×8</span></div>
+    <p class="why">Suspending an attack <b>increases</b> the number of preferred
+    extensions — solution spaces can grow under intervention.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:shadow@@</div>
+  <div class="card-body">
+    <h2>Shadow <span class="sig">(3,2)</span></h2>
+    <p class="epithet">umbra divergens — equal now, different futures</p>
+    <div class="chips"><span class="chip">Shadow</span></div>
+    <p class="why">Two states with <b>identical</b> solution sets whose one-step
+    futures diverge — the congruence failure behind the sound-quotient story.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:shadow-min@@</div>
+  <div class="card-body">
+    <h2>Shadow, minimal <span class="sig">(2,2)</span></h2>
+    <p class="epithet">umbra minima — with self-attack</p>
+    <div class="chips"><span class="chip">Shadow</span><span class="chip">lex-min</span></div>
+    <p class="why">The lexicographically smallest Shadow witness of all —
+    exhaustively confirmed over every digraph up to isomorphism.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="plate">@@SVG:hydra-min@@</div>
+  <div class="card-body">
+    <h2>Hydra, minimal <span class="sig">(2,3)</span></h2>
+    <p class="epithet">hydra minima — three creatures, one graph</p>
+    <div class="chips"><span class="chip">Hydra</span><span class="chip">Phoenix</span><span class="chip">Chameleon</span><span class="chip">lex-min</span></div>
+    <p class="why">The smallest AF (self-loops allowed) exhibiting Hydra,
+    Phoenix, <b>and</b> skeptical Chameleon — all at (2,3).</p>
+  </div>
+</div>
+
+</div>
+
+<section class="detail">
+  <div class="detail-plate">@@SVG:hydra-3-iss@@</div>
+  <div class="detail-body">
+    <h2>Specimen detail: inside the Hydra</h2>
+    <p>The full intervention-solution space of the Hydra specimen — all
+    2&#179; = 8 suspension states, bottom = nothing suspended. Each state shows the
+    framework in force (suspended attacks in red), its preferred extensions, and
+    the grounded labeling; pastel fills group equal-solution plateaus, dashed
+    borders mark three-valued states. The <b style="color:#C0392B">red cover
+    edge</b> is the Hydra move: suspending a&#8594;b takes one preferred
+    extension to two — cut one head, grow two.</p>
+    <p style="color:var(--muted); font-size:.85rem">Pilot detail view — Shadow,
+    Phoenix, and Chameleon path overlays for the other specimens follow the
+    same recipe (asp/make_iss_gv.py, clingo-verified).</p>
+  </div>
+</section>
+
+<section class="prov">
+  <h2>Provenance: verified twice, independently</h2>
+  <p>Every plate above shows the grounded labeling and S/F/B/U attack types
+  computed by the <b>clingo</b> ASP kernels (<code>asp/grounded.lp</code>,
+  <code>asp/preferred.lp</code> — admissible guess + subset-maximal enumeration
+  via domain heuristics, the ASPARTIX-V technique). The same lattice sweeps and
+  specimen searches run on the pure-Python kernels of
+  <code>iss_explore.py</code> / <code>synthesize.py</code>.
+  <span class="badge">Result: kernel parity on every lattice state; identical
+  atlases; identical minimal specimens.</span></p>
+  <div class="trace">$ PYTHONPATH=. python3 asp/iss_clingo.py --check
+kernel parity: 24 lattice states, <b>0 mismatches</b>
+$ PYTHONPATH=. python3 asp/iss_clingo.py --synth 3
+SHADOW: (2,2)   HYDRA: (2,3)   PHOENIX: (2,3)   CHAM-SKEP: (2,3)  <b>— matches Python search</b></div>
+</section>
+
+<footer>S. Bowers &amp; B. Ludäscher · ISS research prototype · plates rendered
+from ASP-verified labelings via graphviz</footer>
+</main>
