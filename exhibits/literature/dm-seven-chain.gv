@@ -9,8 +9,7 @@ digraph "dm-seven-chain" {
   a7 [fillcolor="#FFFFA9"];
   a1 -> a2 [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
   a2 -> a3 [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
-  a3 -> a4 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  a4 -> a3 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  a3 -> a4 [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   a4 -> a5 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   a5 -> a6 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   a6 -> a7 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];

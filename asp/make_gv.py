@@ -33,10 +33,22 @@ def gv(name, args, attacks):
              '  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];']
     for a in args:
         lines.append(f'  {a} [fillcolor="{NODE_FILL[lab[a]]}"];')
+    done = set()
     for (x, y) in attacks:
+        if (x, y) in done:
+            continue
         t = attack_type(lab, x, y)
-        lines.append(f'  {x} -> {y} [color="{EDGE_COLOR[t]}", '
-                     f'label="{t}", fontcolor="{EDGE_COLOR[t]}", penwidth=1.6];')
+        rev = (y, x) in attacks and x != y
+        if rev and attack_type(lab, y, x) == t:
+            # same-type mutual pair: one double-headed edge, so both
+            # arrowheads render straight and equal-sized
+            lines.append(f'  {x} -> {y} [dir=both, color="{EDGE_COLOR[t]}", '
+                         f'label="{t}", fontcolor="{EDGE_COLOR[t]}", penwidth=1.6];')
+            done.add((y, x))
+        else:
+            lines.append(f'  {x} -> {y} [color="{EDGE_COLOR[t]}", '
+                         f'label="{t}", fontcolor="{EDGE_COLOR[t]}", penwidth=1.6];')
+        done.add((x, y))
     lines.append("}")
     return "\n".join(lines) + "\n"
 

@@ -21,14 +21,11 @@ digraph "sag-winmove" {
   e -> c [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
   e -> l [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
   m -> l [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  e -> d [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
-  d -> e [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
-  m -> e [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
-  e -> m [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
+  e -> d [dir=both, color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
+  m -> e [dir=both, color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
   f -> d [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
   g -> d [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
   d -> g [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
   h -> e [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
-  n -> m [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  m -> n [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  n -> m [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
 }

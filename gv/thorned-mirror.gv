@@ -3,6 +3,5 @@ digraph "thorned-mirror" {
   a [fillcolor="#FFFFA9"];
   b [fillcolor="#FFFFA9"];
   a -> a [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  a -> b [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  b -> a [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  a -> b [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
 }
