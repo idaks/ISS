@@ -7246,10 +7246,18 @@ function showPhen(key) {
   if (!key) { cap.innerHTML = "Click an ISS concept to light up its witness."; return; }
   const w = DATA[cur][key];
   const lit = new Set([...w.nodes, ...w.edges]);
+  const nodeSet = new Set(w.nodes);
   latEl.querySelectorAll("g.node, g.edge").forEach(g => {
     const t = g.querySelector("title");
     const id = t ? t.textContent.trim() : "";
-    if (lit.has(id)) g.classList.add("hl"); else g.classList.add("dim");
+    if (lit.has(id)) { g.classList.add("hl"); return; }
+    // group concepts (Twins, Enclave): keep each member's lattice
+    // connections visible so you can see who it is connected to
+    if (w.groups && id.includes("->")) {
+      const [u, v] = id.split("->");
+      if (nodeSet.has(u) || nodeSet.has(v)) return;
+    }
+    g.classList.add("dim");
   });
   (w.groups || []).forEach((grp, gi) => {
     grp.forEach(id => {
