@@ -222,8 +222,8 @@ def build(name, args, attacks, outdir, r_u=None):
                 "nodes": [f"s{idx[lo]}", f"s{idx[mid]}", f"s{idx[hi]}"],
                 "edges": cover_path(lo, mid) + cover_path(mid, hi),
                 "marks": {f"s{idx[lo]}": f"{a} &#10003;",
-                          f"s{idx[mid]}": f"{a} &#10007;",
-                          f"s{idx[hi]}": f"{a} &#10003; again"},
+                          f"s{idx[mid]}": f"not {a}",
+                          f"s{idx[hi]}": f"{a} &#10003;"},
                 "caption": f"Argument {a} is {kind} accepted, loses it, and "
                            "wins it back along this chain — acceptance is "
                            "re-entrant, not monotone."}

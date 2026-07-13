@@ -44,8 +44,8 @@
    ],
    "marks": {
     "s0": "c &#10003;",
-    "s1": "c &#10007;",
-    "s3": "c &#10003; again"
+    "s1": "not c",
+    "s3": "c &#10003;"
    },
    "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -76,8 +76,8 @@
    ],
    "marks": {
     "s0": "a &#10003;",
-    "s1": "a &#10007;",
-    "s3": "a &#10003; again"
+    "s1": "not a",
+    "s3": "a &#10003;"
    },
    "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -127,8 +127,8 @@
    ],
    "marks": {
     "s1": "a &#10003;",
-    "s4": "a &#10007;",
-    "s7": "a &#10003; again"
+    "s4": "not a",
+    "s7": "a &#10003;"
    },
    "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -192,8 +192,8 @@
    ],
    "marks": {
     "s1": "b &#10003;",
-    "s4": "b &#10007;",
-    "s7": "b &#10003; again"
+    "s4": "not b",
+    "s7": "b &#10003;"
    },
    "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -342,8 +342,8 @@
    ],
    "marks": {
     "s1": "a &#10003;",
-    "s4": "a &#10007;",
-    "s7": "a &#10003; again"
+    "s4": "not a",
+    "s7": "a &#10003;"
    },
    "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -407,8 +407,8 @@
    ],
    "marks": {
     "s4": "c &#10003;",
-    "s7": "c &#10007;",
-    "s13": "c &#10003; again"
+    "s7": "not c",
+    "s13": "c &#10003;"
    },
    "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -439,8 +439,8 @@
    ],
    "marks": {
     "s0": "a &#10003;",
-    "s1": "a &#10007;",
-    "s4": "a &#10003; again"
+    "s1": "not a",
+    "s4": "a &#10003;"
    },
    "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -504,8 +504,8 @@
    ],
    "marks": {
     "s1": "c &#10003;",
-    "s5": "c &#10007;",
-    "s7": "c &#10003; again"
+    "s5": "not c",
+    "s7": "c &#10003;"
    },
    "caption": "Argument c is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -569,8 +569,8 @@
    ],
    "marks": {
     "s0": "c &#10003;",
-    "s4": "c &#10007;",
-    "s10": "c &#10003; again"
+    "s4": "not c",
+    "s10": "c &#10003;"
    },
    "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
