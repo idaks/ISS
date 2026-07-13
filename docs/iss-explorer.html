@@ -2979,12 +2979,14 @@ g.node, g.edge { transition: opacity .18s ease; }
 
 <script>
 const DATA = {"chain": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "2/3 labels flip"}, "flips": {"s0": [1, 2], "s1": [1, 2]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s3"], "edges": ["s0->s1", "s2->s3"], "marks": {"s0": "equal now", "s2": "equal now", "s1": "futures &#8800;", "s3": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "marks": {"s0": "c &#10003;", "s1": "not c", "s3": "c &#10003;"}, "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "mirror": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "2/2 labels flip"}, "flips": {"s0": [0, 1], "s1": [0, 1]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "marks": {"s0": "a &#10003;", "s1": "not a", "s3": "a &#10003;"}, "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "cycle3": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "3/3 labels flip"}, "flips": {"s0": [0, 1, 2], "s1": [0, 1, 2]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s1", "s5", "s4", "s7"], "edges": ["s1->s4", "s5->s7"], "marks": {"s1": "equal now", "s5": "equal now", "s4": "futures &#8800;", "s7": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "marks": {"s1": "a &#10003;", "s4": "not a", "s7": "a &#10003;"}, "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "tadpole": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s0": "1 ext", "s1": "2 exts &#9650;"}, "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "2/3 labels flip"}, "flips": {"s0": [1, 2], "s1": [1, 2]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "marks": {"s0": "equal now", "s2": "equal now", "s1": "futures &#8800;", "s4": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "marks": {"s1": "b &#10003;", "s4": "not b", "s7": "b &#10003;"}, "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "pincer": {"Domino": {"nodes": ["s1", "s3"], "edges": ["s1->s3"], "marks": {"s3": "1/3 labels flip"}, "flips": {"s1": [1], "s3": [1]}, "caption": "One suspension (c&rsaquo;b) changes the grounded label of 1/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "marks": {"s0": "equal now", "s1": "equal now", "s2": "futures &#8800;", "s3": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (c&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorn": {"Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "marks": {"s2": "1/2 labels flip"}, "flips": {"s0": [0], "s2": [0]}, "caption": "One suspension (b&rsaquo;a) changes the grounded label of 1/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "marks": {"s0": "equal now", "s1": "equal now", "s2": "futures &#8800;", "s3": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorned-mirror": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s0": "1 ext", "s1": "2 exts &#9650;"}, "caption": "Suspending a&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "marks": {"s2": "2/2 labels flip"}, "flips": {"s0": [0, 1], "s2": [0, 1]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "marks": {"s0": "equal now", "s2": "equal now", "s1": "futures &#8800;", "s4": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Phoenix": {"nodes": ["s0", "s3", "s6"], "edges": ["s0->s3", "s3->s6"], "marks": {"s0": "{b} alive", "s3": "{b} dead", "s6": "{b} reborn"}, "caption": "Extension {b} is alive, dies, and is reborn along this chain \u2014 solutions can return from the dead."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "marks": {"s1": "a &#10003;", "s4": "not a", "s7": "a &#10003;"}, "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "runex": {"Hydra": {"nodes": ["s1", "s5"], "edges": ["s1->s5"], "marks": {"s1": "1 ext", "s5": "2 exts &#9650;"}, "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "3/4 labels flip"}, "flips": {"s0": [1, 2, 3], "s1": [1, 2, 3]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/4 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s5"], "edges": ["s0->s1", "s2->s5"], "marks": {"s0": "equal now", "s2": "equal now", "s1": "futures &#8800;", "s5": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s4", "s7", "s13"], "edges": ["s4->s7", "s7->s13"], "marks": {"s4": "c &#10003;", "s7": "not c", "s13": "c &#10003;"}, "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "boella-floating": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s1": "4/4 labels flip"}, "flips": {"s0": [0, 1, 2, 3], "s1": [0, 1, 2, 3]}, "caption": "One suspension (a&rsaquo;b) changes the grounded label of 4/4 arguments \u2014 the labels fall like dominoes."}, "Chameleon": {"nodes": ["s0", "s1", "s4"], "edges": ["s0->s1", "s1->s4"], "marks": {"s0": "a &#10003;", "s1": "not a", "s4": "a &#10003;"}, "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "boella-cascade": {"Hydra": {"nodes": ["s5", "s7"], "edges": ["s5->s7"], "marks": {"s5": "1 ext", "s7": "2 exts &#9650;"}, "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s1", "s5"], "edges": ["s1->s5"], "marks": {"s5": "4/5 labels flip"}, "flips": {"s1": [1, 2, 3, 4], "s5": [1, 2, 3, 4]}, "caption": "One suspension (c&rsaquo;b) changes the grounded label of 4/5 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s3", "s1", "s5"], "edges": ["s0->s1", "s3->s5"], "marks": {"s0": "equal now", "s3": "equal now", "s1": "futures &#8800;", "s5": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s5", "s7"], "edges": ["s1->s5", "s5->s7"], "marks": {"s1": "c &#10003;", "s5": "not c", "s7": "c &#10003;"}, "caption": "Argument c is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "baum-iaf": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "marks": {"s0": "1 ext", "s1": "2 exts &#9650;"}, "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s5", "s12"], "edges": ["s5->s12"], "marks": {"s12": "6/7 labels flip"}, "flips": {"s5": [1, 2, 3, 4, 5, 6], "s12": [1, 2, 3, 4, 5, 6]}, "caption": "One suspension (g&rsaquo;g) changes the grounded label of 6/7 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s3", "s1", "s6"], "edges": ["s0->s1", "s3->s6"], "marks": {"s0": "equal now", "s3": "equal now", "s1": "futures &#8800;", "s6": "futures &#8800;"}, "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s0", "s4", "s10"], "edges": ["s0->s4", "s4->s10"], "marks": {"s0": "c &#10003;", "s4": "not c", "s10": "c &#10003;"}, "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}}, NAMES = {"chain": "Chain", "mirror": "Mirror", "cycle3": "Cycle\u2083", "tadpole": "Tadpole", "pincer": "Pincer", "thorn": "Thorn", "thorned-mirror": "Thorned Mirror", "runex": "Running example", "boella-floating": "Boella floating defeat", "boella-cascade": "Boella cascade", "baum-iaf": "Baumeister IAF"}, TAGS = {"chain": "the reinstatement chain \u2014 the star witness", "mirror": "mutual attack, maximal amplification", "cycle3": "the falling cycle \u2014 Domino 3/3", "tadpole": "chain into a mirror \u2014 the Hydra habitat", "pincer": "two attackers, one target \u2014 pure Shadow", "thorn": "self-attack + attack \u2014 lex-minimal Shadow", "thorned-mirror": "lex-minimal Hydra, Phoenix and Chameleon in one graph", "runex": "F\u2093 of the paper: a\u2192b\u2192c\u21c4d, Table 2 / Fig. 2", "boella-floating": "Boella et al. 2009: grounded vs skeptical-preferred separator; R_u = the a\u21c4b mirror + the deleted a\u2192c", "boella-cascade": "Boella et al. 2009: the AR(U) counterexample; R_u = the deleted a\u2192b + the b\u21c4c mirror", "baum-iaf": "Baumeister et al. 2021: suspension over the 4 uncertain attacks (\u2287 their 8 completions); state labels show only the suspendable attacks"};
+const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon"];
 const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");
-const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon"];
 const cap = document.getElementById("caption");
 const tag = document.getElementById("tagline");
-let cur = null;
+let cur = null;      // selected specimen (or null)
+let shown = null;    // concept lit in the current lattice
+let filter = null;   // concept filter while no specimen is selected
 
 document.querySelectorAll(".lat").forEach(el => latslot.appendChild(el));
 
@@ -2998,11 +3000,50 @@ function clearHl(latEl) {
   });
 }
 
+function updatePanels() {
+  document.querySelectorAll(".af-plate").forEach(el =>
+    el.hidden = cur === null || el.id !== "af-" + cur);
+  document.querySelectorAll(".lat").forEach(el => {
+    el.hidden = cur === null || el.id !== "lat-" + cur;
+    clearHl(el);
+  });
+}
+
+function updateSpecPills() {
+  document.querySelectorAll(".spec").forEach(b => {
+    const k = b.dataset.k;
+    b.setAttribute("aria-pressed", k === cur ? "true" : "false");
+    b.disabled = (cur === null && filter !== null && !DATA[k][filter]);
+    b.title = b.disabled ? NAMES[k] + " does not exhibit " + filter : "";
+  });
+}
+
+function renderConcepts() {
+  phen.innerHTML = "";
+  CONCEPTS.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "ph"; b.dataset.p = p; b.textContent = p;
+    const active = cur !== null ? shown === p : filter === p;
+    b.setAttribute("aria-pressed", active ? "true" : "false");
+    if (cur !== null) {
+      if (DATA[cur][p]) {
+        b.onclick = () => showPhen(shown === p ? null : p);
+      } else {
+        b.disabled = true;
+        b.title = NAMES[cur] + " does not exhibit " + p;
+      }
+    } else {
+      b.onclick = () => setFilter(filter === p ? null : p);
+    }
+    phen.appendChild(b);
+  });
+}
+
 function showPhen(key) {
+  shown = key;
   const latEl = document.getElementById("lat-" + cur);
   clearHl(latEl);
-  phen.querySelectorAll(".ph").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.p === key ? "true" : "false"));
+  renderConcepts();
   if (!key) { cap.innerHTML = "Click an ISS concept to light up its witness."; return; }
   const w = DATA[cur][key];
   const lit = new Set([...w.nodes, ...w.edges]);
@@ -3020,8 +3061,6 @@ function showPhen(key) {
     const shape = g.querySelector("path, polygon, ellipse");
     const bb = shape.getBBox();
     const vb = latEl.querySelector("svg").viewBox.baseVal;
-    // graphviz draws in a group translated to the bottom-left: local y runs
-    // from about -(vb.height) (top edge) up to ~0 (bottom edge)
     const topLimit = -vb.height + 10;
     const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
     t.setAttribute("class", "mark");
@@ -3055,36 +3094,42 @@ function showPhen(key) {
   cap.innerHTML = "<b>" + key + ".</b> " + w.caption;
 }
 
-function showSpec(k) {
-  cur = k;
-  document.querySelectorAll(".spec").forEach(b =>
-    b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"));
-  document.querySelectorAll(".af-plate").forEach(el =>
-    el.hidden = el.id !== "af-" + k);
-  document.querySelectorAll(".lat").forEach(el => {
-    el.hidden = el.id !== "lat-" + k;
-    clearHl(el);
-  });
+function setFilter(p) {
+  filter = p;
+  updateSpecPills();
+  renderConcepts();
+  if (p) {
+    const n = Object.keys(DATA).filter(k => DATA[k][p]).length;
+    cap.innerHTML = "<b>" + p + ".</b> " + n +
+      " specimens exhibit it; the others are grayed out. Pick one.";
+    tag.textContent = "";
+  } else {
+    cap.innerHTML = "Pick a specimen, or a concept to see who exhibits it.";
+  }
+}
+
+function selectSpec(k) {
+  if (cur === k) {          // second click deselects
+    cur = null; shown = null;
+    updatePanels(); updateSpecPills(); renderConcepts();
+    setFilter(filter);      // re-apply (or clear) the concept filter view
+    return;
+  }
+  cur = k; shown = null;
+  updatePanels();
+  updateSpecPills();
   tag.textContent = TAGS[k];
-  phen.innerHTML = "";
-  CONCEPTS.forEach(p => {
-    const b = document.createElement("button");
-    b.className = "ph"; b.dataset.p = p; b.textContent = p;
-    b.setAttribute("aria-pressed", "false");
-    if (DATA[k][p]) {
-      b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
-    } else {
-      b.disabled = true;
-      b.title = NAMES[k] + " does not exhibit " + p;
-    }
-    phen.appendChild(b);
-  });
-  cap.innerHTML = "Click an ISS concept to light up its witness.";
+  renderConcepts();
+  if (filter && DATA[k][filter]) {
+    showPhen(filter);       // concept-first flow: light it up immediately
+  } else {
+    cap.innerHTML = "Click an ISS concept to light up its witness.";
+  }
 }
 
 document.querySelectorAll(".spec").forEach(b =>
-  b.onclick = () => showSpec(b.dataset.k));
-showSpec("tadpole");
+  b.onclick = () => selectSpec(b.dataset.k));
+selectSpec("tadpole");
 showPhen("Hydra");
 </script>
 </body></html>
