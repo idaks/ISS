@@ -162,6 +162,9 @@ def build(name, args, attacks, outdir, r_u=None):
         return None
 
     ph = {}
+    ph["_meta"] = {"A": len(args), "R": len(attacks),
+                   "P": sum(1 for c in plateaus if len(c) > 1),
+                   "Ru": len(iss.sus)}
     hyd = iss.hydra_edges()
     if hyd:
         D, i = min(hyd, key=lambda t: len(t[0]))
@@ -185,7 +188,12 @@ def build(name, args, attacks, outdir, r_u=None):
             "flips": {f"s{idx[D]}": flips, f"s{idx[D | {i}]}": flips},
             "caption": f"One suspension ({iss.edge[i][0]}&rsaquo;{iss.edge[i][1]}) "
                        f"changes the grounded label of {amp}/{len(iss.args)} "
-                       f"arguments — the labels fall like dominoes."}
+                       f"arguments"
+                       + (" — every label flips: a Domino in the strict "
+                          "sense of the paper."
+                          if amp == len(iss.args) else
+                          " — the maximum impact in this lattice (a strict "
+                          "Domino would flip all labels).")}
     sh = iss.shadow_pairs()
     if sh:
         D1, D2, i = min(sh, key=lambda t: (len(t[0]), len(t[1])))

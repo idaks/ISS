@@ -61,7 +61,9 @@ for gk, gtitle in GROUPS:
     for k in ORDER:
         if META[k][1] != gk:
             continue
-        name, _, sig, tag = META[k]
+        name, _, _, tag = META[k]
+        m = data[k]["_meta"]
+        sig = f"({m['A']},{m['R']},{m['P']})"
         nav.append(f'<button class="spec" data-k="{k}" title="{tag}">'
                    f'{name} <span class="sig">{sig}</span></button>')
 
