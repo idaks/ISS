@@ -908,5 +908,236 @@
    },
    "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
+ },
+ "caminada": {
+  "_meta": {
+   "A": 4,
+   "R": 5,
+   "P": 7,
+   "C": 28,
+   "Ru": 5
+  },
+  "Twins": {
+   "nodes": [
+    "s11",
+    "s17",
+    "s24",
+    "s22",
+    "s26",
+    "s30"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s11",
+     "s17",
+     "s24"
+    ],
+    [
+     "s22",
+     "s26",
+     "s30"
+    ]
+   ],
+   "marks": {
+    "s11": "&#8801;1",
+    "s17": "&#8801;1",
+    "s24": "&#8801;1",
+    "s22": "&#8801;2",
+    "s26": "&#8801;2",
+    "s30": "&#8801;2"
+   },
+   "caption": "2 classes of behaviorally equivalent (bisimilar) states (3 + 3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 32 states &rarr; 28."
+  },
+  "Hydra": {
+   "nodes": [
+    "s0",
+    "s3"
+   ],
+   "edges": [
+    "s0->s3"
+   ],
+   "marks": {
+    "s0": "1 ext",
+    "s3": "2 exts &#9650;"
+   },
+   "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s2"
+   ],
+   "edges": [
+    "s0->s2"
+   ],
+   "marks": {
+    "s2": "4/4 labels flip"
+   },
+   "flips": {
+    "s0": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "s2": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "caption": "One suspension (b&rsaquo;a) changes the grounded label of 4/4 arguments \u2014 every label flips: a Domino in the strict sense of the paper."
+  },
+  "Shadow": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1",
+    "s6"
+   ],
+   "edges": [
+    "s0->s1",
+    "s2->s6"
+   ],
+   "marks": {
+    "s0": "equal now",
+    "s2": "equal now",
+    "s1": "futures &#8800;",
+    "s6": "futures &#8800;"
+   },
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s0",
+    "s1",
+    "s6"
+   ],
+   "edges": [
+    "s0->s1",
+    "s1->s6"
+   ],
+   "marks": {
+    "s0": "a &#10003;",
+    "s1": "not a",
+    "s6": "a &#10003;"
+   },
+   "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
+ "vacation": {
+  "_meta": {
+   "A": 6,
+   "R": 13,
+   "P": 4,
+   "C": 12,
+   "Ru": 4
+  },
+  "Twins": {
+   "nodes": [
+    "s3",
+    "s10",
+    "s6",
+    "s13",
+    "s8",
+    "s14",
+    "s11",
+    "s15"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s3",
+     "s10"
+    ],
+    [
+     "s6",
+     "s13"
+    ],
+    [
+     "s8",
+     "s14"
+    ],
+    [
+     "s11",
+     "s15"
+    ]
+   ],
+   "marks": {
+    "s3": "&#8801;1",
+    "s10": "&#8801;1",
+    "s6": "&#8801;2",
+    "s13": "&#8801;2",
+    "s8": "&#8801;3",
+    "s14": "&#8801;3",
+    "s11": "&#8801;4",
+    "s15": "&#8801;4"
+   },
+   "caption": "4 classes of behaviorally equivalent (bisimilar) states (2 + 2 + 2 + 2 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 16 states &rarr; 12."
+  },
+  "Hydra": {
+   "nodes": [
+    "s0",
+    "s1"
+   ],
+   "edges": [
+    "s0->s1"
+   ],
+   "marks": {
+    "s0": "3 exts",
+    "s1": "4 exts &#9650;"
+   },
+   "caption": "Suspending dan&rsaquo;mel grows the solution set: 3 preferred extensions &rarr; 4. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s0",
+    "s3"
+   ],
+   "edges": [
+    "s0->s3"
+   ],
+   "marks": {
+    "s3": "6/6 labels flip"
+   },
+   "flips": {
+    "s0": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "s3": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "caption": "One suspension (uns&rsaquo;dan) changes the grounded label of 6/6 arguments \u2014 every label flips: a Domino in the strict sense of the paper."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s0",
+    "s3",
+    "s8"
+   ],
+   "edges": [
+    "s0->s3",
+    "s3->s8"
+   ],
+   "marks": {
+    "s0": "mac &#10003;",
+    "s3": "not mac",
+    "s8": "mac &#10003;"
+   },
+   "caption": "Argument mac is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
  }
 }

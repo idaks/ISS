@@ -53,6 +53,18 @@ SPECIMENS = [
      (("a", "b"), ("b", "c"), ("c", "b"), ("c", "e"), ("d", "c"),
       ("d", "f"), ("e", "d"), ("f", "d"), ("g", "e"), ("g", "g")),
      (("a", "b"), ("g", "e"), ("g", "g"), ("f", "d"))),
+    # Caminada: a<->b -> c -> d -> b (full lattice, 32 states)
+    ("caminada", ("a", "b", "c", "d"),
+     (("a", "b"), ("b", "a"), ("b", "c"), ("c", "d"), ("d", "b"))),
+    # Baumann & Ulbricht, "If nothing is accepted": three cities in a
+    # complete mirror triangle + three critics; R_u = the three
+    # critic->city attacks + uns->dan (16 states, strict Domino 6/6)
+    ("vacation", ("mac", "mel", "sto", "dan", "far", "uns"),
+     (("dan", "mel"), ("dan", "uns"), ("far", "mac"), ("far", "uns"),
+      ("mac", "mel"), ("mac", "sto"), ("mel", "mac"), ("mel", "sto"),
+      ("sto", "mac"), ("sto", "mel"), ("uns", "dan"), ("uns", "far"),
+      ("uns", "sto")),
+     (("dan", "mel"), ("far", "mac"), ("uns", "sto"), ("uns", "dan"))),
 ]
 
 

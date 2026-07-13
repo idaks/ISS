@@ -1,0 +1,56 @@
+digraph iss {
+  rankdir=BT; bgcolor="transparent"; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica",        fontsize=11, color="#8A8A8A", penwidth=1, margin="0.08,0.04"];
+  edge [color="#B9B9B9", arrowsize=0.5, penwidth=1];
+  s0 [label=<<B>0</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,sto} | {mac,uns} | {mel,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s1 [label=<<B>1</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mel} | {dan,far,sto} | {mac,uns} | {mel,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s2 [label=<<B>2</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,sto} | {mac,uns} | {mel,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s3 [label=<<B>3</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OOIIIO</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
+  s4 [label=<<B>4</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,sto} | {mac,uns} | {mel,uns} | {sto,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s5 [label=<<B>5</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,mel} | {dan,far,sto} | {mac,uns} | {mel,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s6 [label=<<B>6</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mel} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OUUIIO</FONT>>, fillcolor="#DFF0D8", style="rounded,filled,dashed"];
+  s7 [label=<<B>7</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mel} | {dan,far,sto} | {mac,uns} | {mel,uns} | {sto,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s8 [label=<<B>8</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UOUIIO</FONT>>, fillcolor="#FAE7C1", style="rounded,filled,dashed"];
+  s9 [label=<<B>9</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,sto} | {mac,uns} | {mel,uns} | {sto,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s10 [label=<<B>10</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OOIIIO</FONT>>, fillcolor="#D8E9F8", style="rounded,filled"];
+  s11 [label=<<B>11</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#333333">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,mel} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUIIO</FONT>>, fillcolor="#E2CFF0", style="rounded,filled,dashed"];
+  s12 [label=<<B>12</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,mel} | {dan,far,sto} | {mac,uns} | {mel,uns} | {sto,uns}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s13 [label=<<B>13</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#333333">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mel} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OUUIIO</FONT>>, fillcolor="#DFF0D8", style="rounded,filled,dashed"];
+  s14 [label=<<B>14</B>&nbsp; dan<FONT COLOR="#333333">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UOUIIO</FONT>>, fillcolor="#FAE7C1", style="rounded,filled,dashed"];
+  s15 [label=<<B>15</B>&nbsp; dan<FONT COLOR="#C0392B">&#8594;</FONT>mel&#8201;far<FONT COLOR="#C0392B">&#8594;</FONT>mac&#8201;uns<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>dan&#8201;uns<FONT COLOR="#C0392B">&#8594;</FONT>sto<BR/>{dan,far,mac} | {dan,far,mel} | {dan,far,sto}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUIIO</FONT>>, fillcolor="#E2CFF0", style="rounded,filled,dashed"];
+  { rank=same; s1 -> s2 -> s3 -> s4 [style=invis]; }
+  { rank=same; s5 -> s6 -> s7 -> s8 -> s9 -> s10 [style=invis]; }
+  { rank=same; s11 -> s12 -> s13 -> s14 [style=invis]; }
+  s0 -> s1 [color="#c0b820"];
+  s0 -> s2 [color="#c0b820"];
+  s0 -> s4 [color="#c0b820"];
+  s0 -> s3 [color="#c0b820"];
+  s1 -> s5 [color="#c0b820"];
+  s1 -> s7 [color="#c0b820"];
+  s1 -> s6 [color="#c0b820"];
+  s2 -> s5 [color="#c0b820"];
+  s2 -> s9 [color="#c0b820"];
+  s2 -> s8 [color="#c0b820"];
+  s3 -> s6 [color="#7a9bbf"];
+  s3 -> s8 [color="#7a9bbf"];
+  s3 -> s10 [color="#c49055"];
+  s4 -> s7 [color="#c0b820"];
+  s4 -> s9 [color="#c0b820"];
+  s4 -> s10 [color="#c0b820"];
+  s5 -> s12 [color="#c0b820"];
+  s5 -> s11 [color="#c0b820"];
+  s6 -> s11 [color="#7a9bbf"];
+  s6 -> s13 [color="#c0c0c0"];
+  s7 -> s12 [color="#c0b820"];
+  s7 -> s13 [color="#c0b820"];
+  s8 -> s11 [color="#7a9bbf"];
+  s8 -> s14 [color="#c0c0c0"];
+  s9 -> s12 [color="#c0b820"];
+  s9 -> s14 [color="#c0b820"];
+  s10 -> s13 [color="#7a9bbf"];
+  s10 -> s14 [color="#7a9bbf"];
+  s11 -> s15 [color="#c0c0c0"];
+  s12 -> s15 [color="#c0b820"];
+  s13 -> s15 [color="#7a9bbf"];
+  s14 -> s15 [color="#7a9bbf"];
+}
