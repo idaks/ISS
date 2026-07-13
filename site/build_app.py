@@ -14,6 +14,8 @@ META = {  # name, group, signature, tagline
  "thorn":   ("Thorn", "min", "(2,2)", "self-attack + attack — lex-minimal Shadow"),
  "thorned-mirror": ("Thorned Mirror", "min", "(2,3)",
                     "lex-minimal Hydra, Phoenix and Chameleon in one graph"),
+ "mirror-triangle": ("Mirror Triangle", "min", "(3,6)",
+                    "a⇄b⇄c⇄a complete — the unique minimal enclave habitat: the two cyclic orientations are equal-solution islands, 6 suspensions apart (full 64-state lattice; no R_u restriction preserves the enclave)"),
  "runex":   ("Running example", "paper", "(4,4)",
              "Fₓ of the paper: a→b→c⇄d, Table 2 / Fig. 2"),
  "boella-floating": ("Boella floating defeat", "lit", "(4,5)",
@@ -28,8 +30,8 @@ META = {  # name, group, signature, tagline
              "Baumann & Ulbricht, “If nothing is accepted”: three cities in a complete mirror triangle + three critics; R_u = the critic→city attacks + uns→dan — strict Domino 6/6"),
 }
 ORDER = ["chain", "mirror", "cycle3", "tadpole", "pincer", "thorn",
-         "thorned-mirror", "runex", "boella-floating", "boella-cascade",
-         "baum-iaf", "caminada", "vacation"]
+         "thorned-mirror", "mirror-triangle", "runex", "boella-floating",
+         "boella-cascade", "baum-iaf", "caminada", "vacation"]
 GROUPS = [("min", "Minimal specimens"), ("paper", "From the paper"),
           ("lit", "From the literature")]
 

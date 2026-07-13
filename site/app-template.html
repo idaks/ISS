@@ -121,7 +121,8 @@ g.node, g.edge { transition: opacity .18s ease; }
     equal-solution plateau, dashed = three-valued state; edges colored by the
     suspended attack's type. In the specimen, a dashed attack is suspendable
     (uncertain); solid attacks are fixed. Twins = behaviorally equivalent
-    (bisimilar) states, one border color per class.</p>
+    (bisimilar) states, one border color per class. Enclave = equal-solution
+    islands that no equal-solution path connects, one color per island.</p>
   </div>
   <div class="right" id="right">
     <p class="panel-tag">Specimen S</p>
@@ -133,7 +134,8 @@ g.node, g.edge { transition: opacity .18s ease; }
 
 <script>
 const DATA = @@DATA@@, NAMES = @@NAMES@@, TAGS = @@TAGLINES@@;
-const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon", "Twins"];
+const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon",
+                  "Twins", "Enclave"];
 const GCOLORS = ["#C0392B", "#7d3c98", "#1a7a4a", "#b8860b", "#2471a3"];
 const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");

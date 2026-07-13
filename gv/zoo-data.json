@@ -549,6 +549,153 @@
    "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
  },
+ "mirror-triangle": {
+  "_meta": {
+   "A": 3,
+   "R": 6,
+   "P": 12,
+   "C": 58,
+   "Ru": 6
+  },
+  "Twins": {
+   "nodes": [
+    "s46",
+    "s58",
+    "s60",
+    "s50",
+    "s59",
+    "s61",
+    "s52",
+    "s57",
+    "s62"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s46",
+     "s58",
+     "s60"
+    ],
+    [
+     "s50",
+     "s59",
+     "s61"
+    ],
+    [
+     "s52",
+     "s57",
+     "s62"
+    ]
+   ],
+   "marks": {
+    "s46": "&#8801;1",
+    "s58": "&#8801;1",
+    "s60": "&#8801;1",
+    "s50": "&#8801;2",
+    "s59": "&#8801;2",
+    "s61": "&#8801;2",
+    "s52": "&#8801;3",
+    "s57": "&#8801;3",
+    "s62": "&#8801;3"
+   },
+   "caption": "3 classes of behaviorally equivalent (bisimilar) states (3 + 3 + 3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 64 states &rarr; 58."
+  },
+  "Enclave": {
+   "nodes": [
+    "s29",
+    "s34"
+   ],
+   "edges": [],
+   "groups": [
+    [
+     "s29"
+    ],
+    [
+     "s34"
+    ]
+   ],
+   "marks": {
+    "s29": "island 1",
+    "s34": "island 2"
+   },
+   "caption": "2 islands with the same solutions [{}], not connected by equal-solution steps: plateaus properly refine solution equivalence. You cannot travel between them without changing the solutions along the way."
+  },
+  "Hydra": {
+   "nodes": [
+    "s9",
+    "s26"
+   ],
+   "edges": [
+    "s9->s26"
+   ],
+   "marks": {
+    "s9": "1 ext",
+    "s26": "2 exts &#9650;"
+   },
+   "caption": "Suspending b&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+  },
+  "Domino": {
+   "nodes": [
+    "s1",
+    "s11"
+   ],
+   "edges": [
+    "s1->s11"
+   ],
+   "marks": {
+    "s11": "3/3 labels flip"
+   },
+   "flips": {
+    "s1": [
+     0,
+     1,
+     2
+    ],
+    "s11": [
+     0,
+     1,
+     2
+    ]
+   },
+   "caption": "One suspension (c&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 every label flips: a Domino in the strict sense of the paper."
+  },
+  "Shadow": {
+   "nodes": [
+    "s1",
+    "s2",
+    "s8",
+    "s12"
+   ],
+   "edges": [
+    "s1->s8",
+    "s2->s12"
+   ],
+   "marks": {
+    "s1": "equal now",
+    "s2": "equal now",
+    "s8": "futures &#8800;",
+    "s12": "futures &#8800;"
+   },
+   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
+  },
+  "Chameleon": {
+   "nodes": [
+    "s19",
+    "s29",
+    "s45"
+   ],
+   "edges": [
+    "s19->s29",
+    "s29->s45"
+   ],
+   "marks": {
+    "s19": "a &#10003;",
+    "s29": "not a",
+    "s45": "a &#10003;"
+   },
+   "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+  }
+ },
  "runex": {
   "_meta": {
    "A": 4,

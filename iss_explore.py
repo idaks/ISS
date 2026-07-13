@@ -153,6 +153,18 @@ class ISS:
             out.setdefault(c, set()).add(D)
         return list(out.values())
 
+    def enclaves(self):
+        """Disconnected solution-equivalence classes: (fiber, components)
+        where >1 plateau shares one solution set — the plateaus properly
+        refine solution equivalence."""
+        plats = self.plateaus()
+        by_sol = {}
+        for c in plats:
+            fib = self.pref(next(iter(c)))
+            by_sol.setdefault(fib, []).append(c)
+        return [(fib, comps) for fib, comps in by_sol.items()
+                if len(comps) > 1]
+
     def shadow_pairs(self):
         """Extension-equivalent state pairs with divergent one-step futures."""
         groups = {}

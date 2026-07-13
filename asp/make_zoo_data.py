@@ -36,6 +36,10 @@ SPECIMENS = [
     ("pincer",  ("a", "b", "c"), (("a", "b"), ("c", "b"))),
     ("thorn",   ("a", "b"),      (("a", "a"), ("b", "a"))),
     ("thorned-mirror", ("a", "b"), (("a", "a"), ("a", "b"), ("b", "a"))),
+    # unique minimal enclave habitat (|A|=3): needs the full lattice —
+    # every proper R_u restriction destroys the enclave (brute-forced)
+    ("mirror-triangle", ("a", "b", "c"),
+     (("a", "b"), ("a", "c"), ("b", "a"), ("b", "c"), ("c", "a"), ("c", "b"))),
     # exhibits from the paper (illustration, not minimality)
     ("runex", ("a", "b", "c", "d"),
      (("a", "b"), ("b", "c"), ("c", "d"), ("d", "c"))),
@@ -200,6 +204,22 @@ def build(name, args, attacks, outdir, r_u=None):
                        "futures at every further suspension. The sound "
                        f"quotient merges each class into one state: "
                        f"{len(iss.states)} states &rarr; {len(classes)}."}
+    enc = iss.enclaves()
+    if enc:
+        fib, comps = min(enc, key=lambda t: sum(map(len, t[1])))
+        comps = sorted(comps, key=lambda c: min(idx[D] for D in c))
+        groups = [sorted((f"s{idx[D]}" for D in c), key=lambda s: int(s[1:]))
+                  for c in comps]
+        marks = {g[0]: f"island {k + 1}" for k, g in enumerate(groups)}
+        lab = slabel(next(iter(comps[0])))
+        ph["Enclave"] = {
+            "nodes": [n for g in groups for n in g], "edges": [],
+            "groups": groups, "marks": marks,
+            "caption": f"{len(groups)} islands with the same solutions "
+                       f"[{lab}], not connected by equal-solution steps: "
+                       "plateaus properly refine solution equivalence. You "
+                       "cannot travel between them without changing the "
+                       "solutions along the way."}
     hyd = iss.hydra_edges()
     if hyd:
         D, i = min(hyd, key=lambda t: len(t[0]))
