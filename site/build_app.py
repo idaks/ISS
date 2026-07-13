@@ -16,10 +16,18 @@ META = {  # name, group, signature, tagline
                     "lex-minimal Hydra, Phoenix and Chameleon in one graph"),
  "runex":   ("Running example", "paper", "(4,4)",
              "Fₓ of the paper: a→b→c⇄d, Table 2 / Fig. 2"),
+ "boella-floating": ("Boella floating defeat", "lit", "(4,5)",
+             "Boella et al. 2009: grounded vs skeptical-preferred separator"),
+ "boella-cascade": ("Boella cascade", "lit", "(5,6)",
+             "Boella et al. 2009: the AR(U) counterexample"),
+ "baum-iaf": ("Baumeister IAF", "lit", "(7,10)",
+             "Baumeister et al. 2021: suspension over the 4 uncertain attacks (⊇ their 8 completions)"),
 }
 ORDER = ["chain", "mirror", "cycle3", "tadpole", "pincer", "thorn",
-         "thorned-mirror", "runex"]
-GROUPS = [("min", "Minimal specimens"), ("paper", "From the paper")]
+         "thorned-mirror", "runex", "boella-floating", "boella-cascade",
+         "baum-iaf"]
+GROUPS = [("min", "Minimal specimens"), ("paper", "From the paper"),
+          ("lit", "From the literature")]
 
 
 _uid = [0]
@@ -29,8 +37,9 @@ def svg(path):
     s = s[s.index("<svg"):]
     m = re.search(r'viewBox="0.00 0.00 ([\d.]+) ([\d.]+)"', s)
     w = float(m.group(1)) * 4 / 3          # pt -> px
+    cap = "max-width:100%; " if w <= 950 else ""   # wide lattices scroll
     s = re.sub(r'width="[\d.]+pt" height="[\d.]+pt"',
-               f'style="width:{w:.0f}px; max-width:100%; height:auto"',
+               f'style="width:{w:.0f}px; {cap}height:auto"',
                s, count=1)
     s = re.sub(r'<polygon fill="white"[^/]*/>', '', s, count=1)
     _uid[0] += 1

@@ -44,7 +44,8 @@ def gv(name, args, attacks):
 def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "gv"
     os.makedirs(outdir, exist_ok=True)
-    for name, args, attacks in SPECIMENS:
+    for entry in SPECIMENS:
+        name, args, attacks = entry[:3]
         base = os.path.join(outdir, name.lower())
         open(base + ".gv", "w").write(gv(name, args, attacks))
         subprocess.run(["dot", "-Tsvg", base + ".gv", "-o", base + ".svg"],

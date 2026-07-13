@@ -73,8 +73,10 @@ button { font: inherit; cursor: pointer; }
 .right { padding: 1rem; display: flex; flex-direction: column;
   align-items: center; gap: 1rem; overflow: auto; }
 .lat { background: var(--plate); border: 1px solid var(--plate-line);
-  padding: 1rem; max-width: 100%; }
-.lat svg { max-width: 100%; height: auto; }
+  padding: 1rem; max-width: 100%; overflow-x: auto; }
+text.mark { fill: var(--accent); font: bold 11px Helvetica, sans-serif;
+  text-anchor: middle; paint-order: stroke; stroke: var(--plate);
+  stroke-width: 3px; }
 
 /* highlight: red border on witness states, red witness edges; labels keep
    their colors; everything else fades */
@@ -137,6 +139,7 @@ document.querySelectorAll(".lat").forEach(el => latslot.appendChild(el));
 function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
     g.classList.remove("hl", "dim"));
+  latEl.querySelectorAll("text.mark").forEach(t => t.remove());
 }
 
 function showPhen(key) {
@@ -151,6 +154,21 @@ function showPhen(key) {
     const t = g.querySelector("title");
     const id = t ? t.textContent.trim() : "";
     if (lit.has(id)) g.classList.add("hl"); else g.classList.add("dim");
+  });
+  Object.entries(w.marks || {}).forEach(([id, label]) => {
+    const g = [...latEl.querySelectorAll("g.node")].find(n => {
+      const t = n.querySelector("title");
+      return t && t.textContent.trim() === id;
+    });
+    if (!g) return;
+    const shape = g.querySelector("path, polygon, ellipse");
+    const bb = shape.getBBox();
+    const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    t.setAttribute("class", "mark");
+    t.setAttribute("x", bb.x + bb.width / 2);
+    t.setAttribute("y", bb.y - 4);
+    t.innerHTML = label;
+    g.appendChild(t);
   });
   cap.innerHTML = "<b>" + key + ".</b> " + w.caption;
 }

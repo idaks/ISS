@@ -39,6 +39,17 @@ SPECIMENS = [
     # exhibits from the paper (illustration, not minimality)
     ("runex", ("a", "b", "c", "d"),
      (("a", "b"), ("b", "c"), ("c", "d"), ("d", "c"))),
+    # exhibits from the literature (see exhibits/literature/examples.org)
+    ("boella-floating", ("a", "b", "c", "d"),
+     (("a", "b"), ("b", "a"), ("a", "c"), ("b", "c"), ("c", "d"))),
+    ("boella-cascade", ("a", "b", "c", "d", "e"),
+     (("a", "b"), ("b", "c"), ("c", "b"), ("c", "d"), ("d", "c"), ("b", "e"))),
+    # Baumeister et al. 2021 IAF: suspend only the 4 uncertain attacks
+    # (2^4 = 16 states, containing the paper's 8 completions)
+    ("baum-iaf", ("a", "b", "c", "d", "e", "f", "g"),
+     (("a", "b"), ("b", "c"), ("c", "b"), ("c", "e"), ("d", "c"),
+      ("d", "f"), ("e", "d"), ("f", "d"), ("g", "e"), ("g", "g")),
+     (("a", "b"), ("g", "e"), ("g", "g"), ("f", "d"))),
 ]
 
 
@@ -71,8 +82,8 @@ def glyph_label(iss, D):
     return "&#8201;".join(h for h, _ in out)
 
 
-def build(name, args, attacks, outdir):
-    iss = iss_explore.ISS(name, args, attacks)
+def build(name, args, attacks, outdir, r_u=None):
+    iss = iss_explore.ISS(name, args, attacks, r_u=r_u)
     states = sorted(iss.states, key=lambda D: (len(D), sorted(D)))
     if name == "runex":                 # Table 2 numbering (12 <-> 13 swap)
         states[12], states[13] = states[13], states[12]
@@ -102,7 +113,7 @@ def build(name, args, attacks, outdir):
             f'fillcolor="{fill_of.get(plat_of[D], "#FFFFFF")}", style="{style}"];')
     for D in states:
         lab = iss._grd[D]
-        for j in range(iss.m):
+        for j in iss.sus:
             if j not in D:
                 t = attack_type(lab, *iss.edge[j])
                 lines.append(f'  s{idx[D]} -> s{idx[D | {j}]} '
@@ -143,6 +154,8 @@ def build(name, args, attacks, outdir):
         ph["Hydra"] = {
             "nodes": [f"s{idx[D]}", f"s{idx[D | {i}]}"],
             "edges": [f"s{idx[D]}->s{idx[D | {i}]}"],
+            "marks": {f"s{idx[D]}": f"{n1} ext" + ("s" if n1 > 1 else ""),
+                      f"s{idx[D | {i}]}": f"{n2} exts &#9650;"},
             "caption": f"Suspending {iss.edge[i][0]}&rsaquo;{iss.edge[i][1]} grows "
                        f"the solution set: {n1} preferred extension{'s' if n1>1 else ''} "
                        f"&rarr; {n2}. Cut one head, grow two."}
@@ -151,6 +164,7 @@ def build(name, args, attacks, outdir):
         ph["Domino"] = {
             "nodes": [f"s{idx[D]}", f"s{idx[D | {i}]}"],
             "edges": [f"s{idx[D]}->s{idx[D | {i}]}"],
+            "marks": {f"s{idx[D | {i}]}": f"{amp}/{len(iss.args)} labels flip"},
             "caption": f"One suspension ({iss.edge[i][0]}&rsaquo;{iss.edge[i][1]}) "
                        f"changes the grounded label of {amp}/{len(iss.args)} "
                        f"arguments — the labels fall like dominoes."}
@@ -162,6 +176,9 @@ def build(name, args, attacks, outdir):
                       f"s{idx[D1 | {i}]}", f"s{idx[D2 | {i}]}"],
             "edges": [f"s{idx[D1]}->s{idx[D1 | {i}]}",
                       f"s{idx[D2]}->s{idx[D2 | {i}]}"],
+            "marks": {f"s{idx[D1]}": "equal now", f"s{idx[D2]}": "equal now",
+                      f"s{idx[D1 | {i}]}": "futures &#8800;",
+                      f"s{idx[D2 | {i}]}": "futures &#8800;"},
             "caption": "Two states with identical solution sets whose futures "
                        f"diverge on the same suspension "
                        f"({iss.edge[i][0]}&rsaquo;{iss.edge[i][1]}): equal now, "
@@ -173,9 +190,13 @@ def build(name, args, attacks, outdir):
         wit = reentrant_witness(lambda D, E=E: E in iss.pref(D))
         if wit:
             lo, mid, hi = wit
+            ename = "{" + ",".join(sorted(E)) + "}"
             ph["Phoenix"] = {
                 "nodes": [f"s{idx[lo]}", f"s{idx[mid]}", f"s{idx[hi]}"],
                 "edges": cover_path(lo, mid) + cover_path(mid, hi),
+                "marks": {f"s{idx[lo]}": f"{ename} alive",
+                          f"s{idx[mid]}": f"{ename} dead",
+                          f"s{idx[hi]}": f"{ename} reborn"},
                 "caption": "Extension {" + ",".join(sorted(E)) + "} is alive, "
                            "dies, and is reborn along this chain — solutions "
                            "can return from the dead."}
@@ -193,6 +214,9 @@ def build(name, args, attacks, outdir):
             ph["Chameleon"] = {
                 "nodes": [f"s{idx[lo]}", f"s{idx[mid]}", f"s{idx[hi]}"],
                 "edges": cover_path(lo, mid) + cover_path(mid, hi),
+                "marks": {f"s{idx[lo]}": f"{a} &#10003;",
+                          f"s{idx[mid]}": f"{a} &#10007;",
+                          f"s{idx[hi]}": f"{a} &#10003; again"},
                 "caption": f"Argument {a} is {kind} accepted, loses it, and "
                            "wins it back along this chain — acceptance is "
                            "re-entrant, not monotone."}
@@ -204,8 +228,10 @@ def main():
     outdir = sys.argv[1] if len(sys.argv) > 1 else "gv"
     os.makedirs(outdir, exist_ok=True)
     data = {}
-    for name, args, attacks in SPECIMENS:
-        data[name] = build(name, args, attacks, outdir)
+    for entry in SPECIMENS:
+        name, args, attacks = entry[:3]
+        r_u = entry[3] if len(entry) > 3 else None
+        data[name] = build(name, args, attacks, outdir, r_u=r_u)
         print(name, "->", ", ".join(data[name]))
     json.dump(data, open(os.path.join(outdir, "zoo-data.json"), "w"), indent=1)
 

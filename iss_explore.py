@@ -66,13 +66,17 @@ def grounded(args, attacks):
 class ISS:
     """Full deletion-lattice sweep of one AF."""
 
-    def __init__(self, name, args, attacks):
+    def __init__(self, name, args, attacks, r_u=None):
+        """r_u: optional subset of attacks that may be suspended
+        (default: all of them)."""
         self.name, self.args, self.attacks = name, args, attacks
         self.m = len(attacks)
         self.edge = list(attacks)                     # index -> attack
-        # state = frozenset of deleted edge indices
-        self.states = [frozenset(c) for r in range(self.m + 1)
-                       for c in combinations(range(self.m), r)]
+        self.sus = ([self.edge.index(e) for e in r_u] if r_u is not None
+                    else list(range(self.m)))         # suspendable indices
+        # state = frozenset of deleted (suspendable) edge indices
+        self.states = [frozenset(c) for r in range(len(self.sus) + 1)
+                       for c in combinations(self.sus, r)]
         self._pref, self._grd = {}, {}
         for D in self.states:
             rem = frozenset(e for i, e in enumerate(self.edge) if i not in D)
@@ -84,7 +88,7 @@ class ISS:
 
     def covers(self):
         for D in self.states:
-            for i in range(self.m):
+            for i in self.sus:
                 if i not in D:
                     yield D, D | {i}, i
 
@@ -131,7 +135,7 @@ class ISS:
         found = []
         for fib, Ds in groups.items():
             for D1, D2 in combinations(Ds, 2):
-                for i in range(self.m):
+                for i in self.sus:
                     if i in D1 or i in D2:
                         continue
                     if self.pref(D1 | {i}) != self.pref(D2 | {i}):
@@ -149,11 +153,11 @@ class ISS:
                 below[D] = any(below[D - {i}] for i in D)
         for D in sorted(self.states, key=len, reverse=True):
             if not above[D]:
-                above[D] = any(above[D | {i}] for i in range(self.m) if i not in D)
+                above[D] = any(above[D | {i}] for i in self.sus if i not in D)
         wit = [D for D in self.states
                if not P[D] and len(D) > 0 and below[D] and above[D]
                and any(below[D - {i}] for i in D)
-               and any(above[D | {i}] for i in range(self.m) if i not in D)]
+               and any(above[D | {i}] for i in self.sus if i not in D)]
         return wit
 
     def phoenix(self):
