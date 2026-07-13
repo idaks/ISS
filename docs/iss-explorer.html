@@ -53,6 +53,8 @@ button { font: inherit; cursor: pointer; }
 .af-plate { background: var(--plate); border: 1px solid var(--plate-line);
   padding: .8rem; display: flex; justify-content: center; }
 .af-plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.panel-tag { text-transform: uppercase; letter-spacing: .12em; font-size: .62rem;
+  color: var(--muted); margin: 0 0 -.6rem; align-self: flex-start; }
 .tagline { font-style: italic; color: var(--muted); font-size: .84rem; margin: 0; }
 
 .phen { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -61,12 +63,13 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: .06em; border-radius: 2px; }
 .ph[aria-pressed="true"] { background: var(--accent); border-color: var(--accent);
   color: #fff; }
+.ph:disabled { opacity: .35; cursor: not-allowed; }
 .caption { font-size: .88rem; margin: 0; }
 .caption b { color: var(--accent); }
 .hint { color: var(--muted); font-size: .76rem; margin: auto 0 0; }
 
-.right { padding: 1rem; display: flex; align-items: flex-start;
-  justify-content: center; overflow: auto; }
+.right { padding: 1rem; display: flex; flex-direction: column;
+  align-items: center; gap: 1rem; overflow: auto; }
 .lat { background: var(--plate); border: 1px solid var(--plate-line);
   padding: 1rem; max-width: 100%; }
 .lat svg { max-width: 100%; height: auto; }
@@ -111,7 +114,17 @@ g.node, g.edge { transition: opacity .18s ease; }
 <button class="spec" data-k="thorned-mirror" title="lex-minimal Hydra, Phoenix and Chameleon in one graph">Thorned Mirror <span class="sig">(2,3)</span></button>
 <p class="group">From the paper</p>
 <button class="spec" data-k="runex" title="Fₓ of the paper: a→b→c⇄d, Table 2 / Fig. 2">Running example <span class="sig">(4,4)</span></button></nav>
-    <div id="plates"><div class="af-plate" id="af-chain" hidden><svg style="width:271px; max-width:100%; height:auto"
+    <p class="tagline" id="tagline"></p>
+    <div class="phen" id="phen"></div>
+    <p class="caption" id="caption"></p>
+    <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
+    force (suspended in red), preferred extensions, grounded labeling. Pastel =
+    equal-solution plateau, dashed = three-valued state; edges colored by the
+    suspended attack's type.</p>
+  </div>
+  <div class="right" id="right">
+    <p class="panel-tag">Specimen S</p>
+    <div id="afslot"><div class="af-plate" id="af-chain" hidden><svg style="width:271px; max-width:100%; height:auto"
  viewBox="0.00 0.00 203.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <g id="graph1" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
 <title>chain</title>
@@ -1818,26 +1831,21 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div></div>
-    <p class="tagline" id="tagline"></p>
-    <div class="phen" id="phen"></div>
-    <p class="caption" id="caption"></p>
-    <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
-    force (suspended in red), preferred extensions, grounded labeling. Pastel =
-    equal-solution plateau, dashed = three-valued state; edges colored by the
-    suspended attack's type.</p>
+    <p class="panel-tag">ISS(S)</p>
+    <div id="latslot"></div>
   </div>
-  <div class="right" id="right"></div>
 </div>
 
 <script>
 const DATA = {"chain": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s3"], "edges": ["s0->s1", "s2->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "mirror": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "cycle3": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s1", "s5", "s4", "s7"], "edges": ["s1->s4", "s5->s7"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "tadpole": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "pincer": {"Domino": {"nodes": ["s1", "s3"], "edges": ["s1->s3"], "caption": "One suspension (c&rsaquo;b) changes the grounded label of 1/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (c&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorn": {"Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (b&rsaquo;a) changes the grounded label of 1/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorned-mirror": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Phoenix": {"nodes": ["s0", "s3", "s6"], "edges": ["s0->s3", "s3->s6"], "caption": "Extension {b} is alive, dies, and is reborn along this chain \u2014 solutions can return from the dead."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "runex": {"Hydra": {"nodes": ["s1", "s5"], "edges": ["s1->s5"], "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/4 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s5"], "edges": ["s0->s1", "s2->s5"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s4", "s7", "s13"], "edges": ["s4->s7", "s7->s13"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}}, NAMES = {"chain": "Chain", "mirror": "Mirror", "cycle3": "Cycle\u2083", "tadpole": "Tadpole", "pincer": "Pincer", "thorn": "Thorn", "thorned-mirror": "Thorned Mirror", "runex": "Running example"}, TAGS = {"chain": "the reinstatement chain \u2014 the star witness", "mirror": "mutual attack, maximal amplification", "cycle3": "the falling cycle \u2014 Domino 3/3", "tadpole": "chain into a mirror \u2014 the Hydra habitat", "pincer": "two attackers, one target \u2014 pure Shadow", "thorn": "self-attack + attack \u2014 lex-minimal Shadow", "thorned-mirror": "lex-minimal Hydra, Phoenix and Chameleon in one graph", "runex": "F\u2093 of the paper: a\u2192b\u2192c\u21c4d, Table 2 / Fig. 2"};
-const right = document.getElementById("right");
+const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");
+const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon"];
 const cap = document.getElementById("caption");
 const tag = document.getElementById("tagline");
 let cur = null;
 
-document.querySelectorAll(".lat").forEach(el => right.appendChild(el));
+document.querySelectorAll(".lat").forEach(el => latslot.appendChild(el));
 
 function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
@@ -1872,11 +1880,16 @@ function showSpec(k) {
   });
   tag.textContent = TAGS[k];
   phen.innerHTML = "";
-  Object.keys(DATA[k]).forEach(p => {
+  CONCEPTS.forEach(p => {
     const b = document.createElement("button");
     b.className = "ph"; b.dataset.p = p; b.textContent = p;
     b.setAttribute("aria-pressed", "false");
-    b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    if (DATA[k][p]) {
+      b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    } else {
+      b.disabled = true;
+      b.title = NAMES[k] + " does not exhibit " + p;
+    }
     phen.appendChild(b);
   });
   cap.innerHTML = "Click a phenomenon to light up its witness.";

@@ -54,6 +54,8 @@ button { font: inherit; cursor: pointer; }
 .af-plate { background: var(--plate); border: 1px solid var(--plate-line);
   padding: .8rem; display: flex; justify-content: center; }
 .af-plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.panel-tag { text-transform: uppercase; letter-spacing: .12em; font-size: .62rem;
+  color: var(--muted); margin: 0 0 -.6rem; align-self: flex-start; }
 .tagline { font-style: italic; color: var(--muted); font-size: .84rem; margin: 0; }
 
 .phen { display: flex; flex-wrap: wrap; gap: .35rem; }
@@ -62,12 +64,13 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: .06em; border-radius: 2px; }
 .ph[aria-pressed="true"] { background: var(--accent); border-color: var(--accent);
   color: #fff; }
+.ph:disabled { opacity: .35; cursor: not-allowed; }
 .caption { font-size: .88rem; margin: 0; }
 .caption b { color: var(--accent); }
 .hint { color: var(--muted); font-size: .76rem; margin: auto 0 0; }
 
-.right { padding: 1rem; display: flex; align-items: flex-start;
-  justify-content: center; overflow: auto; }
+.right { padding: 1rem; display: flex; flex-direction: column;
+  align-items: center; gap: 1rem; overflow: auto; }
 .lat { background: var(--plate); border: 1px solid var(--plate-line);
   padding: 1rem; max-width: 100%; }
 .lat svg { max-width: 100%; height: auto; }
@@ -103,7 +106,6 @@ g.node, g.edge { transition: opacity .18s ease; }
 <div class="split">
   <div class="left">
     <nav>@@NAV@@</nav>
-    <div id="plates">@@PANELS@@</div>
     <p class="tagline" id="tagline"></p>
     <div class="phen" id="phen"></div>
     <p class="caption" id="caption"></p>
@@ -112,18 +114,24 @@ g.node, g.edge { transition: opacity .18s ease; }
     equal-solution plateau, dashed = three-valued state; edges colored by the
     suspended attack's type.</p>
   </div>
-  <div class="right" id="right"></div>
+  <div class="right" id="right">
+    <p class="panel-tag">Specimen S</p>
+    <div id="afslot">@@PANELS@@</div>
+    <p class="panel-tag">ISS(S)</p>
+    <div id="latslot"></div>
+  </div>
 </div>
 
 <script>
 const DATA = @@DATA@@, NAMES = @@NAMES@@, TAGS = @@TAGLINES@@;
-const right = document.getElementById("right");
+const latslot = document.getElementById("latslot");
 const phen = document.getElementById("phen");
+const CONCEPTS = ["Hydra", "Domino", "Shadow", "Phoenix", "Chameleon"];
 const cap = document.getElementById("caption");
 const tag = document.getElementById("tagline");
 let cur = null;
 
-document.querySelectorAll(".lat").forEach(el => right.appendChild(el));
+document.querySelectorAll(".lat").forEach(el => latslot.appendChild(el));
 
 function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
@@ -158,11 +166,16 @@ function showSpec(k) {
   });
   tag.textContent = TAGS[k];
   phen.innerHTML = "";
-  Object.keys(DATA[k]).forEach(p => {
+  CONCEPTS.forEach(p => {
     const b = document.createElement("button");
     b.className = "ph"; b.dataset.p = p; b.textContent = p;
     b.setAttribute("aria-pressed", "false");
-    b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    if (DATA[k][p]) {
+      b.onclick = () => showPhen(b.getAttribute("aria-pressed") === "true" ? null : p);
+    } else {
+      b.disabled = true;
+      b.title = NAMES[k] + " does not exhibit " + p;
+    }
     phen.appendChild(b);
   });
   cap.innerHTML = "Click a phenomenon to light up its witness.";
