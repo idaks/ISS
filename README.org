@@ -1,5 +1,9 @@
 #+TITLE: ISS: Exploring Intervention-Solution Spaces (research prototype)
 
+*Try it:* [[https://idaks.github.io/ISS/iss-explorer.html][*ISS Explorer (ISS-X)*]] — pick a specimen and an ISS concept
+(Hydra, Shadow, ...); its witness lights up in the suspension lattice.
+More exhibits: [[https://idaks.github.io/ISS/][idaks.github.io/ISS]] (specimen zoo, literature cage).
+
 Prototype accompanying: S. Bowers, B. Ludäscher, /Interventions and
 their Solution Spaces/ (under submission, 2026). Sweeps the suspension
 lattice of a small AF and detects ISS phenomena (Hydra, Domino,
