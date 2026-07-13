@@ -10,6 +10,8 @@ digraph iss {
   s5 [label=<<B>5</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>c<BR/>{a,b,d}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IIOIO</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
   s6 [label=<<B>6</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>b<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>c<BR/>{a,c,e} | {a,d,e}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IOUUI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
   s7 [label=<<B>7</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>c<BR/>{a,b,c} | {a,b,d}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IIUUO</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  { rank=same; s1 -> s2 -> s3 [style=invis]; }
+  { rank=same; s4 -> s5 -> s6 [style=invis]; }
   s0 -> s1 [color="#7a9bbf"];
   s0 -> s2 [color="#c0c0c0"];
   s0 -> s3 [color="#c0c0c0"];

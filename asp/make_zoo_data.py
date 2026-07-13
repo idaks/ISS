@@ -118,6 +118,14 @@ def build(name, args, attacks, outdir, r_u=None):
             f'<BR/>{slabel(D)}<BR/>'
             f'<FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">{g}</FONT>>, '
             f'fillcolor="{fill_of.get(plat_of[D], "#FFFFFF")}", style="{style}"];')
+    # pin left-to-right order within each rank to the state numbering
+    by_rank = {}
+    for D in states:
+        by_rank.setdefault(len(D), []).append(idx[D])
+    for r, ids in sorted(by_rank.items()):
+        if len(ids) > 1:
+            chain = " -> ".join(f"s{i}" for i in sorted(ids))
+            lines.append(f'  {{ rank=same; {chain} [style=invis]; }}')
     for D in states:
         lab = iss._grd[D]
         for j in iss.sus:

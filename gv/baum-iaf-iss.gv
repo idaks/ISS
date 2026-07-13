@@ -18,6 +18,9 @@ digraph iss {
   s13 [label=<<B>13</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b&#8201;f<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>d&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>e&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>g<BR/>{a,b,e,f,g} | {a,c,f,g}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IUUUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
   s14 [label=<<B>14</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>b&#8201;f<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>d&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>e&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>g<BR/>{a,g}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IOUUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
   s15 [label=<<B>15</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b&#8201;f<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>d&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>e&#8201;g<FONT COLOR="#C0392B">&#8594;</FONT>g<BR/>{a,b,e,f,g}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IUUUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  { rank=same; s1 -> s2 -> s3 -> s4 [style=invis]; }
+  { rank=same; s5 -> s6 -> s7 -> s8 -> s9 -> s10 [style=invis]; }
+  { rank=same; s11 -> s12 -> s13 -> s14 [style=invis]; }
   s0 -> s1 [color="#7a9bbf"];
   s0 -> s3 [color="#c0b820"];
   s0 -> s4 [color="#c0b820"];

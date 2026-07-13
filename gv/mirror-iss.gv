@@ -6,6 +6,7 @@ digraph iss {
   s1 [label=<<B>1</B>&nbsp; a<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>b<BR/>{b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">OI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
   s2 [label=<<B>2</B>&nbsp; a<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>b<BR/>{a}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IO</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
   s3 [label=<<B>3</B>&nbsp; a<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>b<BR/>{a,b}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">II</FONT>>, fillcolor="#FFFFFF", style="rounded,filled"];
+  { rank=same; s1 -> s2 [style=invis]; }
   s0 -> s1 [color="#c0b820"];
   s0 -> s2 [color="#c0b820"];
   s1 -> s3 [color="#7a9bbf"];
