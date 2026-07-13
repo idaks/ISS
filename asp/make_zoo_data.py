@@ -20,7 +20,7 @@ import iss_explore
 iss_clingo.patch()
 
 PASTELS = ["#D8E9F8", "#DFF0D8", "#FAE7C1", "#E2CFF0", "#F8CFC7"]
-EDGE_TYPE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "M": "#c0c0c0", "U": "#c0b820"}
+EDGE_TYPE_COLOR = {"S": "#4a7cb8", "F": "#c9752c", "M": "#9a9a9a", "U": "#a89f10"}
 
 
 def attack_type(lab, x, y):
@@ -125,7 +125,7 @@ def build(name, args, attacks, outdir, r_u=None):
              '  rankdir=BT; bgcolor="transparent"; fontname="Helvetica";',
              '  node [shape=box, style="rounded,filled", fontname="Helvetica",'
              f'        fontsize={fs}, color="#8A8A8A", penwidth=1, margin="0.08,0.04"];',
-             '  edge [color="#B9B9B9", arrowsize=0.5, penwidth=1];']
+             '  edge [color="#B9B9B9", arrowsize=0.65, penwidth=1.5];']
     for D in states:
         g = "".join(iss._grd[D][a] for a in iss.args)
         style = "rounded,filled,dashed" if "U" in g else "rounded,filled"

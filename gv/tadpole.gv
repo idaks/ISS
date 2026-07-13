@@ -3,7 +3,7 @@ digraph "tadpole" {
   a [fillcolor="#40CFFF"];
   b [fillcolor="#FFB763"];
   c [fillcolor="#40CFFF"];
-  a -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
-  b -> c [color="#c49055", label="F", fontcolor="#c49055", penwidth=1.6];
-  c -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
+  a -> b [color="#4a7cb8", label="S", fontcolor="#4a7cb8", penwidth=1.6];
+  b -> c [color="#c9752c", label="F", fontcolor="#c9752c", penwidth=1.6];
+  c -> b [color="#4a7cb8", label="S", fontcolor="#4a7cb8", penwidth=1.6];
 }

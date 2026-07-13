@@ -24,10 +24,10 @@
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M48.57,-18C55.32,-18 62.5,-18 69.25,-18"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="48.73,-14.5 38.73,-18 48.73,-21.5 48.73,-14.5"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="69.06,-21.5 79.06,-18 69.06,-14.5 69.06,-21.5"/>
-<text text-anchor="middle" x="58.88" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M48.57,-18C55.32,-18 62.5,-18 69.25,-18"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="48.73,-14.5 38.73,-18 48.73,-21.5 48.73,-14.5"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="69.06,-21.5 79.06,-18 69.06,-14.5 69.06,-21.5"/>
+<text text-anchor="middle" x="58.88" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 </g>
 </svg>

@@ -24,9 +24,9 @@
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
-<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
+<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#4a7cb8">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
@@ -37,9 +37,9 @@
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M115.65,-18C126.01,-18 139.5,-18 151.55,-18"/>
-<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="151.42,-21.5 161.42,-18 151.42,-14.5 151.42,-21.5"/>
-<text text-anchor="middle" x="139.88" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">M</text>
+<path fill="none" stroke="#9a9a9a" stroke-width="1.6" d="M115.65,-18C126.01,-18 139.5,-18 151.55,-18"/>
+<polygon fill="#9a9a9a" stroke="#9a9a9a" stroke-width="1.6" points="151.42,-21.5 161.42,-18 151.42,-14.5 151.42,-21.5"/>
+<text text-anchor="middle" x="139.88" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#9a9a9a">M</text>
 </g>
 <!-- d -->
 <g id="node4" class="node">
@@ -50,10 +50,10 @@
 <!-- c&#45;&gt;d -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;d</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M212.82,-18C219.57,-18 226.75,-18 233.5,-18"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="212.98,-14.5 202.98,-18 212.98,-21.5 212.98,-14.5"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="233.31,-21.5 243.31,-18 233.31,-14.5 233.31,-21.5"/>
-<text text-anchor="middle" x="223.12" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M212.82,-18C219.57,-18 226.75,-18 233.5,-18"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="212.98,-14.5 202.98,-18 212.98,-21.5 212.98,-14.5"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="233.31,-21.5 243.31,-18 233.31,-14.5 233.31,-21.5"/>
+<text text-anchor="middle" x="223.12" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 </g>
 </svg>

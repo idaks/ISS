@@ -39,8 +39,8 @@
 <!-- s0&#45;&gt;s1 -->
 <g id="edge5" class="edge">
 <title>s0&#45;&gt;s1</title>
-<path fill="none" stroke="#7a9bbf" d="M106.79,-37.24C94.35,-46.71 78.96,-58.42 65.82,-68.41"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="64.84,-66.95 61.92,-71.37 66.96,-69.74 64.84,-66.95"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M106.79,-37.24C94.9,-46.29 80.31,-57.38 67.58,-67.07"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="66.32,-65.17 62.53,-70.92 69.08,-68.79 66.32,-65.17"/>
 </g>
 <!-- s2 -->
 <g id="node3" class="node">
@@ -59,8 +59,8 @@
 <!-- s0&#45;&gt;s2 -->
 <g id="edge6" class="edge">
 <title>s0&#45;&gt;s2</title>
-<path fill="none" stroke="#c49055" d="M130.26,-37.24C130.26,-46.02 130.26,-56.73 130.26,-66.21"/>
-<polygon fill="#c49055" stroke="#c49055" points="128.51,-66.02 130.26,-71.02 132.01,-66.02 128.51,-66.02"/>
+<path fill="none" stroke="#c9752c" stroke-width="1.5" d="M130.26,-37.24C130.26,-45.34 130.26,-55.09 130.26,-64"/>
+<polygon fill="#c9752c" stroke="#c9752c" stroke-width="1.5" points="127.99,-63.76 130.26,-70.26 132.54,-63.76 127.99,-63.76"/>
 </g>
 <!-- s3 -->
 <g id="node4" class="node">
@@ -79,8 +79,8 @@
 <!-- s0&#45;&gt;s3 -->
 <g id="edge7" class="edge">
 <title>s0&#45;&gt;s3</title>
-<path fill="none" stroke="#7a9bbf" d="M153.73,-37.24C166.17,-46.71 181.56,-58.42 194.7,-68.41"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="193.56,-69.74 198.6,-71.37 195.68,-66.95 193.56,-69.74"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M153.73,-37.24C165.62,-46.29 180.21,-57.38 192.94,-67.07"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="191.44,-68.79 197.99,-70.92 194.2,-65.17 191.44,-68.79"/>
 </g>
 <!-- s1&#45;&gt;s2 -->
 <!-- s4 -->
@@ -100,8 +100,8 @@
 <!-- s1&#45;&gt;s4 -->
 <g id="edge8" class="edge">
 <title>s1&#45;&gt;s4</title>
-<path fill="none" stroke="#c0b820" d="M37.26,-110C37.26,-118.78 37.26,-129.49 37.26,-138.97"/>
-<polygon fill="#c0b820" stroke="#c0b820" points="35.51,-138.78 37.26,-143.78 39.01,-138.78 35.51,-138.78"/>
+<path fill="none" stroke="#a89f10" stroke-width="1.5" d="M37.26,-110C37.26,-118.1 37.26,-127.85 37.26,-136.76"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.5" points="34.99,-136.52 37.26,-143.02 39.54,-136.52 34.99,-136.52"/>
 </g>
 <!-- s5 -->
 <g id="node6" class="node">
@@ -120,15 +120,15 @@
 <!-- s1&#45;&gt;s5 -->
 <g id="edge9" class="edge">
 <title>s1&#45;&gt;s5</title>
-<path fill="none" stroke="#c0b820" d="M60.73,-110C73.17,-119.47 88.56,-131.18 101.7,-141.17"/>
-<polygon fill="#c0b820" stroke="#c0b820" points="100.56,-142.5 105.6,-144.13 102.68,-139.71 100.56,-142.5"/>
+<path fill="none" stroke="#a89f10" stroke-width="1.5" d="M60.73,-110C72.62,-119.05 87.21,-130.14 99.94,-139.83"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.5" points="98.44,-141.55 104.99,-143.68 101.2,-137.93 98.44,-141.55"/>
 </g>
 <!-- s2&#45;&gt;s3 -->
 <!-- s2&#45;&gt;s4 -->
 <g id="edge10" class="edge">
 <title>s2&#45;&gt;s4</title>
-<path fill="none" stroke="#7a9bbf" d="M106.79,-110C94.35,-119.47 78.96,-131.18 65.82,-141.17"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="64.84,-139.71 61.92,-144.13 66.96,-142.5 64.84,-139.71"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M106.79,-110C94.9,-119.05 80.31,-130.14 67.58,-139.83"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="66.32,-137.93 62.53,-143.68 69.08,-141.55 66.32,-137.93"/>
 </g>
 <!-- s6 -->
 <g id="node7" class="node">
@@ -147,20 +147,20 @@
 <!-- s2&#45;&gt;s6 -->
 <g id="edge11" class="edge">
 <title>s2&#45;&gt;s6</title>
-<path fill="none" stroke="#7a9bbf" d="M153.73,-110C166.17,-119.47 181.56,-131.18 194.7,-141.17"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="193.56,-142.5 198.6,-144.13 195.68,-139.71 193.56,-142.5"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M153.73,-110C165.62,-119.05 180.21,-130.14 192.94,-139.83"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="191.44,-141.55 197.99,-143.68 194.2,-137.93 191.44,-141.55"/>
 </g>
 <!-- s3&#45;&gt;s5 -->
 <g id="edge12" class="edge">
 <title>s3&#45;&gt;s5</title>
-<path fill="none" stroke="#7a9bbf" d="M199.79,-110C187.35,-119.47 171.96,-131.18 158.82,-141.17"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="157.84,-139.71 154.92,-144.13 159.96,-142.5 157.84,-139.71"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M199.79,-110C187.9,-119.05 173.31,-130.14 160.58,-139.83"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="159.32,-137.93 155.53,-143.68 162.08,-141.55 159.32,-137.93"/>
 </g>
 <!-- s3&#45;&gt;s6 -->
 <g id="edge13" class="edge">
 <title>s3&#45;&gt;s6</title>
-<path fill="none" stroke="#c49055" d="M223.26,-110C223.26,-118.78 223.26,-129.49 223.26,-138.97"/>
-<polygon fill="#c49055" stroke="#c49055" points="221.51,-138.78 223.26,-143.78 225.01,-138.78 221.51,-138.78"/>
+<path fill="none" stroke="#c9752c" stroke-width="1.5" d="M223.26,-110C223.26,-118.1 223.26,-127.85 223.26,-136.76"/>
+<polygon fill="#c9752c" stroke="#c9752c" stroke-width="1.5" points="220.99,-136.52 223.26,-143.02 225.54,-136.52 220.99,-136.52"/>
 </g>
 <!-- s4&#45;&gt;s5 -->
 <!-- s7 -->
@@ -180,21 +180,21 @@
 <!-- s4&#45;&gt;s7 -->
 <g id="edge14" class="edge">
 <title>s4&#45;&gt;s7</title>
-<path fill="none" stroke="#7a9bbf" d="M60.73,-182.76C73.17,-192.23 88.56,-203.94 101.7,-213.93"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="100.56,-215.26 105.6,-216.89 102.68,-212.47 100.56,-215.26"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M60.73,-182.76C72.62,-191.81 87.21,-202.9 99.94,-212.59"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="98.44,-214.31 104.99,-216.44 101.2,-210.69 98.44,-214.31"/>
 </g>
 <!-- s5&#45;&gt;s6 -->
 <!-- s5&#45;&gt;s7 -->
 <g id="edge15" class="edge">
 <title>s5&#45;&gt;s7</title>
-<path fill="none" stroke="#7a9bbf" d="M130.26,-182.76C130.26,-191.54 130.26,-202.25 130.26,-211.73"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="128.51,-211.54 130.26,-216.54 132.01,-211.54 128.51,-211.54"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M130.26,-182.76C130.26,-190.86 130.26,-200.61 130.26,-209.52"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="127.99,-209.28 130.26,-215.78 132.54,-209.28 127.99,-209.28"/>
 </g>
 <!-- s6&#45;&gt;s7 -->
 <g id="edge16" class="edge">
 <title>s6&#45;&gt;s7</title>
-<path fill="none" stroke="#7a9bbf" d="M199.79,-182.76C187.35,-192.23 171.96,-203.94 158.82,-213.93"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="157.84,-212.47 154.92,-216.89 159.96,-215.26 157.84,-212.47"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M199.79,-182.76C187.9,-191.81 173.31,-202.9 160.58,-212.59"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="159.32,-210.69 155.53,-216.44 162.08,-214.31 159.32,-210.69"/>
 </g>
 </g>
 </svg>

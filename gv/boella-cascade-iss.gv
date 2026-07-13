@@ -1,7 +1,7 @@
 digraph iss {
   rankdir=BT; bgcolor="transparent"; fontname="Helvetica";
   node [shape=box, style="rounded,filled", fontname="Helvetica",        fontsize=11, color="#8A8A8A", penwidth=1, margin="0.08,0.04"];
-  edge [color="#B9B9B9", arrowsize=0.5, penwidth=1];
+  edge [color="#B9B9B9", arrowsize=0.65, penwidth=1.5];
   s0 [label=<<B>0</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>b<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>c<BR/>{a,c,e} | {a,d,e}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IOUUI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
   s1 [label=<<B>1</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>c<BR/>{a,b,d} | {a,c,e}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IUUUU</FONT>>, fillcolor="#DFF0D8", style="rounded,filled,dashed"];
   s2 [label=<<B>2</B>&nbsp; a<FONT COLOR="#333333">&#8594;</FONT>b<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>c<BR/>{a,c,e} | {a,d,e}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IOUUI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
@@ -12,16 +12,16 @@ digraph iss {
   s7 [label=<<B>7</B>&nbsp; a<FONT COLOR="#C0392B">&#8594;</FONT>b<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>c<BR/>{a,b,c} | {a,b,d}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">IIUUO</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
   { rank=same; s1 -> s2 -> s3 [style=invis]; }
   { rank=same; s4 -> s5 -> s6 [style=invis]; }
-  s0 -> s1 [color="#7a9bbf"];
-  s0 -> s2 [color="#c0c0c0"];
-  s0 -> s3 [color="#c0c0c0"];
-  s1 -> s4 [color="#c0b820"];
-  s1 -> s5 [color="#c0b820"];
-  s2 -> s4 [color="#7a9bbf"];
-  s2 -> s6 [color="#c0c0c0"];
-  s3 -> s5 [color="#7a9bbf"];
-  s3 -> s6 [color="#c0c0c0"];
-  s4 -> s7 [color="#c0b820"];
-  s5 -> s7 [color="#7a9bbf"];
-  s6 -> s7 [color="#7a9bbf"];
+  s0 -> s1 [color="#4a7cb8"];
+  s0 -> s2 [color="#9a9a9a"];
+  s0 -> s3 [color="#9a9a9a"];
+  s1 -> s4 [color="#a89f10"];
+  s1 -> s5 [color="#a89f10"];
+  s2 -> s4 [color="#4a7cb8"];
+  s2 -> s6 [color="#9a9a9a"];
+  s3 -> s5 [color="#4a7cb8"];
+  s3 -> s6 [color="#9a9a9a"];
+  s4 -> s7 [color="#a89f10"];
+  s5 -> s7 [color="#4a7cb8"];
+  s6 -> s7 [color="#4a7cb8"];
 }

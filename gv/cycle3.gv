@@ -3,7 +3,7 @@ digraph "cycle3" {
   a [fillcolor="#FFFFA9"];
   b [fillcolor="#FFFFA9"];
   c [fillcolor="#FFFFA9"];
-  a -> b [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  b -> c [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  c -> a [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  a -> b [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  b -> c [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  c -> a [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
 }

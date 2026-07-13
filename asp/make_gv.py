@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iss_clingo import asp_grounded
 import iss_explore
 
-EDGE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "M": "#c0c0c0", "U": "#c0b820"}
+EDGE_COLOR = {"S": "#4a7cb8", "F": "#c9752c", "M": "#9a9a9a", "U": "#a89f10"}
 NODE_FILL = {"I": "#40CFFF", "O": "#FFB763", "U": "#FFFFA9"}
 
 from make_zoo_data import SPECIMENS  # structural names, incl. paper exhibits

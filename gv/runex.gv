@@ -4,7 +4,7 @@ digraph "runex" {
   b [fillcolor="#FFB763"];
   c [fillcolor="#FFFFA9"];
   d [fillcolor="#FFFFA9"];
-  a -> b [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
-  b -> c [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
-  c -> d [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
+  a -> b [color="#4a7cb8", label="S", fontcolor="#4a7cb8", penwidth=1.6];
+  b -> c [color="#9a9a9a", label="M", fontcolor="#9a9a9a", penwidth=1.6];
+  c -> d [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
 }

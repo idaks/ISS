@@ -37,8 +37,8 @@
 <!-- s0&#45;&gt;s1 -->
 <g id="edge2" class="edge">
 <title>s0&#45;&gt;s1</title>
-<path fill="none" stroke="#7a9bbf" d="M68.28,-37.24C62.66,-46.27 55.78,-57.35 49.76,-67.02"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="48.29,-66.08 47.13,-71.25 51.26,-67.93 48.29,-66.08"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M68.28,-37.24C63.03,-45.68 56.67,-55.91 50.95,-65.11"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="49.03,-63.89 47.53,-70.61 52.9,-66.29 49.03,-63.89"/>
 </g>
 <!-- s2 -->
 <g id="node3" class="node">
@@ -56,8 +56,8 @@
 <!-- s0&#45;&gt;s2 -->
 <g id="edge3" class="edge">
 <title>s0&#45;&gt;s2</title>
-<path fill="none" stroke="#7a9bbf" d="M90.74,-37.24C96.54,-46.36 103.66,-57.55 109.86,-67.3"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="108.22,-67.98 112.38,-71.26 111.17,-66.1 108.22,-67.98"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M90.74,-37.24C96.16,-45.76 102.74,-56.11 108.64,-65.38"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="106.56,-66.36 111.97,-70.62 110.4,-63.91 106.56,-66.36"/>
 </g>
 <!-- s1&#45;&gt;s2 -->
 <!-- s3 -->
@@ -76,14 +76,14 @@
 <!-- s1&#45;&gt;s3 -->
 <g id="edge4" class="edge">
 <title>s1&#45;&gt;s3</title>
-<path fill="none" stroke="#7a9bbf" d="M46.49,-110C52.11,-119.03 58.99,-130.11 65.01,-139.78"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="63.51,-140.69 67.64,-144.01 66.48,-138.84 63.51,-140.69"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M46.49,-110C51.74,-118.44 58.1,-128.67 63.82,-137.87"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="61.87,-139.05 67.24,-143.37 65.74,-136.65 61.87,-139.05"/>
 </g>
 <!-- s2&#45;&gt;s3 -->
 <g id="edge5" class="edge">
 <title>s2&#45;&gt;s3</title>
-<path fill="none" stroke="#7a9bbf" d="M113.03,-110C107.23,-119.12 100.11,-130.31 93.91,-140.06"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" points="92.6,-138.86 91.39,-144.02 95.55,-140.74 92.6,-138.86"/>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.5" d="M113.03,-110C107.61,-118.52 101.03,-128.87 95.13,-138.14"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.5" points="93.37,-136.67 91.8,-143.38 97.21,-139.12 93.37,-136.67"/>
 </g>
 </g>
 </svg>

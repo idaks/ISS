@@ -24,9 +24,9 @@
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
-<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
+<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#4a7cb8">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
@@ -37,9 +37,9 @@
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c49055" stroke-width="1.6" d="M115.7,-18C124.67,-18 135.89,-18 146.22,-18"/>
-<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="146.16,-21.5 156.16,-18 146.16,-14.5 146.16,-21.5"/>
-<text text-anchor="middle" x="137.25" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
+<path fill="none" stroke="#c9752c" stroke-width="1.6" d="M115.7,-18C124.67,-18 135.89,-18 146.22,-18"/>
+<polygon fill="#c9752c" stroke="#c9752c" stroke-width="1.6" points="146.16,-21.5 156.16,-18 146.16,-14.5 146.16,-21.5"/>
+<text text-anchor="middle" x="137.25" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c9752c">F</text>
 </g>
 </g>
 </svg>

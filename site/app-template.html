@@ -107,10 +107,10 @@ g.node, g.edge { transition: opacity .18s ease; }
   <span><span class="dot" style="background:#40CFFF"></span>IN</span>
   <span><span class="dot" style="background:#FFB763"></span>OUT</span>
   <span><span class="dot" style="background:#FFFFA9"></span>UNDEC</span>
-  <span><span class="swatch" style="border-color:#7a9bbf"></span>S-attack (successful)</span>
-  <span><span class="swatch" style="border-color:#c49055"></span>F-attack (failed)</span>
-  <span><span class="swatch" style="border-color:#c0b820"></span>U-attack (undecided)</span>
-  <span><span class="swatch" style="border-color:#c0c0c0"></span>M-attack (moot)</span>
+  <span><span class="swatch" style="border-color:#4a7cb8"></span>S-attack (successful)</span>
+  <span><span class="swatch" style="border-color:#c9752c"></span>F-attack (failed)</span>
+  <span><span class="swatch" style="border-color:#a89f10"></span>U-attack (undecided)</span>
+  <span><span class="swatch" style="border-color:#9a9a9a"></span>M-attack (moot)</span>
 </div>
 
 <div class="split">
@@ -159,7 +159,7 @@ function clearHl(latEl) {
     delete t.dataset.orig;
   });
   latEl.querySelectorAll("[data-tw]").forEach(s => {
-    s.style.stroke = "";
+    s.removeAttribute("style");
     delete s.dataset.tw;
   });
 }
@@ -253,6 +253,38 @@ function showPhen(key) {
       shape.dataset.tw = "1";
     });
   });
+  // group-only concepts (Bisimilar, Enclave): highlight the lattice edges
+  // between members of the same class, in the class color, with the
+  // suspended-attack label
+  if (w.groups && !w.edges.length) {
+    const gOf = {};
+    w.groups.forEach((grp, gi) => grp.forEach(id => { gOf[id] = gi; }));
+    latEl.querySelectorAll("g.edge").forEach(g => {
+      const t = g.querySelector("title");
+      const id = t ? t.textContent.trim() : "";
+      if (!id.includes("->")) return;
+      const [u, v] = id.split("->");
+      if (gOf[u] === undefined || gOf[u] !== gOf[v]) return;
+      const c = GCOLORS[gOf[u] % GCOLORS.length];
+      const p = g.querySelector("path");
+      const poly = g.querySelector("polygon");
+      if (p) { p.style.stroke = c; p.style.strokeWidth = "2.6";
+               p.dataset.tw = "1"; }
+      if (poly) { poly.style.stroke = c; poly.style.fill = c;
+                  poly.dataset.tw = "1"; }
+      if (EL[id] && p) {
+        const bb = p.getBBox();
+        const lbl = document.createElementNS(
+          "http://www.w3.org/2000/svg", "text");
+        lbl.setAttribute("class", "elab");
+        lbl.setAttribute("x", bb.x + bb.width / 2 + 3);
+        lbl.setAttribute("y", bb.y + bb.height / 2 + 3);
+        lbl.style.fill = c;
+        lbl.innerHTML = EL[id];
+        g.appendChild(lbl);
+      }
+    });
+  }
   Object.entries(w.marks || {}).forEach(([id, label]) => {
     const g = [...latEl.querySelectorAll("g.node")].find(n => {
       const t = n.querySelector("title");

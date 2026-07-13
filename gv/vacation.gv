@@ -6,13 +6,13 @@ digraph "vacation" {
   dan [fillcolor="#FFFFA9"];
   far [fillcolor="#FFFFA9"];
   uns [fillcolor="#FFFFA9"];
-  dan -> mel [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6, style="dashed"];
-  dan -> uns [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  far -> mac [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6, style="dashed"];
-  far -> uns [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  mac -> mel [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  mac -> sto [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  mel -> sto [dir=both, color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
-  uns -> dan [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6, style="dashed"];
-  uns -> sto [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6, style="dashed"];
+  dan -> mel [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+  dan -> uns [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  far -> mac [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+  far -> uns [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  mac -> mel [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  mac -> sto [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  mel -> sto [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  uns -> dan [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+  uns -> sto [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
 }

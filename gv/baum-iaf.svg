@@ -24,9 +24,9 @@
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" stroke-dasharray="5,2" d="M36.2,-107C45.17,-107 56.39,-107 66.72,-107"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-110.5 76.66,-107 66.66,-103.5 66.66,-110.5"/>
-<text text-anchor="middle" x="57.75" y="-110.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#4a7cb8" stroke-width="1.6" stroke-dasharray="5,2" d="M36.2,-107C45.17,-107 56.39,-107 66.72,-107"/>
+<polygon fill="#4a7cb8" stroke="#4a7cb8" stroke-width="1.6" points="66.66,-110.5 76.66,-107 66.66,-103.5 66.66,-110.5"/>
+<text text-anchor="middle" x="57.75" y="-110.2" font-family="Times,serif" font-size="14.00" fill="#4a7cb8">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
@@ -37,10 +37,10 @@
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M127.9,-107C135.6,-107 143.91,-107 151.63,-107"/>
-<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="128.07,-103.5 118.07,-107 128.07,-110.5 128.07,-103.5"/>
-<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="151.42,-110.5 161.42,-107 151.42,-103.5 151.42,-110.5"/>
-<text text-anchor="middle" x="139.88" y="-110.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">M</text>
+<path fill="none" stroke="#9a9a9a" stroke-width="1.6" d="M127.9,-107C135.6,-107 143.91,-107 151.63,-107"/>
+<polygon fill="#9a9a9a" stroke="#9a9a9a" stroke-width="1.6" points="128.07,-103.5 118.07,-107 128.07,-110.5 128.07,-103.5"/>
+<polygon fill="#9a9a9a" stroke="#9a9a9a" stroke-width="1.6" points="151.42,-110.5 161.42,-107 151.42,-103.5 151.42,-110.5"/>
+<text text-anchor="middle" x="139.88" y="-110.2" font-family="Times,serif" font-size="14.00" fill="#9a9a9a">M</text>
 </g>
 <!-- e -->
 <g id="node5" class="node">
@@ -51,9 +51,9 @@
 <!-- c&#45;&gt;e -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;e</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M195.95,-94.65C202.35,-88.77 210.4,-81.87 218.25,-76.5 223.95,-72.6 230.38,-68.87 236.55,-65.58"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="237.67,-68.94 245,-61.29 234.5,-62.7 237.67,-68.94"/>
-<text text-anchor="middle" x="223.12" y="-79.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M195.95,-94.65C202.35,-88.77 210.4,-81.87 218.25,-76.5 223.95,-72.6 230.38,-68.87 236.55,-65.58"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="237.67,-68.94 245,-61.29 234.5,-62.7 237.67,-68.94"/>
+<text text-anchor="middle" x="223.12" y="-79.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- d -->
 <g id="node4" class="node">
@@ -64,9 +64,9 @@
 <!-- d&#45;&gt;c -->
 <g id="edge4" class="edge">
 <title>d&#45;&gt;c</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M328.14,-85.28C322.36,-86.97 315.81,-88.73 309.75,-90 276.87,-96.87 238.58,-101.56 212.81,-104.25"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="212.58,-100.76 202.98,-105.23 213.28,-107.72 212.58,-100.76"/>
-<text text-anchor="middle" x="264" y="-103.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M328.14,-85.28C322.36,-86.97 315.81,-88.73 309.75,-90 276.87,-96.87 238.58,-101.56 212.81,-104.25"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="212.58,-100.76 202.98,-105.23 213.28,-107.72 212.58,-100.76"/>
+<text text-anchor="middle" x="264" y="-103.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- f -->
 <g id="node6" class="node">
@@ -77,23 +77,23 @@
 <!-- d&#45;&gt;f -->
 <g id="edge5" class="edge">
 <title>d&#45;&gt;f</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M364.05,-80C373.67,-80 385.89,-80 396.97,-80"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="396.81,-83.5 406.81,-80 396.81,-76.5 396.81,-83.5"/>
-<text text-anchor="middle" x="386.62" y="-83.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M364.05,-80C373.67,-80 385.89,-80 396.97,-80"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="396.81,-83.5 406.81,-80 396.81,-76.5 396.81,-83.5"/>
+<text text-anchor="middle" x="386.62" y="-83.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- e&#45;&gt;d -->
 <g id="edge6" class="edge">
 <title>e&#45;&gt;d</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M281.52,-58.59C291.68,-62.03 304.96,-66.53 316.73,-70.51"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="315.36,-73.74 325.95,-73.64 317.6,-67.11 315.36,-73.74"/>
-<text text-anchor="middle" x="304.88" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" d="M281.52,-58.59C291.68,-62.03 304.96,-66.53 316.73,-70.51"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="315.36,-73.74 325.95,-73.64 317.6,-67.11 315.36,-73.74"/>
+<text text-anchor="middle" x="304.88" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- f&#45;&gt;d -->
 <g id="edge7" class="edge">
 <title>f&#45;&gt;d</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" stroke-dasharray="5,2" d="M413.23,-68.43C404.54,-62.26 392.8,-56.5 381.75,-59.5 378.25,-60.45 374.73,-61.85 371.36,-63.48"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="369.69,-60.4 362.73,-68.38 373.15,-66.49 369.69,-60.4"/>
-<text text-anchor="middle" x="386.62" y="-63.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" stroke-dasharray="5,2" d="M413.23,-68.43C404.54,-62.26 392.8,-56.5 381.75,-59.5 378.25,-60.45 374.73,-61.85 371.36,-63.48"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="369.69,-60.4 362.73,-68.38 373.15,-66.49 369.69,-60.4"/>
+<text text-anchor="middle" x="386.62" y="-63.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- g -->
 <g id="node7" class="node">
@@ -104,16 +104,16 @@
 <!-- g&#45;&gt;e -->
 <g id="edge8" class="edge">
 <title>g&#45;&gt;e</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" stroke-dasharray="5,2" d="M200.15,-22.53C208.67,-25.05 219.06,-28.49 228,-32.5 231.25,-33.96 234.59,-35.64 237.85,-37.4"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="235.88,-40.31 246.29,-42.28 239.38,-34.25 235.88,-40.31"/>
-<text text-anchor="middle" x="223.12" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" stroke-dasharray="5,2" d="M200.15,-22.53C208.67,-25.05 219.06,-28.49 228,-32.5 231.25,-33.96 234.59,-35.64 237.85,-37.4"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="235.88,-40.31 246.29,-42.28 239.38,-34.25 235.88,-40.31"/>
+<text text-anchor="middle" x="223.12" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 <!-- g&#45;&gt;g -->
 <g id="edge9" class="edge">
 <title>g&#45;&gt;g</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" stroke-dasharray="5,2" d="M175.06,-34.66C173.47,-44.62 175.86,-54 182.25,-54 185.74,-54 188.04,-51.2 189.15,-47.03"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="192.64,-47.16 189.38,-37.09 185.65,-47 192.64,-47.16"/>
-<text text-anchor="middle" x="182.25" y="-57.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#a89f10" stroke-width="1.6" stroke-dasharray="5,2" d="M175.06,-34.66C173.47,-44.62 175.86,-54 182.25,-54 185.74,-54 188.04,-51.2 189.15,-47.03"/>
+<polygon fill="#a89f10" stroke="#a89f10" stroke-width="1.6" points="192.64,-47.16 189.38,-37.09 185.65,-47 192.64,-47.16"/>
+<text text-anchor="middle" x="182.25" y="-57.2" font-family="Times,serif" font-size="14.00" fill="#a89f10">U</text>
 </g>
 </g>
 </svg>
