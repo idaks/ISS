@@ -40,10 +40,13 @@ SPECIMENS = [
     ("runex", ("a", "b", "c", "d"),
      (("a", "b"), ("b", "c"), ("c", "d"), ("d", "c"))),
     # exhibits from the literature (see exhibits/literature/examples.org)
+    # R_u restricted to the attacks the paper's argument turns on
     ("boella-floating", ("a", "b", "c", "d"),
-     (("a", "b"), ("b", "a"), ("a", "c"), ("b", "c"), ("c", "d"))),
+     (("a", "b"), ("b", "a"), ("a", "c"), ("b", "c"), ("c", "d")),
+     (("a", "b"), ("b", "a"), ("a", "c"))),
     ("boella-cascade", ("a", "b", "c", "d", "e"),
-     (("a", "b"), ("b", "c"), ("c", "b"), ("c", "d"), ("d", "c"), ("b", "e"))),
+     (("a", "b"), ("b", "c"), ("c", "b"), ("c", "d"), ("d", "c"), ("b", "e")),
+     (("a", "b"), ("b", "c"), ("c", "b"))),
     # Baumeister et al. 2021 IAF: suspend only the 4 uncertain attacks
     # (2^4 = 16 states, containing the paper's 8 completions)
     ("baum-iaf", ("a", "b", "c", "d", "e", "f", "g"),
@@ -55,11 +58,14 @@ SPECIMENS = [
 
 def glyph_label(iss, D):
     """State label a&rarr;b&rarr;c&larr;&rarr;d (Fig. 2 style): chain-composed,
-    mutual pairs as &larr;&rarr;, suspended arrows red."""
+    mutual pairs as &larr;&rarr;, suspended arrows red. When R_u is
+    restricted, only the suspendable attacks are shown (the rest never
+    change)."""
     edges = list(iss.edge)
+    show = set(iss.sus)
     done, segs = set(), []          # segs: (start, html, end)
     for i, (x, y) in enumerate(edges):
-        if i in done:
+        if i in done or i not in show:
             continue
         rev = next((j for j, (u, v) in enumerate(edges)
                     if j != i and (u, v) == (y, x)), None)
@@ -98,11 +104,12 @@ def build(name, args, attacks, outdir, r_u=None):
         return " | ".join("{" + ",".join(sorted(E)) + "}"
                           for E in sorted(iss.pref(D), key=sorted)) or "&#8709;"
 
+    fs = 11 if len(states) <= 16 else 9      # compact type for big lattices
     lines = ['digraph iss {',
              '  rankdir=BT; bgcolor="transparent"; fontname="Helvetica";',
              '  node [shape=box, style="rounded,filled", fontname="Helvetica",'
-             '        fontsize=11, color="#8A8A8A", penwidth=1];',
-             '  edge [color="#B9B9B9", arrowsize=0.6, penwidth=1];']
+             f'        fontsize={fs}, color="#8A8A8A", penwidth=1, margin="0.08,0.04"];',
+             '  edge [color="#B9B9B9", arrowsize=0.5, penwidth=1];']
     for D in states:
         g = "".join(iss._grd[D][a] for a in iss.args)
         style = "rounded,filled,dashed" if "U" in g else "rounded,filled"

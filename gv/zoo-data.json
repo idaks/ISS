@@ -427,39 +427,20 @@
    },
    "caption": "One suspension (a&rsaquo;b) changes the grounded label of 4/4 arguments \u2014 the labels fall like dominoes."
   },
-  "Shadow": {
-   "nodes": [
-    "s0",
-    "s5",
-    "s3",
-    "s14"
-   ],
-   "edges": [
-    "s0->s3",
-    "s5->s14"
-   ],
-   "marks": {
-    "s0": "equal now",
-    "s5": "equal now",
-    "s3": "futures &#8800;",
-    "s14": "futures &#8800;"
-   },
-   "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
-  },
   "Chameleon": {
    "nodes": [
     "s0",
     "s1",
-    "s6"
+    "s4"
    ],
    "edges": [
     "s0->s1",
-    "s1->s6"
+    "s1->s4"
    ],
    "marks": {
     "s0": "a &#10003;",
     "s1": "a &#10007;",
-    "s6": "a &#10003; again"
+    "s4": "a &#10003; again"
    },
    "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
@@ -468,27 +449,27 @@
   "Hydra": {
    "nodes": [
     "s5",
-    "s10"
+    "s7"
    ],
    "edges": [
-    "s5->s10"
+    "s5->s7"
    ],
    "marks": {
     "s5": "1 ext",
-    "s10": "2 exts &#9650;"
+    "s7": "2 exts &#9650;"
    },
-   "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
+   "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."
   },
   "Domino": {
    "nodes": [
     "s1",
-    "s8"
+    "s5"
    ],
    "edges": [
-    "s1->s8"
+    "s1->s5"
    ],
    "marks": {
-    "s8": "4/5 labels flip"
+    "s5": "4/5 labels flip"
    },
    "caption": "One suspension (c&rsaquo;b) changes the grounded label of 4/5 arguments \u2014 the labels fall like dominoes."
   },
@@ -497,36 +478,36 @@
     "s0",
     "s3",
     "s1",
-    "s8"
+    "s5"
    ],
    "edges": [
     "s0->s1",
-    "s3->s8"
+    "s3->s5"
    ],
    "marks": {
     "s0": "equal now",
     "s3": "equal now",
     "s1": "futures &#8800;",
-    "s8": "futures &#8800;"
+    "s5": "futures &#8800;"
    },
    "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."
   },
   "Chameleon": {
    "nodes": [
-    "s9",
-    "s29",
-    "s48"
+    "s1",
+    "s5",
+    "s7"
    ],
    "edges": [
-    "s9->s29",
-    "s29->s48"
+    "s1->s5",
+    "s5->s7"
    ],
    "marks": {
-    "s9": "b &#10003;",
-    "s29": "b &#10007;",
-    "s48": "b &#10003; again"
+    "s1": "c &#10003;",
+    "s5": "c &#10007;",
+    "s7": "c &#10003; again"
    },
-   "caption": "Argument b is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
+   "caption": "Argument c is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."
   }
  },
  "baum-iaf": {
