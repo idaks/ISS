@@ -142,11 +142,14 @@ def build(name, args, attacks, outdir, r_u=None):
         if len(ids) > 1:
             chain = " -> ".join(f"s{i}" for i in sorted(ids))
             lines.append(f'  {{ rank=same; {chain} [style=invis]; }}')
+    elabels = {}
     for D in states:
         lab = iss._grd[D]
         for j in iss.sus:
             if j not in D:
                 t = attack_type(lab, *iss.edge[j])
+                eid = f"s{idx[D]}->s{idx[D | {j}]}"
+                elabels[eid] = f"{iss.edge[j][0]}&#8594;{iss.edge[j][1]}"
                 lines.append(f'  s{idx[D]} -> s{idx[D | {j}]} '
                              f'[color="{EDGE_TYPE_COLOR[t]}"];')
     lines.append("}")
@@ -180,6 +183,7 @@ def build(name, args, attacks, outdir, r_u=None):
     classes = sorted(iss.behavioral_classes(),
                      key=lambda c: (-len(c), min(len(D) for D in c)))
     ph = {}
+    ph["_elabels"] = elabels
     ph["_meta"] = {"A": len(args), "R": len(attacks),
                    "P": sum(1 for c in plateaus if len(c) > 1),
                    "C": len(classes),

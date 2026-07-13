@@ -80,6 +80,9 @@ nav.filtered .spec:not(:disabled) { border-color: var(--accent);
 text.mark { fill: var(--accent); font: bold 11px Helvetica, sans-serif;
   text-anchor: middle; paint-order: stroke; stroke: var(--plate);
   stroke-width: 3px; }
+text.elab { fill: #C0392B; font: 10px Helvetica, sans-serif;
+  text-anchor: middle; paint-order: stroke; stroke: var(--plate);
+  stroke-width: 3px; }
 
 /* highlight: red border on witness states, red witness edges; labels keep
    their colors; everything else fades */
@@ -150,7 +153,7 @@ document.querySelectorAll(".lat").forEach(el => latslot.appendChild(el));
 function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
     g.classList.remove("hl", "dim"));
-  latEl.querySelectorAll("text.mark").forEach(t => t.remove());
+  latEl.querySelectorAll("text.mark, text.elab").forEach(t => t.remove());
   latEl.querySelectorAll("text[data-orig]").forEach(t => {
     t.textContent = t.dataset.orig;
     delete t.dataset.orig;
@@ -220,6 +223,23 @@ function showPhen(key) {
       if (nodeSet.has(u) || nodeSet.has(v)) return;
     }
     g.classList.add("dim");
+  });
+  // label each highlighted lattice edge with the attack it suspends,
+  // in the same style as the new suspension inside the target state
+  const EL = DATA[cur]._elabels || {};
+  latEl.querySelectorAll("g.edge.hl").forEach(g => {
+    const t = g.querySelector("title");
+    const id = t ? t.textContent.trim() : "";
+    if (!EL[id]) return;
+    const path = g.querySelector("path");
+    if (!path) return;
+    const bb = path.getBBox();
+    const lbl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    lbl.setAttribute("class", "elab");
+    lbl.setAttribute("x", bb.x + bb.width / 2 + 3);
+    lbl.setAttribute("y", bb.y + bb.height / 2 + 3);
+    lbl.innerHTML = EL[id];
+    g.appendChild(lbl);
   });
   (w.groups || []).forEach((grp, gi) => {
     grp.forEach(id => {
