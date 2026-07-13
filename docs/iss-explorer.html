@@ -48,6 +48,9 @@ button { font: inherit; cursor: pointer; }
 .spec[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink);
   border-color: var(--btn-on); }
 .spec[aria-pressed="true"] .sig { color: var(--btn-on-ink); opacity: .7; }
+.spec:disabled { opacity: .3; cursor: not-allowed; }
+nav.filtered .spec:not(:disabled) { border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent); }
 .spec:focus-visible, .ph:focus-visible { outline: 2px solid var(--accent);
   outline-offset: 1px; }
 
@@ -3096,6 +3099,8 @@ function showPhen(key) {
 
 function setFilter(p) {
   filter = p;
+  document.querySelector("nav").classList.toggle("filtered",
+    cur === null && filter !== null);
   updateSpecPills();
   renderConcepts();
   if (p) {
@@ -3116,6 +3121,7 @@ function selectSpec(k) {
     return;
   }
   cur = k; shown = null;
+  document.querySelector("nav").classList.remove("filtered");
   updatePanels();
   updateSpecPills();
   tag.textContent = TAGS[k];
