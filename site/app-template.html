@@ -164,11 +164,13 @@ function showPhen(key) {
     const shape = g.querySelector("path, polygon, ellipse");
     const bb = shape.getBBox();
     const vb = latEl.querySelector("svg").viewBox.baseVal;
+    // graphviz draws in a group translated to the bottom-left: local y runs
+    // from about -(vb.height) (top edge) up to ~0 (bottom edge)
+    const topLimit = -vb.height + 10;
     const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
     t.setAttribute("class", "mark");
     t.setAttribute("x", bb.x + bb.width / 2);
-    // above the box, unless that would clip at the viewBox top
-    t.setAttribute("y", bb.y - 14 > vb.y ? bb.y - 4 : bb.y + bb.height + 13);
+    t.setAttribute("y", bb.y - 14 > topLimit ? bb.y - 4 : bb.y + bb.height + 13);
     t.innerHTML = label;
     g.appendChild(t);
   });
