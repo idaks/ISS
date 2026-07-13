@@ -140,6 +140,10 @@ function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
     g.classList.remove("hl", "dim"));
   latEl.querySelectorAll("text.mark").forEach(t => t.remove());
+  latEl.querySelectorAll("text[data-orig]").forEach(t => {
+    t.textContent = t.dataset.orig;
+    delete t.dataset.orig;
+  });
 }
 
 function showPhen(key) {
@@ -173,6 +177,28 @@ function showPhen(key) {
     t.setAttribute("y", bb.y - 14 > topLimit ? bb.y - 4 : bb.y + bb.height + 13);
     t.innerHTML = label;
     g.appendChild(t);
+  });
+  Object.entries(w.flips || {}).forEach(([id, idxs]) => {
+    const g = [...latEl.querySelectorAll("g.node")].find(n => {
+      const t = n.querySelector("title");
+      return t && t.textContent.trim() === id;
+    });
+    if (!g) return;
+    const gl = [...g.querySelectorAll("text")].find(x =>
+      /^[IOU]+$/.test(x.textContent.trim()));
+    if (!gl) return;
+    const s0 = gl.textContent.trim();
+    gl.dataset.orig = s0;
+    gl.textContent = "";
+    [...s0].forEach((ch, k) => {
+      const sp = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+      sp.textContent = ch;
+      if (idxs.includes(k)) {
+        sp.setAttribute("fill", "#C0392B");
+        sp.setAttribute("font-weight", "bold");
+      }
+      gl.appendChild(sp);
+    });
   });
   cap.innerHTML = "<b>" + key + ".</b> " + w.caption;
 }

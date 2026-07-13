@@ -168,10 +168,13 @@ def build(name, args, attacks, outdir, r_u=None):
                        f"&rarr; {n2}. Cut one head, grow two."}
     amp, D, i = iss.max_amplification()
     if amp and D is not None:
+        flips = [k for k, a in enumerate(iss.args)
+                 if iss._grd[D][a] != iss._grd[D | {i}][a]]
         ph["Domino"] = {
             "nodes": [f"s{idx[D]}", f"s{idx[D | {i}]}"],
             "edges": [f"s{idx[D]}->s{idx[D | {i}]}"],
             "marks": {f"s{idx[D | {i}]}": f"{amp}/{len(iss.args)} labels flip"},
+            "flips": {f"s{idx[D]}": flips, f"s{idx[D | {i}]}": flips},
             "caption": f"One suspension ({iss.edge[i][0]}&rsaquo;{iss.edge[i][1]}) "
                        f"changes the grounded label of {amp}/{len(iss.args)} "
                        f"arguments — the labels fall like dominoes."}
