@@ -90,7 +90,7 @@ g.node, g.edge { transition: opacity .18s ease; }
 
 <header>
   <h1>ISS Explorer</h1>
-  <p>Pick a specimen, then a phenomenon — its witness lights up in the
+  <p>Pick a specimen, then an ISS concept — its witness lights up in the
   intervention-solution space. Clingo-verified ·
   <a href="https://github.com/idaks/ISS">idaks/ISS</a></p>
 </header>
@@ -6201,7 +6201,7 @@ function showPhen(key) {
   clearHl(latEl);
   phen.querySelectorAll(".ph").forEach(b =>
     b.setAttribute("aria-pressed", b.dataset.p === key ? "true" : "false"));
-  if (!key) { cap.innerHTML = "Click a phenomenon to light up its witness."; return; }
+  if (!key) { cap.innerHTML = "Click an ISS concept to light up its witness."; return; }
   const w = DATA[cur][key];
   const lit = new Set([...w.nodes, ...w.edges]);
   latEl.querySelectorAll("g.node, g.edge").forEach(g => {
@@ -6251,7 +6251,7 @@ function showSpec(k) {
     }
     phen.appendChild(b);
   });
-  cap.innerHTML = "Click a phenomenon to light up its witness.";
+  cap.innerHTML = "Click an ISS concept to light up its witness.";
 }
 
 document.querySelectorAll(".spec").forEach(b =>
