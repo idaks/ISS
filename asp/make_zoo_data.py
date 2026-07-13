@@ -208,6 +208,64 @@ def build(name, args, attacks, outdir, r_u=None):
                        "futures at every further suspension. The sound "
                        f"quotient merges each class into one state: "
                        f"{len(iss.states)} states &rarr; {len(classes)}."}
+    def u_path(lo, hi):
+        """States lo..hi via undecided cuts only (prop:corridor), or None."""
+        if lo == hi:
+            return [lo]
+        for j in sorted(hi - lo):
+            if attack_type(iss._grd[lo], *iss.edge[j]) == "U":
+                p = u_path(lo | {j}, hi)
+                if p:
+                    return [lo] + p
+        return None
+
+    def seg_edges(path):
+        return [f"s{idx[a]}->s{idx[b]}" for a, b in zip(path, path[1:])]
+
+    # Corridor / least-resistance switch: two preferred extensions of the
+    # origin, their U-cut grounding corridors, and the branching state
+    exts = sorted(iss.pref(frozenset()), key=sorted)
+    if len(exts) >= 2:
+        gstates = {X: [D for D in iss.states
+                       if {a for a, l in iss._grd[D].items() if l == "I"} == set(X)]
+                   for X in exts}
+        best = None
+        for i in range(len(exts)):
+            for k in range(i + 1, len(exts)):
+                X1, X2 = exts[i], exts[k]
+                for D1 in gstates[X1]:
+                    for D2 in gstates[X2]:
+                        B = D1 & D2
+                        cost = (len(D1) - len(B)) + (len(D2) - len(B))
+                        key = (cost, len(D1) + len(D2))
+                        if best and key >= best[0]:
+                            continue
+                        p0, p1, p2 = u_path(frozenset(), B), \
+                            u_path(B, D1), u_path(B, D2)
+                        if p0 and p1 and p2:
+                            best = (key, X1, X2, B, p0, p1, p2)
+        if best:
+            (cost, _), X1, X2, B, p0, p1, p2 = best
+            e1 = "{" + ",".join(sorted(X1)) + "}"
+            e2 = "{" + ",".join(sorted(X2)) + "}"
+            ph["Corridor"] = {
+                "nodes": [f"s{idx[D]}" for D in
+                          dict.fromkeys(p0 + p1 + p2)],
+                "edges": seg_edges(p0) + seg_edges(p1) + seg_edges(p2),
+                # empty first group: legs take the 2nd/3rd group colors,
+                # keeping the shared prefix visually distinct (accent red)
+                "groups": [[],
+                           [f"s{idx[D]}" for D in p1[1:]],
+                           [f"s{idx[D]}" for D in p2[1:]]],
+                "marks": {f"s{idx[B]}": "branch here",
+                          f"s{idx[p1[-1]]}": f"{e1} grounded",
+                          f"s{idx[p2[-1]]}": f"{e2} grounded"},
+                "caption": f"Least-resistance switch between preferred "
+                           f"extensions {e1} and {e2}: each is groundable "
+                           "through undecided cuts alone (corridor), the "
+                           "corridors fork at the branching state, and the "
+                           f"resistance is {cost} suspension"
+                           f"{'s' if cost != 1 else ''} across the fork."}
     enc = iss.enclaves()
     if enc:
         fib, comps = min(enc, key=lambda t: sum(map(len, t[1])))

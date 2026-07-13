@@ -87,6 +87,32 @@
    "C": 4,
    "Ru": 2
   },
+  "Corridor": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1"
+   ],
+   "edges": [
+    "s0->s2",
+    "s0->s1"
+   ],
+   "groups": [
+    [],
+    [
+     "s2"
+    ],
+    [
+     "s1"
+    ]
+   ],
+   "marks": {
+    "s0": "branch here",
+    "s2": "{a} grounded",
+    "s1": "{b} grounded"
+   },
+   "caption": "Least-resistance switch between preferred extensions {a} and {b}: each is groundable through undecided cuts alone (corridor), the corridors fork at the branching state, and the resistance is 2 suspensions across the fork."
+  },
   "Domino": {
    "nodes": [
     "s0",
@@ -860,6 +886,36 @@
    },
    "caption": "3 classes of behaviorally equivalent (bisimilar) states (3 + 3 + 3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 64 states &rarr; 58."
   },
+  "Corridor": {
+   "nodes": [
+    "s0",
+    "s5",
+    "s21",
+    "s40",
+    "s31"
+   ],
+   "edges": [
+    "s0->s5",
+    "s5->s21",
+    "s21->s40",
+    "s21->s31"
+   ],
+   "groups": [
+    [],
+    [
+     "s40"
+    ],
+    [
+     "s31"
+    ]
+   ],
+   "marks": {
+    "s21": "branch here",
+    "s40": "{a} grounded",
+    "s31": "{b} grounded"
+   },
+   "caption": "Least-resistance switch between preferred extensions {a} and {b}: each is groundable through undecided cuts alone (corridor), the corridors fork at the branching state, and the resistance is 2 suspensions across the fork."
+  },
   "Enclave": {
    "nodes": [
     "s29",
@@ -1019,6 +1075,32 @@
    },
    "caption": "1 class of behaviorally equivalent (bisimilar) states (3 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 16 states &rarr; 14."
   },
+  "Corridor": {
+   "nodes": [
+    "s0",
+    "s4",
+    "s3"
+   ],
+   "edges": [
+    "s0->s4",
+    "s0->s3"
+   ],
+   "groups": [
+    [],
+    [
+     "s4"
+    ],
+    [
+     "s3"
+    ]
+   ],
+   "marks": {
+    "s0": "branch here",
+    "s4": "{a,c} grounded",
+    "s3": "{a,d} grounded"
+   },
+   "caption": "Least-resistance switch between preferred extensions {a,c} and {a,d}: each is groundable through undecided cuts alone (corridor), the corridors fork at the branching state, and the resistance is 2 suspensions across the fork."
+  },
   "Hydra": {
    "nodes": [
     "s1",
@@ -1142,6 +1224,32 @@
     "s7": "&#8801;2"
    },
    "caption": "2 classes of behaviorally equivalent (bisimilar) states (2 + 2 states): same solutions now and matching futures at every further suspension. The sound quotient merges each class into one state: 8 states &rarr; 6."
+  },
+  "Corridor": {
+   "nodes": [
+    "s0",
+    "s2",
+    "s1"
+   ],
+   "edges": [
+    "s0->s2",
+    "s0->s1"
+   ],
+   "groups": [
+    [],
+    [
+     "s2"
+    ],
+    [
+     "s1"
+    ]
+   ],
+   "marks": {
+    "s0": "branch here",
+    "s2": "{a,d} grounded",
+    "s1": "{b,d} grounded"
+   },
+   "caption": "Least-resistance switch between preferred extensions {a,d} and {b,d}: each is groundable through undecided cuts alone (corridor), the corridors fork at the branching state, and the resistance is 2 suspensions across the fork."
   },
   "Domino": {
    "nodes": [
