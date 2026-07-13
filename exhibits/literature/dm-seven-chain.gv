@@ -1,14 +1,14 @@
 digraph "dm-seven-chain" {
   rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
-  a1 [fillcolor="#40CFFF", xlabel="IN"];
-  a2 [fillcolor="#FFB763", xlabel="OUT"];
-  a3 [fillcolor="#FFFFA9", xlabel="UNDEC"];
-  a4 [fillcolor="#FFFFA9", xlabel="UNDEC"];
-  a5 [fillcolor="#FFFFA9", xlabel="UNDEC"];
-  a6 [fillcolor="#FFFFA9", xlabel="UNDEC"];
-  a7 [fillcolor="#FFFFA9", xlabel="UNDEC"];
+  a1 [fillcolor="#40CFFF"];
+  a2 [fillcolor="#FFB763"];
+  a3 [fillcolor="#FFFFA9"];
+  a4 [fillcolor="#FFFFA9"];
+  a5 [fillcolor="#FFFFA9"];
+  a6 [fillcolor="#FFFFA9"];
+  a7 [fillcolor="#FFFFA9"];
   a1 -> a2 [color="#7a9bbf", label="S", fontcolor="#7a9bbf", penwidth=1.6];
-  a2 -> a3 [color="#c0c0c0", label="B", fontcolor="#c0c0c0", penwidth=1.6];
+  a2 -> a3 [color="#c0c0c0", label="M", fontcolor="#c0c0c0", penwidth=1.6];
   a3 -> a4 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   a4 -> a3 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];
   a4 -> a5 [color="#c0b820", label="U", fontcolor="#c0b820", penwidth=1.6];

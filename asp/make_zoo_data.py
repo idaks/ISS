@@ -20,12 +20,12 @@ import iss_explore
 iss_clingo.patch()
 
 PASTELS = ["#D8E9F8", "#DFF0D8", "#FAE7C1", "#E2CFF0", "#F8CFC7"]
-EDGE_TYPE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "B": "#c0c0c0", "U": "#c0b820"}
+EDGE_TYPE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "M": "#c0c0c0", "U": "#c0b820"}
 
 
 def attack_type(lab, x, y):
     pair = lab[x] + lab[y]
-    return {"IO": "S", "OI": "F", "UU": "U"}.get(pair, "B")
+    return {"IO": "S", "OI": "F", "UU": "U"}.get(pair, "M")
 
 # structural specimen names (concepts keep the creature names)
 SPECIMENS = [

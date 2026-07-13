@@ -17,25 +17,33 @@
 body { margin: 0; background: var(--paper); color: var(--ink);
   font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
   line-height: 1.5; }
-header { padding: 1.1rem 1.4rem .9rem; border-bottom: 2px solid var(--ink); }
-header h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
-header p { margin: .15rem 0 0; color: var(--muted); font-size: .85rem; }
+header { padding: .8rem 1.4rem .6rem; border-bottom: 2px solid var(--ink);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.5rem; }
+header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+header p { margin: 0; color: var(--muted); font-size: .8rem; }
 header a { color: inherit; }
 
-.split { display: grid; grid-template-columns: minmax(19rem, 26rem) 1fr;
-  min-height: calc(100vh - 4.5rem); }
+.legend { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; padding: .45rem 1.4rem;
+  border-bottom: 1px solid var(--line); font-size: .78rem; }
+.legend span { display: inline-flex; align-items: center; gap: .35rem; color: var(--muted); }
+.swatch { width: 1.4rem; height: 0; border-top: 3px solid; display: inline-block; }
+.dot { width: .75rem; height: .75rem; border-radius: 50%; border: 1px solid #555;
+  display: inline-block; }
+
+.split { display: grid; grid-template-columns: minmax(20rem, 27rem) 1fr;
+  min-height: calc(100vh - 6.5rem); }
 @media (max-width: 54rem) { .split { grid-template-columns: 1fr; } }
 
-.left { border-right: 1px solid var(--line); padding: 1rem 1.2rem 2rem;
-  display: flex; flex-direction: column; gap: .9rem; }
-.group { text-transform: uppercase; letter-spacing: .12em; font-size: .68rem;
-  color: var(--muted); margin: .6rem 0 .1rem; }
-nav { display: flex; flex-direction: column; gap: .3rem; }
+.left { border-right: 1px solid var(--line); padding: .8rem 1.2rem 1.5rem;
+  display: flex; flex-direction: column; gap: .7rem; }
+nav { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.group { flex-basis: 100%; text-transform: uppercase; letter-spacing: .12em;
+  font-size: .62rem; color: var(--muted); margin: .15rem 0 0; }
 button { font: inherit; cursor: pointer; }
-.spec { text-align: left; background: transparent; color: var(--ink);
-  border: 1px solid var(--line); padding: .35rem .6rem; }
-.spec .sig { font-family: "SF Mono", Menlo, monospace; font-size: .72rem;
-  color: var(--muted); float: right; margin-top: .15rem; }
+.spec { background: transparent; color: var(--ink); border: 1px solid var(--line);
+  padding: .18rem .55rem; font-size: .8rem; border-radius: 2px; }
+.spec .sig { font-family: "SF Mono", Menlo, monospace; font-size: .65rem;
+  color: var(--muted); margin-left: .3rem; }
 .spec[aria-pressed="true"] { background: var(--btn-on); color: var(--btn-on-ink);
   border-color: var(--btn-on); }
 .spec[aria-pressed="true"] .sig { color: var(--btn-on-ink); opacity: .7; }
@@ -43,31 +51,33 @@ button { font: inherit; cursor: pointer; }
   outline-offset: 1px; }
 
 .af-plate { background: var(--plate); border: 1px solid var(--plate-line);
-  padding: 1rem; display: flex; justify-content: center; }
-.af-plate svg { max-width: 100%; height: auto; max-height: 9rem; }
-.tagline { font-style: italic; color: var(--muted); font-size: .86rem; margin: 0; }
+  padding: .8rem; display: flex; justify-content: center; }
+.af-plate svg { max-width: 100%; height: auto; max-height: 8.5rem; }
+.tagline { font-style: italic; color: var(--muted); font-size: .84rem; margin: 0; }
 
-.phen { display: flex; flex-wrap: wrap; gap: .4rem; }
+.phen { display: flex; flex-wrap: wrap; gap: .35rem; }
 .ph { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
-  padding: .3rem .7rem; font-size: .82rem; text-transform: uppercase;
+  padding: .28rem .65rem; font-size: .8rem; text-transform: uppercase;
   letter-spacing: .06em; border-radius: 2px; }
 .ph[aria-pressed="true"] { background: var(--accent); border-color: var(--accent);
   color: #fff; }
-.caption { font-size: .9rem; margin: 0; min-height: 4.2rem; }
+.caption { font-size: .88rem; margin: 0; }
 .caption b { color: var(--accent); }
-.hint { color: var(--muted); font-size: .78rem; margin: 0; }
+.hint { color: var(--muted); font-size: .76rem; margin: auto 0 0; }
 
-.right { padding: 1.2rem; display: flex; align-items: flex-start;
+.right { padding: 1rem; display: flex; align-items: flex-start;
   justify-content: center; overflow: auto; }
 .lat { background: var(--plate); border: 1px solid var(--plate-line);
-  padding: 1.2rem; max-width: 100%; }
+  padding: 1rem; max-width: 100%; }
 .lat svg { max-width: 100%; height: auto; }
 
-/* highlight overlay: CSS beats SVG presentation attributes */
-g.node.hl > * { stroke: var(--accent); stroke-width: 2.4; }
+/* highlight: red border on witness states, red witness edges; labels keep
+   their colors; everything else fades */
+g.node.hl path, g.node.hl polygon, g.node.hl ellipse {
+  stroke: var(--accent); stroke-width: 2.6; }
 g.edge.hl path { stroke: var(--accent); stroke-width: 2.6; }
 g.edge.hl polygon { stroke: var(--accent); fill: var(--accent); }
-g.dim { opacity: .45; }
+g.dim { opacity: .38; }
 g.node, g.edge { transition: opacity .18s ease; }
 @media (prefers-reduced-motion: reduce) { g.node, g.edge { transition: none; } }
 </style>
@@ -75,9 +85,19 @@ g.node, g.edge { transition: opacity .18s ease; }
 <header>
   <h1>ISS Explorer</h1>
   <p>Pick a specimen, then a phenomenon — its witness lights up in the
-  intervention-solution space. All data clingo-verified ·
+  intervention-solution space. Clingo-verified ·
   <a href="https://github.com/idaks/ISS">idaks/ISS</a></p>
 </header>
+
+<div class="legend">
+  <span><span class="dot" style="background:#40CFFF"></span>IN</span>
+  <span><span class="dot" style="background:#FFB763"></span>OUT</span>
+  <span><span class="dot" style="background:#FFFFA9"></span>UNDEC</span>
+  <span><span class="swatch" style="border-color:#7a9bbf"></span>S-attack (successful)</span>
+  <span><span class="swatch" style="border-color:#c49055"></span>F-attack (failed)</span>
+  <span><span class="swatch" style="border-color:#c0b820"></span>U-attack (undecided)</span>
+  <span><span class="swatch" style="border-color:#c0c0c0"></span>M-attack (moot)</span>
+</div>
 
 <div class="split">
   <div class="left">
@@ -91,45 +111,42 @@ g.node, g.edge { transition: opacity .18s ease; }
 <button class="spec" data-k="thorned-mirror" title="lex-minimal Hydra, Phoenix and Chameleon in one graph">Thorned Mirror <span class="sig">(2,3)</span></button>
 <p class="group">From the paper</p>
 <button class="spec" data-k="runex" title="Fₓ of the paper: a→b→c⇄d, Table 2 / Fig. 2">Running example <span class="sig">(4,4)</span></button></nav>
-    <div id="plates"><div class="af-plate" id="af-chain" hidden><svg style="width:289px; max-width:100%; height:auto"
- viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph1" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+    <div id="plates"><div class="af-plate" id="af-chain" hidden><svg style="width:271px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 203.00 44.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph1" class="graph" transform="scale(1 1) rotate(0) translate(4 40)">
 <title>chain</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+<ellipse fill="#ffb763" stroke="black" cx="97.5" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="97.5" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
+<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
-<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="177" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="177" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
-<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
-<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M115.7,-18C124.67,-18 135.89,-18 146.22,-18"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="146.16,-21.5 156.16,-18 146.16,-14.5 146.16,-21.5"/>
+<text text-anchor="middle" x="137.25" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
 </g>
 </g>
 </svg>
@@ -217,38 +234,36 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-mirror" hidden><svg style="width:232px; max-width:100%; height:auto"
- viewBox="0.00 0.00 173.75 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph3" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<div class="af-plate" id="af-mirror" hidden><svg style="width:168px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 125.75 48.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph3" class="graph" transform="scale(1 1) rotate(0) translate(4 44)">
 <title>mirror</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="18" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="99.75" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="99.75" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
-<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M36.3,-22C45.92,-22 58.14,-22 69.22,-22"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="69.06,-25.5 79.06,-22 69.06,-18.5 69.06,-25.5"/>
+<text text-anchor="middle" x="58.88" y="-25.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
-<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M85.48,-10.43C76.79,-4.26 65.05,1.5 54,-1.5 50.5,-2.45 46.98,-3.85 43.61,-5.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="41.94,-2.4 34.98,-10.38 45.4,-8.48 41.94,-2.4"/>
+<text text-anchor="middle" x="58.88" y="-4.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -332,52 +347,49 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-cycle3" hidden><svg style="width:341px; max-width:100%; height:auto"
- viewBox="0.00 0.00 255.50 111.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph5" class="graph" transform="scale(1 1) rotate(0) translate(4 107)">
+<div class="af-plate" id="af-cycle3" hidden><svg style="width:277px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 207.50 81.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph5" class="graph" transform="scale(1 1) rotate(0) translate(4 77)">
 <title>cycle3</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="18" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-70" rx="18" ry="18"/>
-<text text-anchor="middle" x="147.75" y="-64.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="105.75" y="-89.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="99.75" cy="-55" rx="18" ry="18"/>
+<text text-anchor="middle" x="99.75" y="-49.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M82.76,-40.31C93.35,-45.23 107.59,-51.83 119.94,-57.56"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="118.29,-60.65 128.83,-61.69 121.23,-54.3 118.29,-60.65"/>
-<text text-anchor="middle" x="106.88" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M34.76,-25.31C45.35,-30.23 59.59,-36.83 71.94,-42.56"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="70.29,-45.65 80.83,-46.69 73.23,-39.3 70.29,-45.65"/>
+<text text-anchor="middle" x="58.88" y="-41.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#ffffa9" stroke="black" cx="229.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="229.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
-<text text-anchor="middle" x="187.5" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="181.5" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="181.5" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M164.51,-62.69C175.1,-57.77 189.34,-51.17 201.69,-45.44"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="202.98,-48.7 210.58,-41.31 200.04,-42.35 202.98,-48.7"/>
-<text text-anchor="middle" x="188.62" y="-56.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M116.51,-47.69C127.1,-42.77 141.34,-36.17 153.69,-30.44"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="154.98,-33.7 162.58,-26.31 152.04,-27.35 154.98,-33.7"/>
+<text text-anchor="middle" x="140.62" y="-41.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- c&#45;&gt;a -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;a</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M211.22,-30.73C198.64,-29.19 181.17,-27.3 165.75,-26.5 149.77,-25.67 145.73,-25.67 129.75,-26.5 118.91,-27.06 107.05,-28.16 96.59,-29.3"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="96.21,-25.82 86.68,-30.45 97.02,-32.77 96.21,-25.82"/>
-<text text-anchor="middle" x="147.75" y="-30.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M163.22,-15.73C150.64,-14.19 133.17,-12.3 117.75,-11.5 101.77,-10.67 97.73,-10.67 81.75,-11.5 70.91,-12.06 59.05,-13.16 48.59,-14.3"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="48.21,-10.82 38.68,-15.45 49.02,-17.77 48.21,-10.82"/>
+<text text-anchor="middle" x="99.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -581,52 +593,49 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-tadpole" hidden><svg style="width:289px; max-width:100%; height:auto"
- viewBox="0.00 0.00 216.50 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph7" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<div class="af-plate" id="af-tadpole" hidden><svg style="width:271px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 203.00 47.92" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph7" class="graph" transform="scale(1 1) rotate(0) translate(4 43.92)">
 <title>tadpole</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-21.92" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-16.12" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+<ellipse fill="#ffb763" stroke="black" cx="97.5" cy="-21.92" rx="18" ry="18"/>
+<text text-anchor="middle" x="97.5" y="-16.12" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-21.92C45.17,-21.92 56.39,-21.92 66.72,-21.92"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-25.42 76.66,-21.92 66.66,-18.42 66.66,-25.42"/>
+<text text-anchor="middle" x="57.75" y="-25.12" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#40cfff" stroke="black" cx="190.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="190.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
-<text text-anchor="middle" x="165.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="177" cy="-21.92" rx="18" ry="18"/>
+<text text-anchor="middle" x="177" y="-16.12" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c49055" stroke-width="1.6" d="M129.2,-33C138.17,-33 149.39,-33 159.72,-33"/>
-<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="159.66,-36.5 169.66,-33 159.66,-29.5 159.66,-36.5"/>
-<text text-anchor="middle" x="150.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
+<path fill="none" stroke="#c49055" stroke-width="1.6" d="M115.7,-21.92C124.67,-21.92 135.89,-21.92 146.22,-21.92"/>
+<polygon fill="#c49055" stroke="#c49055" stroke-width="1.6" points="146.16,-25.42 156.16,-21.92 146.16,-18.42 146.16,-25.42"/>
+<text text-anchor="middle" x="137.25" y="-25.12" font-family="Times,serif" font-size="14.00" fill="#c49055">F</text>
 </g>
 <!-- c&#45;&gt;b -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M176.59,-21.24C168.41,-15.21 157.44,-9.67 147,-12.5 143.5,-13.45 139.98,-14.85 136.61,-16.48"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="134.94,-13.4 127.98,-21.38 138.4,-19.49 134.94,-13.4"/>
-<text text-anchor="middle" x="150.75" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M163.09,-10.15C154.91,-4.12 143.94,1.42 133.5,-1.42 130,-2.37 126.48,-3.77 123.11,-5.39"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="121.44,-2.32 114.48,-10.3 124.9,-8.4 121.44,-2.32"/>
+<text text-anchor="middle" x="137.25" y="-4.12" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -822,45 +831,42 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-pincer" hidden><svg style="width:183px; max-width:100%; height:auto"
- viewBox="0.00 0.00 137.00 113.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph9" class="graph" transform="scale(1 1) rotate(0) translate(4 109)">
+<div class="af-plate" id="af-pincer" hidden><svg style="width:165px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 123.50 98.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph9" class="graph" transform="scale(1 1) rotate(0) translate(4 94)">
 <title>pincer</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-87" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-81.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="6.75" y="-55.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-72" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-66.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffb763" stroke="black" cx="111" cy="-60" rx="18" ry="18"/>
-<text text-anchor="middle" x="111" y="-54.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="78.38" y="-28.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+<ellipse fill="#ffb763" stroke="black" cx="97.5" cy="-45" rx="18" ry="18"/>
+<text text-anchor="middle" x="97.5" y="-39.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-81.27C58.59,-77.91 71.06,-73.57 82.21,-69.68"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="83.01,-73.11 91.3,-66.51 80.71,-66.5 83.01,-73.11"/>
-<text text-anchor="middle" x="71.25" y="-77.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M35.44,-66.27C45.09,-62.91 57.56,-58.57 68.71,-54.68"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="69.51,-58.11 77.8,-51.51 67.21,-51.5 69.51,-58.11"/>
+<text text-anchor="middle" x="57.75" y="-62.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
-<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 </g>
 <!-- c&#45;&gt;b -->
 <g id="edge2" class="edge">
 <title>c&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M48.94,-38.73C58.59,-42.09 71.06,-46.43 82.21,-50.32"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.71,-53.5 91.3,-53.49 83.01,-46.89 80.71,-53.5"/>
-<text text-anchor="middle" x="71.25" y="-51.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M35.44,-23.73C45.09,-27.09 57.56,-31.43 68.71,-35.32"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="67.21,-38.5 77.8,-38.49 69.51,-31.89 67.21,-38.5"/>
+<text text-anchor="middle" x="57.75" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -948,38 +954,36 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-thorn" hidden><svg style="width:183px; max-width:100%; height:auto"
- viewBox="0.00 0.00 137.00 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph11" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<div class="af-plate" id="af-thorn" hidden><svg style="width:165px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 123.50 78.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph11" class="graph" transform="scale(1 1) rotate(0) translate(4 74.5)">
 <title>thorn</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+<ellipse fill="#ffb763" stroke="black" cx="97.5" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="97.5" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- a&#45;&gt;a -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;a</title>
-<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M103.96,-50.04C102.52,-59.86 104.87,-69 111,-69 114.35,-69 116.58,-66.27 117.67,-62.18"/>
-<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="121.16,-62.56 117.97,-52.46 114.16,-62.34 121.16,-62.56"/>
-<text text-anchor="middle" x="111" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">B</text>
+<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M90.46,-35.04C89.02,-44.86 91.37,-54 97.5,-54 100.85,-54 103.08,-51.27 104.17,-47.18"/>
+<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="107.66,-47.56 104.47,-37.46 100.66,-47.34 107.66,-47.56"/>
+<text text-anchor="middle" x="97.5" y="-57.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">M</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-18" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-12.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-18C45.17,-18 56.39,-18 66.72,-18"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-21.5 76.66,-18 66.66,-14.5 66.66,-21.5"/>
+<text text-anchor="middle" x="57.75" y="-21.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 </g>
 </svg>
@@ -1067,45 +1071,43 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-thorned-mirror" hidden><svg style="width:232px; max-width:100%; height:auto"
- viewBox="0.00 0.00 173.75 93.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph13" class="graph" transform="scale(1 1) rotate(0) translate(4 89.5)">
+<div class="af-plate" id="af-thorned-mirror" hidden><svg style="width:168px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 125.75 82.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph13" class="graph" transform="scale(1 1) rotate(0) translate(4 78.5)">
 <title>thorned&#45;mirror</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#ffffa9" stroke="black" cx="66" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="66" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="24" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="18" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- a&#45;&gt;a -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;a</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M58.81,-49.66C57.22,-59.62 59.61,-69 66,-69 69.49,-69 71.79,-66.2 72.9,-62.03"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="76.39,-62.16 73.13,-52.09 69.4,-62 76.39,-62.16"/>
-<text text-anchor="middle" x="66" y="-72.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M10.81,-38.66C9.22,-48.62 11.61,-58 18,-58 21.49,-58 23.79,-55.2 24.9,-51.03"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="28.39,-51.16 25.13,-41.08 21.4,-51 28.39,-51.16"/>
+<text text-anchor="middle" x="18" y="-61.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffffa9" stroke="black" cx="147.75" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="147.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="141.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="99.75" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="99.75" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge2" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M84.3,-33C93.92,-33 106.14,-33 117.22,-33"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="117.06,-36.5 127.06,-33 117.06,-29.5 117.06,-36.5"/>
-<text text-anchor="middle" x="106.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M36.3,-22C45.92,-22 58.14,-22 69.22,-22"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="69.06,-25.5 79.06,-22 69.06,-18.5 69.06,-25.5"/>
+<text text-anchor="middle" x="58.88" y="-25.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- b&#45;&gt;a -->
 <g id="edge3" class="edge">
 <title>b&#45;&gt;a</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M133.48,-21.43C124.79,-15.26 113.05,-9.5 102,-12.5 98.5,-13.45 94.98,-14.85 91.61,-16.48"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="89.94,-13.4 82.98,-21.38 93.4,-19.49 89.94,-13.4"/>
-<text text-anchor="middle" x="106.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M85.48,-10.43C76.79,-4.26 65.05,1.5 54,-1.5 50.5,-2.45 46.98,-3.85 43.61,-5.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="41.94,-2.4 34.98,-10.38 45.4,-8.48 41.94,-2.4"/>
+<text text-anchor="middle" x="58.88" y="-4.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -1301,66 +1303,62 @@ g.node, g.edge { transition: opacity .18s ease; }
 </g>
 </svg>
 </div>
-<div class="af-plate" id="af-runex" hidden><svg style="width:400px; max-width:100%; height:auto"
- viewBox="0.00 0.00 299.75 59.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph15" class="graph" transform="scale(1 1) rotate(0) translate(4 55)">
+<div class="af-plate" id="af-runex" hidden><svg style="width:387px; max-width:100%; height:auto"
+ viewBox="0.00 0.00 290.00 48.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph15" class="graph" transform="scale(1 1) rotate(0) translate(4 44)">
 <title>runex</title>
 
 <!-- a -->
 <g id="node1" class="node">
 <title>a</title>
-<ellipse fill="#40cfff" stroke="black" cx="31.5" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="31.5" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
-<text text-anchor="middle" x="6.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">IN</text>
+<ellipse fill="#40cfff" stroke="black" cx="18" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="18" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">a</text>
 </g>
 <!-- b -->
 <g id="node2" class="node">
 <title>b</title>
-<ellipse fill="#ffb763" stroke="black" cx="111" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="111" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
-<text text-anchor="middle" x="78.38" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">OUT</text>
+<ellipse fill="#ffb763" stroke="black" cx="97.5" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="97.5" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">b</text>
 </g>
 <!-- a&#45;&gt;b -->
 <g id="edge1" class="edge">
 <title>a&#45;&gt;b</title>
-<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M49.7,-33C58.67,-33 69.89,-33 80.22,-33"/>
-<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="80.16,-36.5 90.16,-33 80.16,-29.5 80.16,-36.5"/>
-<text text-anchor="middle" x="71.25" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
+<path fill="none" stroke="#7a9bbf" stroke-width="1.6" d="M36.2,-22C45.17,-22 56.39,-22 66.72,-22"/>
+<polygon fill="#7a9bbf" stroke="#7a9bbf" stroke-width="1.6" points="66.66,-25.5 76.66,-22 66.66,-18.5 66.66,-25.5"/>
+<text text-anchor="middle" x="57.75" y="-25.2" font-family="Times,serif" font-size="14.00" fill="#7a9bbf">S</text>
 </g>
 <!-- c -->
 <g id="node3" class="node">
 <title>c</title>
-<ellipse fill="#ffffa9" stroke="black" cx="192" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="192" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
-<text text-anchor="middle" x="150" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="182.25" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="182.25" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">c</text>
 </g>
 <!-- b&#45;&gt;c -->
 <g id="edge2" class="edge">
 <title>b&#45;&gt;c</title>
-<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M129.14,-33C138.6,-33 150.61,-33 161.53,-33"/>
-<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="161.2,-36.5 171.2,-33 161.2,-29.5 161.2,-36.5"/>
-<text text-anchor="middle" x="151.5" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">B</text>
+<path fill="none" stroke="#c0c0c0" stroke-width="1.6" d="M115.65,-22C126.01,-22 139.5,-22 151.55,-22"/>
+<polygon fill="#c0c0c0" stroke="#c0c0c0" stroke-width="1.6" points="151.42,-25.5 161.42,-22 151.42,-18.5 151.42,-25.5"/>
+<text text-anchor="middle" x="139.88" y="-25.2" font-family="Times,serif" font-size="14.00" fill="#c0c0c0">M</text>
 </g>
 <!-- d -->
 <g id="node4" class="node">
 <title>d</title>
-<ellipse fill="#ffffa9" stroke="black" cx="273.75" cy="-33" rx="18" ry="18"/>
-<text text-anchor="middle" x="273.75" y="-27.2" font-family="Helvetica,sans-Serif" font-size="14.00">d</text>
-<text text-anchor="middle" x="267.75" y="-1.7" font-family="Helvetica,sans-Serif" font-size="14.00">UNDEC</text>
+<ellipse fill="#ffffa9" stroke="black" cx="264" cy="-22" rx="18" ry="18"/>
+<text text-anchor="middle" x="264" y="-16.2" font-family="Helvetica,sans-Serif" font-size="14.00">d</text>
 </g>
 <!-- c&#45;&gt;d -->
 <g id="edge3" class="edge">
 <title>c&#45;&gt;d</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M210.3,-33C219.92,-33 232.14,-33 243.22,-33"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="243.06,-36.5 253.06,-33 243.06,-29.5 243.06,-36.5"/>
-<text text-anchor="middle" x="232.88" y="-36.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M200.55,-22C210.17,-22 222.39,-22 233.47,-22"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="233.31,-25.5 243.31,-22 233.31,-18.5 233.31,-25.5"/>
+<text text-anchor="middle" x="223.12" y="-25.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 <!-- d&#45;&gt;c -->
 <g id="edge4" class="edge">
 <title>d&#45;&gt;c</title>
-<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M259.48,-21.43C250.79,-15.26 239.05,-9.5 228,-12.5 224.5,-13.45 220.98,-14.85 217.61,-16.48"/>
-<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="215.94,-13.4 208.98,-21.38 219.4,-19.49 215.94,-13.4"/>
-<text text-anchor="middle" x="232.88" y="-15.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
+<path fill="none" stroke="#c0b820" stroke-width="1.6" d="M249.73,-10.43C241.04,-4.26 229.3,1.5 218.25,-1.5 214.75,-2.45 211.23,-3.85 207.86,-5.48"/>
+<polygon fill="#c0b820" stroke="#c0b820" stroke-width="1.6" points="206.19,-2.4 199.23,-10.38 209.65,-8.48 206.19,-2.4"/>
+<text text-anchor="middle" x="223.12" y="-4.2" font-family="Times,serif" font-size="14.00" fill="#c0b820">U</text>
 </g>
 </g>
 </svg>
@@ -1825,31 +1823,21 @@ g.node, g.edge { transition: opacity .18s ease; }
     <p class="caption" id="caption"></p>
     <p class="hint">Lattice: bottom = nothing suspended; labels show attacks in
     force (suspended in red), preferred extensions, grounded labeling. Pastel =
-    equal-solution plateau, dashed = three-valued state.</p>
+    equal-solution plateau, dashed = three-valued state; edges colored by the
+    suspended attack's type.</p>
   </div>
   <div class="right" id="right"></div>
 </div>
 
 <script>
 const DATA = {"chain": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s3"], "edges": ["s0->s1", "s2->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "mirror": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Chameleon": {"nodes": ["s0", "s1", "s3"], "edges": ["s0->s1", "s1->s3"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "cycle3": {"Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s1", "s5", "s4", "s7"], "edges": ["s1->s4", "s5->s7"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;c): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "tadpole": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;b grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument b is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "pincer": {"Domino": {"nodes": ["s1", "s3"], "edges": ["s1->s3"], "caption": "One suspension (c&rsaquo;b) changes the grounded label of 1/3 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (c&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorn": {"Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (b&rsaquo;a) changes the grounded label of 1/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s1", "s2", "s3"], "edges": ["s0->s2", "s1->s3"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (b&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}}, "thorned-mirror": {"Hydra": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "Suspending a&rsaquo;a grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s2"], "edges": ["s0->s2"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 2/2 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s4"], "edges": ["s0->s1", "s2->s4"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;a): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Phoenix": {"nodes": ["s0", "s3", "s6"], "edges": ["s0->s3", "s3->s6"], "caption": "Extension {b} is alive, dies, and is reborn along this chain \u2014 solutions can return from the dead."}, "Chameleon": {"nodes": ["s1", "s4", "s7"], "edges": ["s1->s4", "s4->s7"], "caption": "Argument a is credulously accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}, "runex": {"Hydra": {"nodes": ["s1", "s5"], "edges": ["s1->s5"], "caption": "Suspending b&rsaquo;c grows the solution set: 1 preferred extension &rarr; 2. Cut one head, grow two."}, "Domino": {"nodes": ["s0", "s1"], "edges": ["s0->s1"], "caption": "One suspension (a&rsaquo;b) changes the grounded label of 3/4 arguments \u2014 the labels fall like dominoes."}, "Shadow": {"nodes": ["s0", "s2", "s1", "s5"], "edges": ["s0->s1", "s2->s5"], "caption": "Two states with identical solution sets whose futures diverge on the same suspension (a&rsaquo;b): equal now, different tomorrow \u2014 merging them is unsound for reachability queries."}, "Chameleon": {"nodes": ["s4", "s7", "s13"], "edges": ["s4->s7", "s7->s13"], "caption": "Argument c is skeptically accepted, loses it, and wins it back along this chain \u2014 acceptance is re-entrant, not monotone."}}}, NAMES = {"chain": "Chain", "mirror": "Mirror", "cycle3": "Cycle\u2083", "tadpole": "Tadpole", "pincer": "Pincer", "thorn": "Thorn", "thorned-mirror": "Thorned Mirror", "runex": "Running example"}, TAGS = {"chain": "the reinstatement chain \u2014 the star witness", "mirror": "mutual attack, maximal amplification", "cycle3": "the falling cycle \u2014 Domino 3/3", "tadpole": "chain into a mirror \u2014 the Hydra habitat", "pincer": "two attackers, one target \u2014 pure Shadow", "thorn": "self-attack + attack \u2014 lex-minimal Shadow", "thorned-mirror": "lex-minimal Hydra, Phoenix and Chameleon in one graph", "runex": "F\u2093 of the paper: a\u2192b\u2192c\u21c4d, Table 2 / Fig. 2"};
-const plates = document.getElementById("plates");
 const right = document.getElementById("right");
 const phen = document.getElementById("phen");
 const cap = document.getElementById("caption");
 const tag = document.getElementById("tagline");
 let cur = null;
 
-// move lattice panels into the right pane
 document.querySelectorAll(".lat").forEach(el => right.appendChild(el));
-
-function titleIndex(latEl) {
-  const map = {};
-  latEl.querySelectorAll("g.node, g.edge").forEach(g => {
-    const t = g.querySelector("title");
-    if (t) map[t.textContent.trim()] = g;
-  });
-  return map;
-}
 
 function clearHl(latEl) {
   latEl.querySelectorAll("g.hl, g.dim").forEach(g =>
@@ -1861,9 +1849,8 @@ function showPhen(key) {
   clearHl(latEl);
   phen.querySelectorAll(".ph").forEach(b =>
     b.setAttribute("aria-pressed", b.dataset.p === key ? "true" : "false"));
-  if (!key) { cap.innerHTML = ""; return; }
+  if (!key) { cap.innerHTML = "Click a phenomenon to light up its witness."; return; }
   const w = DATA[cur][key];
-  const map = titleIndex(latEl);
   const lit = new Set([...w.nodes, ...w.edges]);
   latEl.querySelectorAll("g.node, g.edge").forEach(g => {
     const t = g.querySelector("title");

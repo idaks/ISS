@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from iss_clingo import asp_grounded
 import iss_explore
 
-EDGE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "B": "#c0c0c0", "U": "#c0b820"}
+EDGE_COLOR = {"S": "#7a9bbf", "F": "#c49055", "M": "#c0c0c0", "U": "#c0b820"}
 NODE_FILL = {"I": "#40CFFF", "O": "#FFB763", "U": "#FFFFA9"}
 
 from make_zoo_data import SPECIMENS  # structural names, incl. paper exhibits
@@ -24,7 +24,7 @@ from make_zoo_data import SPECIMENS  # structural names, incl. paper exhibits
 
 def attack_type(lab, x, y):
     pair = lab[x] + lab[y]
-    return {"IO": "S", "OI": "F", "UU": "U"}.get(pair, "B")
+    return {"IO": "S", "OI": "F", "UU": "U"}.get(pair, "M")
 
 
 def gv(name, args, attacks):
@@ -32,8 +32,7 @@ def gv(name, args, attacks):
     lines = [f'digraph "{name}" {{',
              '  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];']
     for a in args:
-        lines.append(f'  {a} [fillcolor="{NODE_FILL[lab[a]]}", '
-                     f'xlabel="{ {"I":"IN","O":"OUT","U":"UNDEC"}[lab[a]] }"];')
+        lines.append(f'  {a} [fillcolor="{NODE_FILL[lab[a]]}"];')
     for (x, y) in attacks:
         t = attack_type(lab, x, y)
         lines.append(f'  {x} -> {y} [color="{EDGE_COLOR[t]}", '
