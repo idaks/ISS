@@ -1,0 +1,10 @@
+Section-5 examples of the ISS paper: concept inventory (Python kernel)
+
+F1 (Bengel et al. 2026 running ex.): |A|=5 |R|=6 states=64
+  hydra=True domino_max=5/5 nontriv_plateaus=16 shadow=True phoenix=False chameleon=['a', 'b', 'c', 'd', 'e']
+
+critical-attacks (Ludascher et al. 2025, Figs 4-5): |A|=8 |R|=11 states=2048
+  hydra=True domino_max=7/8 nontriv_plateaus=221 shadow=True phoenix=False chameleon=['A', 'B', 'C', 'D', 'E', 'F', 'H']
+
+Pierson v. Post (AF-XRAY suite): |A|=10 |R|=9 states=512
+  hydra=False domino_max=7/10 nontriv_plateaus=70 shadow=True phoenix=False chameleon=['A', 'B', 'D', 'E', 'I', 'M', 'O']

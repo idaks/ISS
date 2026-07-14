@@ -1,0 +1,46 @@
+{
+ "name": "F1 (Bengel et al. 2026, running example)",
+ "arguments": [
+  {
+   "id": "a"
+  },
+  {
+   "id": "b"
+  },
+  {
+   "id": "c"
+  },
+  {
+   "id": "d"
+  },
+  {
+   "id": "e"
+  }
+ ],
+ "defeats": [
+  {
+   "from": "b",
+   "to": "a"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "b"
+  },
+  {
+   "from": "d",
+   "to": "c"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  },
+  {
+   "from": "e",
+   "to": "d"
+  }
+ ]
+}
