@@ -60,6 +60,16 @@ SPECIMENS = [
     # Caminada: a<->b -> c -> d -> b (full lattice, 32 states)
     ("caminada", ("a", "b", "c", "d"),
      (("a", "b"), ("b", "a"), ("b", "c"), ("c", "d"), ("d", "b"))),
+    # Andrews-San Mauro-Spoerl KR'26 (tenability) running benchmarks:
+    # S = self-defeating attacker, F = floating assignment,
+    # U = disjunctive reinstatement ({a} defensible only non-uniformly;
+    # the Miss Scarlett story: a=alibi, b1,b2=Mustard/Green, c1,c2=White/Plum)
+    ("spoerl-self-defeat", ("a", "b"), (("b", "b"), ("b", "a"))),
+    ("spoerl-floating", ("a", "b1", "b2"),
+     (("b1", "a"), ("b2", "a"), ("b1", "b2"), ("b2", "b1"))),
+    ("spoerl-disjunctive", ("a", "b1", "b2", "c1", "c2"),
+     (("b1", "a"), ("b2", "a"), ("b1", "b2"), ("b2", "b1"),
+      ("c1", "b1"), ("c2", "b2"), ("c1", "c2"), ("c2", "c1"))),
     # Baumann & Ulbricht, "If nothing is accepted": three cities in a
     # complete mirror triangle + three critics; R_u = the three
     # critic->city attacks + uns->dan (16 states, strict Domino 6/6)
