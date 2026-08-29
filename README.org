@@ -4,10 +4,14 @@
 (Hydra, Shadow, ...); its witness lights up in the suspension lattice.
 More exhibits: [[https://idaks.github.io/ISS/][idaks.github.io/ISS]] (specimen zoo, literature cage).
 
-Prototype accompanying: S. Bowers, B. Ludäscher, /Interventions and
-their Solution Spaces/ (under submission, 2026). Sweeps the suspension
-lattice of a small AF and detects ISS phenomena (Hydra, Domino,
-Plateau, Shadow, Phoenix, Chameleon, radii) plus the sound quotient.
+Prototype accompanying: S. Bowers, B. Ludäscher, /Exploring
+Intervention-Solution Spaces (ISS): Change and Choice in Abstract
+Argumentation/, SAFA'26 (6th Intl. Workshop on Systems & Algorithms for
+Formal Argumentation), CEUR Workshop Proceedings, 2026. To appear.
+
+Sweeps the suspension lattice of a small AF and detects ISS phenomena
+(Hydra, Domino, Plateau, Shadow, Phoenix, Chameleon, radii) plus the
+sound quotient.
 
 - =iss_explore.py= — Atlas (Alg. 1)
 - =synthesize.py= — Synth (Alg. 2, minimal specimens)
