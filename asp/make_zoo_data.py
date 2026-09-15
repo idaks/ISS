@@ -57,6 +57,15 @@ SPECIMENS = [
      (("a", "b"), ("b", "c"), ("c", "b"), ("c", "e"), ("d", "c"),
       ("d", "f"), ("e", "d"), ("f", "d"), ("g", "e"), ("g", "g")),
      (("a", "b"), ("g", "e"), ("g", "g"), ("f", "d"))),
+    # Alfano et al. KR'24 dinner menu (the CMNA'26 persuasion-incline AF):
+    # mains F,M,P exclusive, wines W,R exclusive, white only with fish.
+    # R_u = the wine side (M->W, P->W, W<->R): 16 states; the 4 menus sit at
+    # the origin, suspending M->W is a Hydra right there (4 -> 5 menus)
+    # (lowercase: uppercase names would be clingo variables)
+    ("menu", ("f", "m", "p", "w", "r"),
+     (("f", "m"), ("m", "f"), ("f", "p"), ("p", "f"), ("m", "p"), ("p", "m"),
+      ("m", "w"), ("p", "w"), ("w", "r"), ("r", "w")),
+     (("m", "w"), ("p", "w"), ("w", "r"), ("r", "w"))),
     # Caminada: a<->b -> c -> d -> b (full lattice, 32 states)
     ("caminada", ("a", "b", "c", "d"),
      (("a", "b"), ("b", "a"), ("b", "c"), ("c", "d"), ("d", "b"))),

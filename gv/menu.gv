@@ -1,0 +1,14 @@
+digraph "menu" {
+  rankdir=LR; node [shape=circle, style=filled, fontname="Helvetica"];
+  f [fillcolor="#FFFFA9"];
+  m [fillcolor="#FFFFA9"];
+  p [fillcolor="#FFFFA9"];
+  w [fillcolor="#FFFFA9"];
+  r [fillcolor="#FFFFA9"];
+  f -> m [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  f -> p [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  m -> p [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6];
+  m -> w [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+  p -> w [color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+  w -> r [dir=both, color="#a89f10", label="U", fontcolor="#a89f10", penwidth=1.6, style="dashed"];
+}

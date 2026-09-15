@@ -24,6 +24,8 @@ META = {  # name, group, signature, tagline
              "Boella et al. 2009: the AR(U) counterexample; R_u = the deleted a→b + the b⇄c mirror"),
  "baum-iaf": ("Baumeister IAF", "lit", "(7,10)",
              "Baumeister et al. 2021: suspension over the 4 uncertain attacks (⊇ their 8 completions); state labels show only the suspendable attacks"),
+ "menu": ("Dinner menu", "lit", "(5,10)",
+             "Alfano et al. KR'24 / Ludäscher & Bowers CMNA'26: mains F,M,P exclusive, wines W,R exclusive, white only with fish; R_u = the wine side m→w, p→w, w⇄r (16 states; the 4 menus at the origin, Hydra on M→W)"),
  "caminada": ("Caminada", "lit", "(4,5)",
              "Caminada: a⇄b→c→d→b — strict Domino 4/4, and all four arguments are Chameleons"),
  "vacation": ("Vacation (nothing accepted)", "lit", "(6,13)",
@@ -31,7 +33,7 @@ META = {  # name, group, signature, tagline
 }
 ORDER = ["chain", "mirror", "cycle3", "tadpole", "pincer", "thorn",
          "thorned-mirror", "mirror-triangle", "runex", "boella-floating",
-         "boella-cascade", "baum-iaf", "caminada", "vacation"]
+         "boella-cascade", "baum-iaf", "menu", "caminada", "vacation"]
 GROUPS = [("min", "Minimal specimens"), ("paper", "From the paper"),
           ("lit", "From the literature")]
 

@@ -1,0 +1,56 @@
+digraph iss {
+  rankdir=BT; bgcolor="transparent"; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica",        fontsize=11, color="#8A8A8A", penwidth=1, margin="0.08,0.04"];
+  edge [color="#B9B9B9", arrowsize=0.65, penwidth=1.5];
+  s0 [label=<<B>0</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,r} | {f,w} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s1 [label=<<B>1</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,r} | {f,w} | {m,r} | {m,w} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s2 [label=<<B>2</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,r} | {f,w} | {m,r} | {p,r} | {p,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s3 [label=<<B>3</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUOI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
+  s4 [label=<<B>4</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,w} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s5 [label=<<B>5</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,r} | {f,w} | {m,r} | {m,w} | {p,r} | {p,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s6 [label=<<B>6</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUOI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
+  s7 [label=<<B>7</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,w} | {m,w} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s8 [label=<<B>8</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUOI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
+  s9 [label=<<B>9</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,w} | {m,r} | {p,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUU</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s10 [label=<<B>10</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r,w} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s11 [label=<<B>11</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#333333">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r} | {m,r} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUOI</FONT>>, fillcolor="#D8E9F8", style="rounded,filled,dashed"];
+  s12 [label=<<B>12</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#333333">&#8594;</FONT>r<BR/>{f,w} | {m,w} | {p,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUIO</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s13 [label=<<B>13</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#333333">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r,w} | {m,r,w} | {p,r}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s14 [label=<<B>14</B>&nbsp; m<FONT COLOR="#333333">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r,w} | {m,r} | {p,r,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUUI</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  s15 [label=<<B>15</B>&nbsp; m<FONT COLOR="#C0392B">&#8594;</FONT>w&#8201;p<FONT COLOR="#C0392B">&#8594;</FONT>w<FONT COLOR="#C0392B">&#8592;</FONT><FONT COLOR="#C0392B">&#8594;</FONT>r<BR/>{f,r,w} | {m,r,w} | {p,r,w}<BR/><FONT POINT-SIZE="9" COLOR="#666666" FACE="Courier">UUUII</FONT>>, fillcolor="#FFFFFF", style="rounded,filled,dashed"];
+  { rank=same; s1 -> s2 -> s3 -> s4 [style=invis]; }
+  { rank=same; s5 -> s6 -> s7 -> s8 -> s9 -> s10 [style=invis]; }
+  { rank=same; s11 -> s12 -> s13 -> s14 [style=invis]; }
+  s0 -> s1 [color="#a89f10"];
+  s0 -> s2 [color="#a89f10"];
+  s0 -> s3 [color="#a89f10"];
+  s0 -> s4 [color="#a89f10"];
+  s1 -> s5 [color="#a89f10"];
+  s1 -> s6 [color="#a89f10"];
+  s1 -> s7 [color="#a89f10"];
+  s2 -> s5 [color="#a89f10"];
+  s2 -> s8 [color="#a89f10"];
+  s2 -> s9 [color="#a89f10"];
+  s3 -> s6 [color="#9a9a9a"];
+  s3 -> s8 [color="#9a9a9a"];
+  s3 -> s10 [color="#4a7cb8"];
+  s4 -> s7 [color="#a89f10"];
+  s4 -> s9 [color="#a89f10"];
+  s4 -> s10 [color="#a89f10"];
+  s5 -> s11 [color="#a89f10"];
+  s5 -> s12 [color="#a89f10"];
+  s6 -> s11 [color="#9a9a9a"];
+  s6 -> s13 [color="#4a7cb8"];
+  s7 -> s12 [color="#a89f10"];
+  s7 -> s13 [color="#a89f10"];
+  s8 -> s11 [color="#9a9a9a"];
+  s8 -> s14 [color="#4a7cb8"];
+  s9 -> s12 [color="#a89f10"];
+  s9 -> s14 [color="#a89f10"];
+  s10 -> s13 [color="#a89f10"];
+  s10 -> s14 [color="#a89f10"];
+  s11 -> s15 [color="#4a7cb8"];
+  s12 -> s15 [color="#4a7cb8"];
+  s13 -> s15 [color="#a89f10"];
+  s14 -> s15 [color="#a89f10"];
+}
